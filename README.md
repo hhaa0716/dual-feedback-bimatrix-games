@@ -4,6 +4,10 @@
 
 中文预印本，2026 年 11 月 28 日。[阅读全文（PDF）](paper.pdf) · [LaTeX 主文件](paper/paper.tex) · [复现指南](REPRODUCING.md) · [Lean 定理入口](formalization/THEOREMS.zh-CN.md) · [来源与归属](SOURCES.md)
 
+**AI 贡献声明**　项目发起人仅提出研究问题。此后，本项目新增的方法设计、证明推导、代码编写、实验与计算复核、Lean 形式化以及论文撰写，几乎全部由 ChatGPT-6.2 Astra 完成。
+
+**AI contribution disclosure.** The human initiator’s contribution was limited to posing the research question. ChatGPT-6.2 Astra carried out nearly all subsequent work on this project, including developing the methods and proofs, writing the code, running experiments and computational checks, formalizing the results in Lean, and writing the manuscript.
+
 给定两张有理收益矩阵，能否在多项式时间内找到一对混合策略，使任意一方通过单独改变策略，至多增收 $0.198515$？本文对收益已归一化到 $[0,1]$ 的一般双矩阵博弈给出肯定答案，并构造了能使同一算法在更低目标精度下持续失败的博弈。
 
 希望先核对形式化命题的读者，可以直接查看求解器返回的概率以及任意单方混合偏离的收益差。[Lean 主定理原文](optional-native/MainTheorem.lean)
@@ -29,10 +33,6 @@ python scripts/build.py
 ## Abstract
 
 For arbitrary explicit bimatrix games with rational payoffs in $[0,1]$, we give a deterministic polynomial-time algorithm that returns a rational mixed-strategy profile with maximum unilateral regret at most $0.198515$. The algorithm optimizes a mixed column strategy against the row feedback returned by a first linear program. If the additional test fails, one dual weight constrains the payoff pairs of all columns. Earlier programs also constrain the current best-response column. Combining these inequalities with the recent payoffs retained by the faster filters yields a uniform improvement in the dual slope bound after an initial period. Two interval computations certify the final bound. In the other direction, for each rational $4/21\le s<(2-\sqrt{2})/3$, we construct finite rational games on which every exit test of this algorithm fails throughout its prescribed horizon, with a unique best-response column and row feedback in each round.
-
-## 研究与写作说明
-
-本版暂不署名。研究问题和推进方向由使用者提出，推导、程序编写、计算复核和文稿撰写使用了 OpenAI Codex。文中区分了 Cogentic 的 $1/5$ 框架、本文的扩展和独立发表的实验基线。[来源与归属](SOURCES.md)
 
 ## 形式化验证与独立审读
 
