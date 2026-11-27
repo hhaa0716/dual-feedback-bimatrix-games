@@ -1,0 +1,5 @@
+# The release and the Lean audit reports identify sources by their exact bytes.
+# Keep the same file bytes on Windows, macOS and Linux.
+* -text
+*.pdf binary
+*.gz binary

@@ -1,0 +1,37 @@
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=2.55cm,y=2.55cm,font=\footnotesize,
+      axis/.style={->,line width=.45pt,draw=black!75},
+      dot/.style={circle,inner sep=1.4pt,fill=black!85}]
+    \foreach \offset/\panel in {0/1,1.95/2}{
+      \begin{scope}[xshift=\offset*2.55cm]
+        \ifnum\panel=1
+          \fill[black!8] (0,0)--(1,0)--(0,1)--cycle;
+          \draw[black!65,line width=.8pt] (0,1)--(1,0);
+          \node at (.51,1.40) {逐列的收益和上界};
+        \else
+          \fill[teal!22] (0,0)--(.25,0)--(0,1)--cycle;
+          \fill[orange!24] (0,0)--(1,0)--(0,.25)--cycle;
+          \draw[teal!85!black,line width=.9pt] (0,1)--(.25,0);
+          \draw[brown!85!black,dashed,line width=.9pt] (0,.25)--(1,0);
+          \node at (.51,1.40) {同一反馈的分离权重};
+        \fi
+        \draw[black!35,densely dotted] (0,1)--(1,1)--(1,0);
+        \draw[axis] (0,0)--(1.18,0) node[right] {$X$};
+        \draw[axis] (0,0)--(0,1.15) node[left=1pt] {$Y$};
+        \draw (1,.02)--(1,-.02) node[below] {$1$};
+        \draw (.02,1)--(-.02,1) node[left] {$1$};
+        \node[below] at (0,-.02) {$1-\delta$};
+        \node[left] at (-.02,0) {$1-\delta$};
+        \node[dot,label={[label distance=0pt]above right:$j_1$}] at (1,0) {};
+        \node[dot,label={[label distance=0pt]above right:$j_2$}] at (0,1) {};
+        \draw[draw=black!80,fill=white,line width=.7pt] (.5,.5) circle[radius=2.2pt];
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{两列的收益对与它们的中点（空心圆）。图中放大了 $[1-\delta,1]^2$，
+  其中 $r=1/5$、$\delta=b/(1-r)$。左图的收益和上界容许两个端点及中点。
+  右图实线与虚线下方分别是固定 $\eta=r$ 与 $\eta=1-r$ 时的可行域。
+  每个端点要求一个不同的权重，中点对任何允许的权重都不可行。}
+  \label{fig:shared-columns}
+\end{figure}

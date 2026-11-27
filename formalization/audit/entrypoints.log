@@ -1,0 +1,41 @@
+Feedback.PhysicalConclusion.game_guarantee_of_cube : Feedback.PhysicalConclusion.UniversalBound →
+  ∀ {m n : ℕ} [inst : Nonempty (Fin m)] [inst_1 : Nonempty (Fin n)] (R C : Fin m → Fin n → ℚ),
+    (∀ (i : Fin m) (j : Fin n), 0 ≤ R i j ∧ R i j ≤ 1) →
+      (∀ (i : Fin m) (j : Fin n), 0 ≤ C i j ∧ C i j ≤ 1) →
+        Feedback.PaperAlgorithm.Certified R C Feedback.AllGamesReduction.rationalTarget
+          (Feedback.PaperAlgorithm.paperOutput R C Feedback.Clock.long Feedback.AllGamesReduction.rationalTarget)
+'Feedback.PhysicalConclusion.game_guarantee_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Feedback.ApproximateRun.all_games_of_cube : (∀ (z : Feedback.CubeCover.Point),
+    Feedback.CubeCover.InsideCube z → Feedback.Cube.finalObjective z.z z.u z.v ≤ -1 / 1000000) →
+  ∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n] (R C : Fin m → Fin n → ℚ)
+    (hR : ∀ (i : Fin m) (j : Fin n), 0 ≤ R i j ∧ R i j ≤ 1) (hC : ∀ (i : Fin m) (j : Fin n), 0 ≤ C i j ∧ C i j ≤ 1),
+    ∃ x y,
+      Feedback.ApproximateRun.solve { R := R, C := C, hR := hR, hC := hC } = some (x, y) ∧
+        Feedback.AlgorithmExit.eqm (39703 / 200000) R C x y ∧
+          Feedback.WeightedTest.rowRegret (Feedback.RationalGateOutput.table R) (Feedback.RationalGateOutput.lit x)
+                (Feedback.RationalGateOutput.lit y) ≤
+              39703 / 200000 ∧
+            Feedback.WeightedTest.colRegret (Feedback.RationalGateOutput.table C) (Feedback.RationalGateOutput.lit x)
+                (Feedback.RationalGateOutput.lit y) ≤
+              39703 / 200000
+'Feedback.ApproximateRun.all_games_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Feedback.Cube.checkObjectiveDAG_sound : ∀ {br : Feedback.CubeCover.Branch} {b : Feedback.CubeCover.Box} {limit : ℤ},
+  Feedback.Cube.checkObjectiveDAG br b limit = true →
+    ∀ (p : Feedback.CubeCover.Point),
+      b.Contains p →
+        0 ≤ p.u →
+          Feedback.Cube.BranchExpr.branchRange br p.z →
+            Feedback.Cube.finalObjective p.z p.u p.v ≤ Feedback.Cube.Interval.value limit
+'Feedback.Cube.checkObjectiveDAG_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Feedback.CubeCover.Computed.all_checked : ∀
+  (forest : (br : Feedback.CubeCover.Branch) → Feedback.CubeCover.Computed.Piece br (Feedback.CubeCover.roots br))
+  (p : Feedback.CubeCover.Point),
+  Feedback.CubeCover.InsideCube p → Feedback.Cube.finalObjective p.z p.u p.v ≤ -(1 / 1000000)
+'Feedback.CubeCover.Computed.all_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Feedback.CubeCover.Recorded.fullCube_of_recorded_enclosures : ∀ (F : Feedback.CubeCover.Point → ℝ),
+  (∀ (br : Feedback.CubeCover.Branch),
+      Feedback.CubeCover.ForLeaves
+        (fun b q => ∀ (p : Feedback.CubeCover.Point), b.Contains p → F p ≤ Feedback.CubeCover.decode q)
+        (Feedback.CubeCover.roots br) (Feedback.CubeCover.Recorded.trees br)) →
+    ∀ (p : Feedback.CubeCover.Point), Feedback.CubeCover.InsideCube p → F p ≤ -(1 / 1000000)
+'Feedback.CubeCover.Recorded.fullCube_of_recorded_enclosures' depends on axioms: [propext, Classical.choice, Quot.sound]

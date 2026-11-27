@@ -1,0 +1,49 @@
+{
+  "fis_a": {
+    "pure_regret": "28309/81527",
+    "pure_regret_decimal": 0.3472346584567076,
+    "pure_indices_zero_based": [
+      0,
+      0
+    ]
+  },
+  "fis_b": {
+    "pure_regret": "22809/70394",
+    "pure_regret_decimal": 0.3240190925362957,
+    "pure_indices_zero_based": [
+      0,
+      1
+    ]
+  },
+  "fis_c": {
+    "pure_regret": "2647/8036",
+    "pure_regret_decimal": 0.32939273270283725,
+    "pure_indices_zero_based": [
+      0,
+      0
+    ]
+  },
+  "fis_d": {
+    "pure_regret": "2647/8036",
+    "pure_regret_decimal": 0.32939273270283725,
+    "pure_indices_zero_based": [
+      0,
+      0
+    ]
+  },
+  "provenance": {
+    "authors": [
+      "John Fearnley",
+      "Tobenna Peter Igwe",
+      "Rahul Savani"
+    ],
+    "title": "An Empirical Study of Finding Approximate Equilibria in Bimatrix Games",
+    "appendix": "A.2, panels (a)-(d), final PDF page (14)",
+    "pdf_url": "https://arxiv.org/pdf/1502.04980",
+    "tex_url": "https://arxiv.org/src/1502.04980",
+    "matrix_axes": "R[i][j], C[i][j] are both payoffs at row i and column j",
+    "normalization": "(M - min(M)) / (max(M) - min(M)), separately for R and C",
+    "pdf_sha256": "8edbe05f6e38202980500e6af8dbbcd8e592cdab7709aa6e87ab94c93f8ebb91",
+    "source_sha256": "0df042bb4527ba7e4e1abdf3f0804ae547f7bfb73eb418b5906e1711a7ddbe1c"
+  }
+}

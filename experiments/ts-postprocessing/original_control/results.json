@@ -1,0 +1,86 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "constructed": {
+    "security_row": 0.5,
+    "security_col": 0.25,
+    "swapped": false,
+    "anchor": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "first_x": [
+      0.75,
+      0.125,
+      0.125
+    ],
+    "primary": 0.30055125,
+    "first_y": [
+      0.5,
+      0.5
+    ],
+    "feedback": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "min_pure": 0.400735,
+    "second": 0.0,
+    "second_ms": 1.8828000174835324,
+    "returned_x": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "returned_y": [
+      0.5,
+      0.5
+    ],
+    "oriented_regrets": [
+      0.0,
+      0.0
+    ],
+    "stage": "second",
+    "total_ms": 7.823599997209385
+  },
+  "median_control_ms": 5.668699988746084,
+  "median_second_ms": 1.4101000124355778,
+  "groups": {
+    "control_perturbation": {
+      "second": 80
+    },
+    "grid_3x2": {
+      "primary": 71,
+      "pure": 9
+    },
+    "binary_3x2": {
+      "primary": 51,
+      "security": 10,
+      "pure": 16,
+      "second": 2,
+      "open": 1
+    },
+    "grid_4x4": {
+      "primary": 70,
+      "pure": 9,
+      "second": 1
+    },
+    "binary_4x4": {
+      "primary": 67,
+      "pure": 6,
+      "security": 4,
+      "open": 2,
+      "second": 1
+    },
+    "grid_8x8": {
+      "primary": 78,
+      "pure": 2
+    },
+    "binary_8x8": {
+      "primary": 72,
+      "pure": 8
+    }
+  }
+}

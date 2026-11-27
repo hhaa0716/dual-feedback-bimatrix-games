@@ -1,0 +1,87 @@
+\subsection{从较早的规划限制当前对偶斜率}\label{sec:lag-slope}
+令 $\sigma=99/500$，$\sigma\le s\le1/5$，锚比例 $\rho=1/4$。
+记 $c_t=\lambda_t/(1-\lambda_t)$ 为第 $t$ 轮首次规划的原始斜率，
+$p_i=h64^{1-i}$ 为第 $i$ 条支路的更新权重。设
+\[
+ M=1/s-1-\rho,\qquad M_*=M-3/20,\qquad H=3K/16,\qquad
+ P_i=\lceil8/p_i\rceil .
+\]
+设各支路从 $e_1$ 开始，此前 $t$ 轮均执行了更新。若当前首次规划失败且 $t\ge P_H$，则其任一最优对偶解都有 $c_t<M_*$。当前轮后两项检验可以在此之后执行。
+以下证明同时适用于 $K=3\cdot2^{56}$ 与 $K=3\cdot2^{72}$ 的两组时域参数。
+
+\textit{证明。} 令 $x_v$ 为第 $v$ 轮的实际带锚中心，$q_v$ 为其首次规划反馈。
+固定当前中心 $x_t$ 的任一列方最佳回应 $j$，记
+$D_j(x)=\max_k x^\top Ce_k-x^\top Ce_j$。对第 $i$ 条支路，回看最近
+$P_i$ 轮。令 $1\le d\le P_i$、$v=t-d$，以下只取 $i\le H$，故 $v\ge0$。
+在这 $d$ 次更新中，第 $k$ 条支路的旧状态仍占质量 $(1-p_k)^d$，
+每次舍入另带来至多 $\epsilon=m/(2D)$ 的总变差误差。前 $i$ 条支路的新增质量
+各至多一，其余支路的新增质量之和至多
+$\sum_{k>i}dp_k\le (8+p_i)/63\le1/7$。所以
+\[
+ D_j(x_v)\le2\,\mathrm{TV}(x_v,x_t)
+ \le 2(1-\rho)(i/K+\beta),\qquad
+ \beta=1/(7K)+T\epsilon,\qquad T\epsilon\le\mu/200 .
+\]
+较早的规划也检查过列 $j$，故
+$q_v^\top Re_j>x_v^\top Re_j+s+c_v(s-D_j(x_v))$，
+其中 $x_v^\top Re_j\ge\rho v_R>\rho s$。置
+\[
+ l=\frac{\sigma}{1-\sigma},\qquad U=\frac1\sigma-1-\rho,\qquad
+ w=\frac{2(1-\rho)}{\sigma},\qquad A=1+\rho .
+\]
+由首次规划的权重范围及第~\ref{sec:feedback}~节的粗界，
+$l\le c_v\le U$。将上式除以 $s$，用 $s\ge\sigma$ 并取收益非负性，
+得到 $q_v^\top Re_j\ge sG(i/K+\beta)$，其中
+\[
+        G(x)=\big[A+\min\{l(1-wx),U(1-wx)\}\big]_+ .
+\]
+这条折线下降到零。拐点为 $1/w$，零点为 $(1+A/U)/w<3/16$。
+相加其梯形与三角形面积得
+\[
+ J=\int_0^{3/16}G(x)\,dx
+   =\frac1w\left(A+\frac l2+\frac{A^2}{2U}\right)
+   =\frac{50315133}{241402000}.
+\]
+由单调性，右端点求和与积分之差至多 $G(0)/K$，整体右移 $\beta$ 至多
+再损失 $G(0)\beta$。每条支路最近 $P_i$ 轮的更新质量至少为
+$1-e^{-8}>2499/2500$。展开递推，舍入损失至多 $T\epsilon$，
+而遗漏的各项收益非负。再对 $i\le H$ 求和，有
+\[
+ \frac{x_t^\top Re_j-\rho v_R}{s}
+ \ge (1-\rho)\left[
+ \frac{2499}{2500}\big(J-G(0)(\beta+1/K)\big)
+ -\frac{3\,T\epsilon}{16\sigma}\right]>\frac{3}{20}.
+\]
+最后一个严格界已在较短时域的 $K=3\cdot2^{56}$、$\mu=2^{-24}$ 成立，
+较长时域有更小的 $1/K$ 和 $\mu$。在当前规划中 $D_j(x_t)=0$，
+故 $1\ge q_t^\top Re_j>x_t^\top Re_j+s(1+c_t)$，即得 $c_t<M_*$。
+\hfill$\square$
+
+\paragraph{把初始各轮计入终止证明}
+令 $\widehat c_t$ 为第 $t$ 个时间格的截断斜率，
+\[
+\widehat c_t=\min\{M_*,\max(1/4,c_t)\}.
+\]
+在端点 $S$ 取末格的值。第~\ref{sec:reduction}~节所有斜率滤波器的初值
+也取此函数的全时域均值。算法的真实行反馈仍为 $q_t$。
+记 $d_s=s(1/4-s/(1-s))$、$\ell_*(z)=d_s(M_*-z)/(M_*-1/4)$。
+每一纯列都满足
+\[
+ (q_t-x_t)^\top Re_j+\widehat c_t D_j(x_t)
+ \ge s(1+\widehat c_t)-\ell_*(\widehat c_t)
+ -(1-s)(M-M_*)\,\mathbf1_{\{t<P_H\}} .
+\]
+确实，向上截断至 $1/4$ 最多损失 $d_s=\ell_*(1/4)$；若无需截断，
+则 $\ell_*\ge0$。向下截断仅能发生在前 $P_H$ 轮，其损失为
+$(c_t-M_*)(D_j(x_t)-s)\le(M-M_*)(1-s)$。
+因此式~\eqref{eq:AB} 的两项系数按 $M_*$ 计算。
+再计入前 $P_H$ 格的附加误差。第~\ref{sec:reduction}~节的非负核
+在每个固定的源时刻 $\tau$ 满足 $\int_\tau^S W(t,\tau)\,dt\le12$，
+因为 $\widehat c_t\le4$、$g_k(t)\le3$ 且每个指数核的积分至多一。
+交换积分顺序，附加误差在时域平均中至多为
+\[
+ 12\kappa(1-s)(M-M_*)\frac{P_H}{T}
+ \le 108\,2^{-30}64^{H-K}<10^{-20}.
+\]
+这里用 $p_HT=S64^{1-H}\ge 2^{30}64^{K-H}$，且 $p_HP_H\le 9$。
+故整个时域只需在以新系数重算的有限时间误差上加 $10^{-20}$。

@@ -1,0 +1,8 @@
+'Feedback.HostJointTheorem.of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.HostJointTheorem.of_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.HostFullExecution.encoded_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.ApproximateCalls.call_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.ApproximateCalls.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.HostEndpointOracle.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.HostEndpointOracle.run_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback.HostEndpointOracle.Represents.mix_resources' depends on axioms: [propext, Classical.choice, Quot.sound]

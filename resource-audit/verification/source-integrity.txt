@@ -1,0 +1,7 @@
+Canonical formalization: 219 library modules plus its public axiom audit.
+Unresolved imports outside Lean and mathlib: 0.
+Imports of generated native/kernel forests or resource-side packages by the canonical library: 0.
+Resource library: 52 modules (50 LP/host modules, 1 numeric interface, 1 umbrella).
+Additional public checks: CheckAxioms.lean, Smoke.lean.
+Imported local canonical sources: 171.
+The relative paths and source fingerprints of the whole reachable source set appear in source-sha256.tsv.

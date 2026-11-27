@@ -1,0 +1,10 @@
+name = "feedbackNativeAudit"
+defaultTargets = ["NativeForest"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "feedbackAudit"
+path = "../formalization"
+
+[[lean_lib]]
+name = "NativeForest"

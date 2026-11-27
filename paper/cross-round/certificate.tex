@@ -1,0 +1,195 @@
+\section{终止判据的证明与全域证书}\label{sec:cross-bound}
+第~\ref{sec:reduction}~节已将定理~\ref{thm:upper} 归结为式~\eqref{eq:failure-criterion}。
+本附录先证明预热后斜率上界的改进，再用新上界重算误差并检验整个三变量区域。
+最后补全归约中的积分与方差估计，以便从各轮的分离式逐项核对判据。
+\input{cross-round/slope-burn}
+\subsection{定理~\ref{thm:upper} 的全域证书}\label{sec:final-cube-data}
+取 $s=39703/200000$、$K=3\cdot2^{72}$、$S=2^{36}64^{K-1}$、$\mu=2^{-30}$。
+这给出参考规划阈值 $b=158812/801485$ 和收益缩放系数
+$\kappa=1122079/1123564$。势函数 $Q$ 的常数项取 $0.0166372$，
+其余系数与附录~\ref{sec:gate-data} 的展开式相同。
+沿用附录~\ref{sec:joint-head} 的门函数、头部势函数、六个方差区间及强凹系数
+$\gamma=16499/100000$。附录~\ref{sec:lag-slope} 给出的原始斜率上界
+$M_*=722079/198515$ 替代了式~\eqref{eq:AB} 中的 $M$，所得仿射损失的系数为
+\[
+ A=\frac{258915873386511}{96709234264448000},\qquad
+ B=\frac{121780097246511}{75554089269100000}.
+\]
+新的斜率上界通过 $A,B$ 进入判据，受检区域仍为整个 $[1/4,4]^3$。
+用新 $B$ 重算含势函数的尾部表达式，其分段二阶导数的上确界为
+\[
+ -\frac{311659434519634073}{944426115863750000}<-2\gamma .
+\]
+按长时域取 $\sqrt{(1+\ln K)/K}<5\cdot2^{-36}$，原有限时域误差
+小于 $5.463\cdot10^{-8}$。程序为预热段留出 $10^{-10}$，包含前节的严格上界
+$10^{-20}$；两类误差之和小于 $5.473\cdot10^{-8}$。
+
+整数定点程序以 $96\,236$ 个闭叶盒覆盖整个三维区域，最大上端为
+$-1099537/2^{40}$。向外舍入的 binary64 程序独立得到 $78\,793$ 个闭叶盒，
+最大上端小于 $-1.0001124\cdot10^{-6}$。每次二分的两个子盒都包含切分面。
+叶盒中的估计约束盒内每个实点；对含折点的盒子，中心估计使用整盒的差商界。
+因此，通篇只需核实每个闭叶盒都通过同一阈值，无须两份计算采用相同的切分或产生逐叶相同的端点。由此得
+\[
+  \sup_{[1/4,4]^3}\mathcal H\le-10^{-6}
+     <-\bigl(E_{\rm time}+E_{\rm init}\bigr).
+\]
+式~\eqref{eq:failure-criterion} 排除全程失败。任一成功分支都在原收益上给出
+$s$-近似均衡，第~\ref{sec:alg}~节的位复杂度分析适用。这就给出了定理~\ref{thm:upper} 在最终参数下所需的严格余量。
+
+\paragraph{如何在证明源码中复核这一步}
+随稿 Lean 工程中，定理 \texttt{game\_guarantee\_of\_cube}
+将上述论证连到算法实际返回的策略。定理对每对非空有限有理收益矩阵量化，要求各项收益落在 $[0,1]$；
+唯一的额外数学前提是本文具体三变量函数在整个立方体上的统一上界 $-10^{-6}$。
+从该前提到有理输出的证明包含初始化时的角色互换、首次通过检查的轮次，以及返回后在原矩阵上计算的两项遗憾。
+对任一实点，闭盒划分给出一个包含它的叶盒；已证可靠的整数区间检查器在该盒上重新计算函数上界。五棵树的 $96\,236$ 个叶盒分成 $131$ 个子树，全部通过 Lean 的 \texttt{native\_decide} 求值。将全域界代入上述引理，得到总定理 \texttt{game\_guarantee}。其输入条件只涉及矩阵的尺寸和收益范围，结论直接约束算法返回的两份有理策略。附录~\ref{sec:elementary-implementation} 的可执行版本使用相同的全域界。
+
+解析归约及整数检查器的可靠性证明只用 Lean 的三个标准公理；总定理额外信任 Lean 编译器对这 $131$ 个有限计算的求值。随稿工程列出每个计算断言及其所检查的子树。这个定理验证的是定理~\ref{thm:upper} 的输出保证。位时间由第~\ref{sec:alg}~节的有理规划分析给出，定理~\ref{thm:forced-window} 的构造见附录~\ref{sec:finite-barrier-proof}。
+
+\paragraph{固定参数下跨轮约束的作用}
+固定同一个 $s$、门函数、势函数、方差分箱以及长时域，只改变式~\eqref{eq:AB}
+所用的斜率上端。在有理点 $(z,u,v)=(1.1286,1.1241,0.9118)$，对未加时域误差的
+同一证书函数得到下列严格界：
+\[
+ \begin{array}{c|ccc}
+ \text{斜率上端}& M & M-9/100&M-3/20\\\hline
+ \mathcal H(z,u,v)&>3.45\cdot10^{-6}&>3.47\cdot10^{-7}&<-1.817\cdot10^{-6}
+ \end{array}
+\]
+当上端为 $M$ 时，这个点已使判据函数取正值。因而在上述固定参数下，即便把时域误差降至零，也无法由式~\eqref{eq:failure-criterion} 排除全程失败。最右一列说明改用 $M_*$ 后该点满足所需的负界。对任意输入的结论来自前述两份全域覆盖。
+
+\subsection{时间平均的两个边界项}\label{sec:moment-ledger}
+以下展开第~\ref{sec:reduction}~节的积分估计。记实际用于分析的截断斜率为 $a(t)$。令 $A_k(t)$ 满足
+$A_k'=\alpha_k(a-A_k)$，初值均取 $a$ 在 $[0,S]$ 上的平均值。在时刻 $t$，
+令 $c_t(\xi)=A_k(t)$ 于 $((k-1)/K,k/K]$。尺度分界为 $2/3$，尾密度为
+$w(\xi)=3/[16(1-3\xi/4)^2]$。三个状态量为
+\[
+ z=A_{2K/3+\ell}(t),\qquad u=\tfrac32\int_0^{2/3}c_t,\qquad
+ v=2\int_{2/3}^1w c_t,\qquad \ell=20.
+\]
+由于 $\int_{2/3}^1 w=1/2$，三者均在 $I=[1/4,4]$。对 $z$ 的尺度权调节取
+\[
+ f(z)=\min\{43/25,\ 1+(z-7/8)_+-(7/20)(z-11/10)_+\},\qquad t_+=\max(t,0).
+\]
+置 $\phi_z(\xi)=3f(z)/4$ 于头部 $[0,2/3]$，$\phi_z=w$ 于尾部。
+令 $g_k(t)$ 为 $\phi_z$ 在第 $k$ 个尺度格上的平均，定义
+\[
+ L_i(t)=\frac1K\sum_k g_k(t)A_k(t)^i=\int_0^1\phi_z(\xi)c_t(\xi)^i\,d\xi,
+ \qquad i=1,2 .
+\]
+
+记时间平均为 $\langle\cdot\rangle$，$H_0=1/(S\alpha_K)$、$H_1=64^{-\ell}$。基准时域的 $H_0=2^{-30}$，长时域的 $H_0=2^{-36}$。
+Cogentic 命题~4.1 的步骤 3 将逐列分离式代入未来时刻 $t$ 所选的最佳列，
+并乘以非负核
+\[
+ W(t,\tau)=\frac{a(t)}K\sum_k g_k(t)\,\alpha_k e^{-\alpha_k(t-\tau)}
+ \qquad(0\le\tau\le t).
+\]
+因此式~\eqref{eq:AB} 的额外损失在加权平均中分别为
+$A\langle\int_0^t W\rangle$ 和 $B\langle\int_0^t W a(\tau)\,d\tau\rangle$。
+前一项中每条指数核的积分至多为一。初值非负又使后一项的卷积至多为 $A_k(t)$。
+对 $\alpha_k^{-1}A'_k=a-A_k$ 和 $(2\alpha_k)^{-1}(A_k^2)'=aA_k-A_k^2$ 积分分部，
+由~\cite[命题 4.1，步骤 2(c)]{cog} 分别得到
+\[
+ \Big\langle\int_0^t W(t,\tau)\,d\tau\Big\rangle\le\langle L_1\rangle+12(H_0+H_1),
+ \qquad
+ \Big\langle\int_0^t W(t,\tau)a(\tau)\,d\tau\Big\rangle\le\langle L_2\rangle+24(H_0+H_1).
+\]
+尾尺度权恒定，其边界项至多为 $12H_0$ 和 $24H_0$。头部尺度权随缓冲支路变化，其速率比满足 $\alpha_{2K/3+\ell}/\alpha_k\le64^{-\ell}$。门函数的 Lipschitz 常数至多为一，头部额外代价分别至多为 $12H_1,24H_1$。于是，若原轨迹一直失败，就可在参考滤波泛函上加 $A L_1+B L_2$，并在有限时间误差中加 $(12A+24B)(H_0+H_1)$。两矩的引入保留了二阶项在给定均值时的波动。
+
+\subsection{共同分离权在时间平均下的收益扣减}\label{sec:shared-ledger}
+在参考证明步骤 4 中，先固定较早的时间 $\tau$，再对各尺度上由未来时刻选中的列取线性收益界。它们都来自时间 $\tau$ 的反馈 $q$，故必须同时满足式~\eqref{eq:shared}。给定两个线性系数，令 $U_+,V_+$ 为各自的正部。经 $\kappa$ 缩放后，收益区间与此半平面交集的支撑函数为
+\[
+ S_\eta=\kappa\left(U_++V_+-b\min\left\{U_+/(1-\eta),V_+/\eta\right\}\right).
+\]
+确实，从 $(1,1)$ 开始只须沿单位代价较小的坐标消去 $b$ 的超额，且 $b\le\min(\eta,1-\eta)$。若有负的线性系数，可以把相应收益坐标置零。参考域 $[0,1]^2\cap\{X+Y\le7/4\}$ 的支撑函数为 $S_0=U_++V_+-\min(U_+,V_+)/4$。
+两支撑函数之差 $S_0-S_\eta$ 恰为
+\[
+ (1-\kappa)|U_+-V_+|+\kappa b
+ \left[\min\{U_+/(1-\eta),V_+/\eta\}-\min(U_+,V_+)/(1-r)\right].
+\]
+若 $\eta\le1/2$，方括号中的量至少为 $\min\{3V_+/4,5(U_+-V_+)_+/4\}$。
+验证时，若 $U_+\ge V_+$，两候选项减去 $5V_+/4$ 分别至少为 $5(U_+-V_+)/4$、$3V_+/4$。若 $U_+<V_+$，下界为零，由 $\eta,1-\eta\le4/5$ 即得。另一半区间交换 $U_+,V_+$。
+为说明这一差值可以保留到尺度积分之后，固定反馈时刻 $\tau$。记
+$(X_j^\kappa,Y_j^\kappa)=\kappa(q(\tau)^\top R e_j,q(\tau)^\top C e_j)$。
+令 $k_i(d)=\alpha_i e^{-\alpha_i d}$，并用 $(\widehat U_i,\widehat V_i)$ 表示
+参考证明步骤 3 在时刻 $\tau$ 得到的一对尺度系数（原文记为 $\widehat\eta_i$ 与 $3\widehat B_i/4$）。
+对任一未来时刻 $t\ge\tau$ 所选的最佳列 $j^*(t)$，式~\eqref{eq:shared} 均给出
+\[
+ \widehat U_i X_{j^*(t)}^\kappa+\widehat V_i Y_{j^*(t)}^\kappa
+ \ \le\ S_{\eta(\tau)}(\widehat U_i,\widehat V_i).
+\]
+右端只依赖 $\tau$ 与 $i$。乘以非负的 $a(t)k_i(t-\tau)$，先对 $t\in[\tau,S]$ 积分，右端便成为
+$B_i^\leftarrow(\tau)S_{\eta(\tau)}(\widehat U_i,\widehat V_i)$，
+其中 $B_i^\leftarrow(\tau)=\int_\tau^S a(t)k_i(t-\tau)\,dt$。
+在这些系数上 $0\le S_{\eta(\tau)}\le S_0\le6$。以 $A_i$ 替换 $B_i^\leftarrow$ 的平均误差因此至多是二者 $L^1$ 跟踪误差的六倍，与~\cite[引理 3.2(2) 及命题 4.1，步骤 4]{cog} 相同。
+可行域包含于 $[0,1]^2$，所以 $S_{\eta(\tau)}$ 对两个线性系数分别为 $1$-Lipschitz。将离散尺度系数换为连续系数也沿用步骤 4 的误差界。以上两次替换都保持 $\eta(\tau)$ 固定。
+
+\input{cross-round/periodic-energy}
+
+最后把 $S_0-S_{\eta(\tau)}$ 沿头部尺度积分。在同一个系数区间 $[D_L,D_0]$ 上取 $32$ 段，对
+$\eta(\tau)\le1/2$ 和 $\eta(\tau)\ge1/2$ 各算一份总和，再取两和的较小者。所得改善 $G_{32}(z,u,v)$ 对该时刻的任一共同权重都成立，具体端点与公式见附录~\ref{sec:cubedata}。尾部同号的改善可以省去。不同 $\tau$ 的权重由各轮反馈分别给出，分段常值已足以取时间平均。
+
+还须核对更换 $f$ 后参考证明的常数。本文的 $f$ 在 $[1/4,7/8]$ 恒为一，值域包含于 $[1,9/5]$，斜率至多一。因此 $zf(z)$ 与 $(z-2)f(z)$ 的 Lipschitz 常数分别至多为 $29/5,39/5$。原证明步骤 1 定义的系数 $\theta$ 在低段随 $z$ 变化，在高段等于 $1/2$，故 $\operatorname{Lip}(\theta f)\le4$。逐项对附录的 $\Lambda_0$ 取差，得 $|\Lambda_0|\le5$，其两坐标 Lipschitz 常数分别至多为 $5151/1600$ 和 $69/160$，均小于四。头部门 $3f(z)/4$ 随时间的 Lipschitz 常数至多 $3\alpha_{2K/3+\ell}$。
+另在参考证明步骤 4 的式 (4.10) 前，对头部尺度 $i\le2K/3$ 使用
+$H_i^{(1)}(z)=\frac34 f(z)\bigl(\frac12-\frac{3(2i-1)}{4K}\bigr)$。
+括号的绝对值至多为 $1/2$，故其 Lipschitz 上界随门函数的更换从 $3/10$ 变为 $3/8$。该处调用步骤 2(a) 时按上界 $1$ 计入误差，原预算仍然足够。
+
+\subsection{给定均值时的快、慢尺度方差}\label{sec:variance-ledger}
+在固定时刻有 $L_1=(fu+v)/2$。对 $L_2$，原泛函的负项 $-r\int\phi_z c_t^2$ 与 $BL_2$ 合并后，平方项系数变为 $-(r-B)$。取
+$I_2=\int_0^{2/3}(c_t-u)^2$。写 $\theta(z)=\min\{1/2,4(z-3/4)_+\}$，在头部定义
+\[
+ D(\xi)=\tfrac12(v+fu-2f)+\tfrac{3f}{2}\Bigl(\xi-\int_0^\xi c_t\Bigr),
+ \qquad g_H(x)=\int_x^{2/3}\mathbf1_{\{D(\xi)>0\}}\,d\xi .
+\]
+令 $\bar g_H=\frac32\int_0^{2/3}g_H$，
+$W_2=\int_0^{2/3}[g_H(x)-\bar g_H-\theta(z)(1/3-x)]^2\,dx$。
+参考证明步骤 6 用 $\int_0^{2/3}(c_t-u)=0$ 消去常数项，再用柯西不等式将头部的波动界为
+$(9f/32)\sqrt{I_2 W_2}$。于是
+\[
+ \sup_{I_2\ge0}\left\{\tfrac{9f}{32}\sqrt{I_2W_2}-\tfrac{3f}{4}(r-B)I_2\right\}
+ =\frac{135 f W_2}{1024(1-5B)} .
+\]
+原证明对 $135fW_2/1024$ 的分段上界 $E_{\rm var}$ 用到 $z\le7/8$ 时 $f=1$ 和 $z>7/8$ 时 $\theta=1/2$，本处仍满足。该界须乘 $(1-5B)^{-1}$，均值平方另外贡献 $B(fu^2+v^2)/2$。
+
+引入两个辅助函数 $P(z,v),Q(v)$，具体有理系数见附录~\ref{sec:cubedata}。
+在三变量函数中减去 $P(z,v)(u-z)+Q(v)(z-v)$。只保留 $k\ge2K/3+2\ell$ 的尾部尺度并将权重归一化，所得均值 $v_{\rm buf}$ 满足 $|v-v_{\rm buf}|\le48\ell/K$。因 $|u-z|\le15/4$，在 $P(z,v)(u-z)$ 中替换 $v$ 至多花费 $180L_{P,2}\ell/K$。对其余头部尺度应用~\cite[命题 4.1，步骤 2(a)]{cog}，代价为 $16M_PH_0+48L_PH_1$。对于第二项，在尾积分中减去 $2wQ(c_t)(z-c_t)$。远尾的 $w$ 质量至多为 $1/2$，参考证明步骤 2(b) 给出 $12M_QH_0+16L_QH_1$。剩余至多 $2\ell-1$ 个尺度，由 $w\le3$、$|z-c_t|\le15/4$ 得其代价至多为 $45M_Q\ell/K$。误差总界采用略宽的 $48M_Q\ell/K$。
+
+设 $\chi(v)=1/4-v/40+2Q(v)$。附录给出的分段曲率检查保证
+$\Phi_z(t)=-(r-B)t^2-\chi(t)(z-t)$ 满足 $\Phi_z''\le-2\gamma$，基准参数取 $\gamma=33/200$，定理~\ref{thm:upper} 使用上文核验的 $\gamma=16499/100000$。
+因为 $Q\in C^1$，此界跨越分段端点仍给出同一强凹系数。
+对尾部概率测度 $2w(\xi)d\xi$ 使用强凹 Jensen 不等式，在均值 $v$ 之外得到
+$-(\gamma/2)\int(c_t-v)^2\,2w\,d\xi$。这项代价与尾部正收益作用于同一条剖面。
+
+具体地，改用尾部坐标 $x=2\int_{2/3}^{\xi}w$，写 $h_0(x)=(1+x)^{-2}$，并以 $c(x)$ 表示新坐标下的尾部剖面。则 $\int_0^1c=v$，且 $d\xi=2h_0(x)dx/3$。
+设 $U(\xi)=2u/3+\int_{2/3}^\xi c_t$，$V(\xi)=\int_\xi^1 wc_t$。
+因 $(UV)'=c_t(V-wU)$，而 $V-wU$ 单调递减，积分中取正部等价于对前缀截止点取最大值。对满足 $c(x)\in I$、$\int_0^1c=v$ 的所有剖面和所有 $p\in[0,1]$，尾部正收益连同方差代价的上界为
+\[
+ J_\gamma=\sup_{c,p}
+ \left\{\tfrac14\left[\left(u+\int_0^p h_0c\right)\left(v-\int_0^p c\right)-uv\right]
+ -\tfrac{\gamma}{2}\int_0^1(c-v)^2\right\}.
+\]
+给定 $a_0\in[0,1]$，置 $g=(h_0-a_0)_+$、$\bar g=\int g$、$V_g=\int(g-\bar g)^2$、$w'=v-\int_0^p c$。前缀满足 $\int_0^p h_0c\le a_0(v-w')+\int gc$。
+把 $c=v+e$ 代入。因 $\int e=0$，$\int g e=\int(g-\bar g)e$。对 $e$ 配方得
+$w'\int(g-\bar g)e-2\gamma\int e^2\le (w')^2 V_g/(8\gamma)$，故
+\[
+ 4J_\gamma+uv\le\max_{0\le w'\le v}
+ \bigl\{w'(u+a_0v+v\bar g)-(w')^2(a_0-V_g/(8\gamma))\bigr\}.
+\]
+若 $u\ge v$，由于 $V(2/3)-w(2/3)U(2/3)=(v-u)/2\le0$，尾部正收益为零。
+否则置 $d_0=v-u,\ x_0=d_0/(4v),\ a_0=(1-x_0)^2$。直接积分给出
+$\bar g=x_0^2,\ V_g=2x_0^3(2-3x_0)/3$。令 $k=x_0(2-3x_0)/(12\gamma)$，对右侧凹二次式在实线上求最大值，得到
+\begin{equation}\label{eq:joint}
+ J_\gamma\le
+ \frac{d_0^2\big[(1+x_0)^2+(1-4x_0)(1+k)\big]}
+ {64\big[(1-x_0)^2-x_0^2k\big]} .
+\end{equation}
+分母中的方括号大于 $1/2$，这是由 $x_0\le1/4,k<1/4$ 得到的。合并两种情形只须取 $d_0=(v-u)_+$。式~\eqref{eq:joint} 同时控制尾部收益和方差。
+
+
+在基准精度 $s=s_\star$，使用式~\eqref{eq:AB} 的 $M$ 并取 $E_{\rm init}=0$。
+将上面的积分估计代入~\cite[命题 4.1，步骤 3--6]{cog}，以附录~\ref{sec:cubedata}
+中的上包络计算，有 $\sup\mathcal H\le-10^{-5}$，
+$E_{\rm time}<9.084\cdot10^{-6}$。二者给出的严格余量超过 $9.16\cdot10^{-7}$。
+因此这组参数同样排除了全时域失败，并在编码长度的多项式时间内给出 $s_\star$-近似均衡。
+
+在基准精度 $s=s_\star$ 下，还可以检验共同分离权的数值贡献。在 $(z,u,v)=(1.51,1.53,1.38)$ 处固定附录~\ref{sec:cubedata} 的全部参数，保留 $G_{32}$ 中的第一项，仅删去含 $\min\{H_-,H_+\}$ 的共同权重项，所得判定函数约为 $-8.3737676773\times10^{-6}$，加上现行有限时间误差 $E_{\rm time}\approx9.0836523476\times10^{-6}$ 后为正。保留该项时，函数值约为 $-3.9690506725\times10^{-5}$，加入同一误差后仍为负。这个比较说明该项对当前参数和误差预算的作用。

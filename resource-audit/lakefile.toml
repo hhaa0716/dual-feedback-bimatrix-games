@@ -1,0 +1,10 @@
+name = "resourceAudit"
+defaultTargets = ["ResourceAudit"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "feedbackAudit"
+path = "../formalization"
+
+[[lean_lib]]
+name = "ResourceAudit"

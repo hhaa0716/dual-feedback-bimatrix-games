@@ -1,0 +1,19 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "canonical_package": "feedbackAudit",
+  "package": "feedbackOracleCost",
+  "canonical_modules": 10,
+  "supplement_modules": 17,
+  "umbrella_modules": 1,
+  "local_modules_built_from_source": 28,
+  "standalone_leanchecker": "deferred",
+  "confirmed_modules_in_standalone_replay": 0,
+  "checked_public_theorems": 325,
+  "checked_local_declaration_records": 1061,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "smoke": "x=[1]; y=[1,0]; lower=-1/2; upper=-1/2; ticks=4564"
+}

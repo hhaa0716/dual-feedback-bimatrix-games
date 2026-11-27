@@ -1,0 +1,19 @@
+{
+  "toolchain": "Lean 4.33.1",
+  "lean_arguments": [
+    "-DwarningAsError=true"
+  ],
+  "library_modules_strictly_compiled": 52,
+  "additional_audit_modules_strictly_compiled": 2,
+  "printed_axiom_checks": 15,
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verified_individual_kernel_replay": [
+    "ResourceAudit.LPHeader"
+  ],
+  "full_library_kernel_replay": "pending",
+  "smoke": "(3, [1, 1, 1 / 3])"
+}

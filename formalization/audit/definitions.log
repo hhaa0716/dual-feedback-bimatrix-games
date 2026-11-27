@@ -1,0 +1,44 @@
+def Feedback.PhysicalConclusion.UniversalBound : Prop :=
+∀ (p : Feedback.CubeCover.Point),
+  Feedback.CubeCover.InsideCube p → Feedback.Cube.finalObjective p.z p.u p.v ≤ -1 / 1000000
+def Feedback.PaperAlgorithm.Certified : {m n : ℕ} →
+  [Nonempty (Fin m)] →
+    [Nonempty (Fin n)] → (Fin m → Fin n → ℚ) → (Fin m → Fin n → ℚ) → ℚ → Option ((Fin m → ℝ) × (Fin n → ℝ)) → Prop :=
+fun {m n} [Nonempty (Fin m)] [Nonempty (Fin n)] R C s out =>
+  ∃ a b,
+    out = some (Feedback.RationalGateOutput.lit a, Feedback.RationalGateOutput.lit b) ∧
+      Feedback.AlgorithmExit.eqm s R C a b ∧
+        Feedback.WeightedTest.rowRegret (Feedback.RationalStage.castMatrix R) (Feedback.RationalGateOutput.lit a)
+              (Feedback.RationalGateOutput.lit b) ≤
+            ↑s ∧
+          Feedback.WeightedTest.colRegret (Feedback.RationalStage.castMatrix C) (Feedback.RationalGateOutput.lit a)
+              (Feedback.RationalGateOutput.lit b) ≤
+            ↑s
+def Feedback.PaperAlgorithm.paperOutput : {m n : ℕ} →
+  [Nonempty (Fin m)] →
+    [Nonempty (Fin n)] →
+      (Fin m → Fin n → ℚ) → (Fin m → Fin n → ℚ) → Feedback.Clock → ℚ → Option ((Fin m → ℝ) × (Fin n → ℝ)) :=
+fun {m n} [Nonempty (Fin m)] [Nonempty (Fin n)] R C c s =>
+  Feedback.PaperAlgorithm.fromSecurity R C c s (Classical.choice ⋯) (Classical.choice ⋯)
+def Feedback.ApproximateRun.solve : {m n : ℕ} →
+  [NeZero m] → [NeZero n] → Feedback.ApproximateRun.Game m n → Option (Feedback.ApproximateRun.Pair m n) :=
+fun {m n} [NeZero m] [NeZero n] g =>
+  let a := g.store;
+  Feedback.ApproximateRun.dispatch a (Feedback.ApproximateRun.security a.R ⋯)
+    (Feedback.ApproximateRun.security a.flip.R ⋯)
+def Feedback.ApproximateRun.security : {m n : ℕ} →
+  [NeZero m] →
+    [NeZero n] →
+      (M : Fin m → Fin n → ℚ) →
+        (∀ (i : Fin m) (j : Fin n), 0 ≤ M i j ∧ M i j ≤ 1) →
+          Feedback.ApproximateLP.Certificate M Feedback.ApproximateRun.error :=
+fun {m n} [NeZero m] [NeZero n] M hM =>
+  Feedback.ApproximateCache.solveCached M Feedback.ApproximateRun.resolution Feedback.ApproximateRun.security._proof_1 ⋯
+def Feedback.AlgorithmExit.eqm.{u_1} : {F : Type u_1} →
+  [Field F] →
+    [LinearOrder F] → {m n : ℕ} → F → (Fin m → Fin n → F) → (Fin m → Fin n → F) → (Fin m → F) → (Fin n → F) → Prop :=
+fun {F} [Field F] [LinearOrder F] {m n} s R C x y =>
+  Feedback.AlgorithmExit.mixed x ∧
+    Feedback.AlgorithmExit.mixed y ∧
+      (∀ (i : Fin m), Feedback.AlgorithmExit.dev R x y i ≤ s) ∧
+        ∀ (j : Fin n), Feedback.AlgorithmExit.dev (Feedback.AlgorithmExit.swap C) y x j ≤ s

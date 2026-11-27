@@ -1,0 +1,70 @@
+ℹ [3007/3011] Built Feedback.ApproximateLP (7.7s)
+info: Feedback/ApproximateLP.lean:182:0: 'Feedback.ApproximateLP.digit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateLP.lean:283:0: 'Feedback.ApproximateLP.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateLP.lean:284:0: 'Feedback.ApproximateLP.score_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateLP.lean:345:0: 'Feedback.ApproximateLP.meanRow_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateLP.lean:382:0: 'Feedback.ApproximateLP.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3008/3011] Built Feedback.ApproximatePrimitives (6.6s)
+ℹ [3009/3014] Built Feedback.ApproximateCache (7.2s)
+info: Feedback/ApproximateCache.lean:168:0: 'Feedback.ApproximateCache.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateCache.lean:169:0: 'Feedback.ApproximateCache.readout_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3010/3019] Built OracleCost.ApproximateCacheBounds (7.0s)
+✔ [3011/3019] Built Feedback.ApproximateMeterBasic (6.3s)
+ℹ [3012/3019] Built Feedback.ApproximateMinCost (6.7s)
+info: Feedback/ApproximateMinCost.lean:135:0: 'Feedback.ApproximateMinCost.pick_eq_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateMinCost.lean:136:0: 'Feedback.ApproximateMinCost.ticks_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3014/3036] Built Feedback.ApproximateMeterSum (5.7s)
+✔ [3015/3036] Built Feedback.ApproximateMeter (6.4s)
+ℹ [3016/3036] Built Feedback.ApproximateDigitCost (5.0s)
+info: Feedback/ApproximateDigitCost.lean:129:0: 'Feedback.ApproximateDigitCost.digits_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateDigitCost.lean:130:0: 'Feedback.ApproximateDigitCost.preprocess_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Feedback/ApproximateDigitCost.lean:131:0: 'Feedback.ApproximateDigitCost.preprocess_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3017/3036] Built OracleCost.EncodedReadout (6.2s)
+ℹ [3018/3036] Built OracleCost.EncodedExtremaCost (6.2s)
+info: OracleCost/EncodedExtremaCost.lean:279:0: 'Feedback.EncodedExtremaCost.runPos_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/EncodedExtremaCost.lean:280:0: 'Feedback.EncodedExtremaCost.runPos_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/EncodedExtremaCost.lean:281:0: 'Feedback.EncodedExtremaCost.runPos_count' depends on axioms: [propext]
+info: OracleCost/EncodedExtremaCost.lean:282:0: 'Feedback.EncodedExtremaCost.runPos_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3019/3036] Built Feedback.ApproximateRoundMeter (6.5s)
+info: Feedback/ApproximateRoundMeter.lean:134:0: 'Feedback.ApproximateRoundMeter.execute_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3020/3036] Built OracleCost.ReadoutCost (5.8s)
+ℹ [3021/3036] Built OracleCost.ReadbackExtrema (5.2s)
+info: OracleCost/ReadbackExtrema.lean:34:0: 'Feedback.ReadbackExtrema.max_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ReadbackExtrema.lean:35:0: 'Feedback.ReadbackExtrema.min_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3022/3036] Built Feedback.ApproximateCachedSolve (6.6s)
+info: Feedback/ApproximateCachedSolve.lean:111:0: 'Feedback.ApproximateCache.solveCached_eq_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3023/3036] Built OracleCost.ApproximateStoreCost (11s)
+info: OracleCost/ApproximateStoreCost.lean:99:0: 'Feedback.ApproximateRoundMeter.store_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3024/3036] Built OracleCost.ApproximatePrepareCost (7.6s)
+info: OracleCost/ApproximatePrepareCost.lean:92:0: 'Feedback.ApproximateRoundMeter.prepare_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3025/3036] Built OracleCost.ReadoutTable (7.1s)
+ℹ [3026/3036] Built OracleCost.ApproximateCoreCost (6.8s)
+info: OracleCost/ApproximateCoreCost.lean:65:0: 'Feedback.ApproximateRoundMeter.round_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateCoreCost.lean:66:0: 'Feedback.ApproximateRoundMeter.execute_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateCoreCost.lean:67:0: 'Feedback.ApproximateRoundMeter.core_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3027/3036] Built OracleCost.ApproximateReadback (6.8s)
+info: OracleCost/ApproximateReadback.lean:77:0: 'Feedback.ApproximateReadback.rowPay_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateReadback.lean:78:0: 'Feedback.ApproximateReadback.colPay_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateReadback.lean:79:0: 'Feedback.ApproximateReadback.arrays_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateReadback.lean:80:0: 'Feedback.ApproximateReadback.row_size_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3028/3036] Built OracleCost.ApproximateOracleKernel (6.2s)
+info: OracleCost/ApproximateOracleKernel.lean:83:0: 'Feedback.ApproximateOracleKernel.run_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateOracleKernel.lean:84:0: 'Feedback.ApproximateOracleKernel.run_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3029/3036] Built OracleCost.ApproximateEncodedOracle (7.1s)
+ℹ [3030/3036] Built OracleCost.ApproximateEncodedWidth (8.9s)
+info: OracleCost/ApproximateEncodedWidth.lean:72:0: 'Feedback.ApproximateEncodedOracle.strategy_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateEncodedWidth.lean:73:0: 'Feedback.ApproximateEncodedOracle.strategy_width_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateEncodedWidth.lean:123:0: 'Feedback.ApproximateEncodedOracle.payoff_width_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3031/3036] Built OracleCost.ApproximateEncodedCost (7.6s)
+info: OracleCost/ApproximateEncodedCost.lean:98:0: 'Feedback.ApproximateEncodedOracle.finish_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateEncodedCost.lean:99:0: 'Feedback.ApproximateEncodedOracle.solve_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3032/3036] Built OracleCost.ApproximateEncodedCorrect (7.9s)
+info: OracleCost/ApproximateEncodedCorrect.lean:100:0: 'Feedback.ApproximateEncodedOracle.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateEncodedCorrect.lean:149:0: 'Feedback.ApproximateEncodedOracle.certificate_eq_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3033/3036] Built OracleCost.ApproximateOraclePolynomial (6.3s)
+info: OracleCost/ApproximateOraclePolynomial.lean:106:0: 'Feedback.ApproximateOraclePolynomial.exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OracleCost/ApproximateOraclePolynomial.lean:107:0: 'Feedback.ApproximateOraclePolynomial.solve_ticks_le_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3034/3036] Built OracleCost.ApproximateOracleContract (5.5s)
+info: OracleCost/ApproximateOracleContract.lean:38:0: 'Feedback.ApproximateOracleContract.fixed_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3035/3036] Built OracleCost (5.9s)
+Build completed successfully (3036 jobs).

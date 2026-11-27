@@ -1,0 +1,547 @@
+{
+  "compiler": "Lean 4.33.1",
+  "strict_flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "module_map_sha256": "62bfec1f89b4df4750b16169a331e69a10074d1ce1e4df378d657198d5c84090",
+  "strictly_compiled_entry_and_modules": [
+    "HostCost",
+    "HostCost.ApproximateCalls",
+    "HostCost.GridPairRank",
+    "HostCost.HostActualRun",
+    "HostCost.HostAgree",
+    "HostCost.HostCandidateCost",
+    "HostCost.HostCandidatePolynomial",
+    "HostCost.HostCandidateRepair",
+    "HostCost.HostCandidateSide",
+    "HostCost.HostCenterCost",
+    "HostCost.HostClockTable",
+    "HostCost.HostComparison",
+    "HostCost.HostControl",
+    "HostCost.HostDispatchCost",
+    "HostCost.HostEndpointCost",
+    "HostCost.HostEndpointOracle",
+    "HostCost.HostEuclidSteps",
+    "HostCost.HostEuclidTrace",
+    "HostCost.HostExplicitInput",
+    "HostCost.HostFilterExecution",
+    "HostCost.HostFilterPolynomial",
+    "HostCost.HostFullBudget",
+    "HostCost.HostFullExecution",
+    "HostCost.HostGridBridge",
+    "HostCost.HostGridCells",
+    "HostCost.HostGridCost",
+    "HostCost.HostGridRanks",
+    "HostCost.HostGridWidths",
+    "HostCost.HostInitialExecution",
+    "HostCost.HostInitialGrid",
+    "HostCost.HostInputCost",
+    "HostCost.HostInputPair",
+    "HostCost.HostJointTheorem",
+    "HostCost.HostNormalize",
+    "HostCost.HostOutput",
+    "HostCost.HostPhysicalBounds",
+    "HostCost.HostPhysicalEndpoint",
+    "HostCost.HostPhysicalLimits",
+    "HostCost.HostPhysicalRound",
+    "HostCost.HostPhysicalRoundRefine",
+    "HostCost.HostPhysicalScan",
+    "HostCost.HostRepairChoice",
+    "HostCost.HostRepairMix",
+    "HostCost.HostResultCases",
+    "HostCost.HostRoundCenter",
+    "HostCost.HostRoundCommon",
+    "HostCost.HostRoundGrid",
+    "HostCost.HostRoundPolynomial",
+    "HostCost.HostRoundRefine",
+    "HostCost.HostRoundWidthPolynomial",
+    "HostCost.HostSecurity",
+    "HostCost.HostSecurityBounds"
+  ],
+  "source_material": "published renamed module sources with the three pinned sibling libraries",
+  "public_checks": [
+    [
+      "lean",
+      "-j1",
+      "-M",
+      "3500",
+      "-DwarningAsError=true",
+      "Smoke.lean"
+    ],
+    [
+      "lean",
+      "-j1",
+      "-M",
+      "3500",
+      "-DwarningAsError=true",
+      "CheckAxioms.lean"
+    ]
+  ],
+  "public_theorem_axioms": {
+    "Feedback.HostJointTheorem.of_cube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Feedback.HostJointTheorem.of_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Feedback.HostFullExecution.encoded_ticks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Feedback.ApproximateCalls.call_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Feedback.ApproximateCalls.output_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Feedback.HostEndpointOracle.run_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Feedback.HostEndpointOracle.run_resources": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Feedback.HostEndpointOracle.Represents.mix_resources": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_dependency_object_fingerprints": {
+    "HostCost": {
+      "source": "e06ce3d425348fd1b3165d71b320937414eff7c5e4599cac23dc434cfd8cae24",
+      "fingerprint": "184549585aead2bbe090e896041f10159327e9e4dbfca2a1f4a1eb813225227a",
+      "object": "a6cfd7fe6ca119dd159e2ecb93b4f8204ff688043f647a50286b0ec9e8796136",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.ApproximateCalls": {
+      "source": "b7a88efaa803003afce85763cec87f84c1a36d70084b9500fe9f561ae858aeb9",
+      "fingerprint": "5b85a6efc7c4ef20ec5004c80785895df0f3ae717621993f53ae85f8d6acdde0",
+      "object": "5ad9bbeebd4e2feeedd721214ec53b4fe2e8f488305d27036bb80f5c58949b64"
+    },
+    "HostCost.GridPairRank": {
+      "source": "44c828a11b25b3e5f861e84556a6e14293d8eb91f998e260740be341b92f92a9",
+      "fingerprint": "be43f63488804880c65526eff417a4178a21affef2121aabbaa09b408700d3ee",
+      "object": "7051c21870799bff5abbe599305a0fdbe2270bd05f9eee9e1988bdcdbd30f1a2"
+    },
+    "HostCost.HostActualRun": {
+      "source": "a78e3a23560efe38ceb650447fd85547136e842fa8930d939e14532a06d7ca0b",
+      "fingerprint": "0d256cdd906f02cd4f00e6d95975893cc0b1f1f7f39df50891ab1c867332fd67",
+      "object": "99b6e52dea03e90d3c254efdc8500717c36b239b409a17ef84b81aa51cfc2bad",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostAgree": {
+      "source": "13b06fdf9e919ad63930858e9e4b13b0b51fbfcf43bbd91a66e41d427b2324f5",
+      "fingerprint": "59643f28c78b6e9e39b8780aea937d06b54a2aa5f9efec772d996bd554233f78",
+      "object": "5e0a45cef565560ba95bffeba4672d0dfc4a36963ad4614e5687d36667eadcbb",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostCandidateCost": {
+      "source": "a34e820c73151cca83839dc5f648984cf0c731c9b6339dee7c4836c935bd2a18",
+      "fingerprint": "b4b454035946daddb184c82839a54504ffc004c2346496d957ca738085b1a85a",
+      "object": "5c32dc029a7970c610fa0cfac138194f0c4341cb3314f4c56b62dd4d696dbfed"
+    },
+    "HostCost.HostCandidatePolynomial": {
+      "source": "6679da0d3faaa86f345fd4a1adc7ca5fc17afb4a43e3be1bdd0d5e8aa8d5a746",
+      "fingerprint": "1b27d7e81a3fc667be337486aa4da250f5aa276c3846a64b4b0ee156de42226f",
+      "object": "bf3a21a1e7c559839b19a916ef0ac7d29ac5c36c56ea359c6fe39c4330492bb9",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostCandidateRepair": {
+      "source": "323bb5dc68fbbb76c1d38f5e8d1a72dd14fbf7b8a0e9bd0f58a0e4715888e361",
+      "fingerprint": "32298d38bc78fbbd8bc6be95183b028a9efcfb676164825b0742381b2783cfc4",
+      "object": "2ed6dd111206915e4e0d62d964dced43b0893c88e243cebeeb799e8b2ec3a142",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostCandidateSide": {
+      "source": "23287e9aa98baf74989eda5eb3a8b83478a1b3287f36a763fc4bd0381556da33",
+      "fingerprint": "fb95bc4266b3906719d9c0cf97c365630e239f051d1a27b9ae2ffd96fd65b13d",
+      "object": "3e28e9a9a0c437e750c50135d2e93a6a00eb2cd2c9e4eaa85f8cab8ae3913539"
+    },
+    "HostCost.HostCenterCost": {
+      "source": "9c5e41434878a0ece18a63f09834bc97256dc7730358de2ea2babf11a92fd4f8",
+      "fingerprint": "369ebdf3c71e20c2e33db0463c56b1828e2a2495daf85e804230fe39ca26005e",
+      "object": "2332e8f7a3791ecf0d0c077eac3fff50a43cf301dfe24c10b292d0874f55f80b",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostClockTable": {
+      "source": "2d9f6f69bf10d05a5f89f56e9994086551b67b5bc5752afdd4afcde4d07d6f32",
+      "fingerprint": "9934ad4bc50be86abf78b7bbfcf3a6f7fa60b6059e1c755fc7314bfdef75d343",
+      "object": "0273c6bae4144e1ab36c61a4449bc3736c5fe33d8d034ada73dab5a188fdfc8e"
+    },
+    "HostCost.HostComparison": {
+      "source": "e999d6e776a20b41fc1ef9db5351d6a30aa63280558079989361233fa65b23ed",
+      "fingerprint": "5e6573c638724ab78f17e6ec21dff9e1b09ce9fa0c7823c0c8ccda94a653e2b1",
+      "object": "deb5f209c31dbffecb795652c76e1bb7e479e0ebb029328ea2dde532ca621fc0"
+    },
+    "HostCost.HostControl": {
+      "source": "3182c640c867fdbb974229c696ff2d8211fcb052e43de9cde2c9c8d4c298882e",
+      "fingerprint": "89b752b351a60157459cc69e0b98817ce9d410789a3c7008e7fe61e568709d7f",
+      "object": "adc42d7c236bb6a9afdc0fe9e2f568886da0de026572cb5f837a699e1a5d1762"
+    },
+    "HostCost.HostDispatchCost": {
+      "source": "5e133716a61b6f78247cfc2c1fd1b74873df986cdf969c170ef879fe0aca5ccd",
+      "fingerprint": "28452ca6618f38a1aab56e9897e5f4d506a05ad5dc5a93c576b966df84116eb0",
+      "object": "56275b79fb6645b47056032b8f9d28d0dd9bf2eefe3296259e97327dcaa76710"
+    },
+    "HostCost.HostEndpointCost": {
+      "source": "3684a11ad7798e73cfe278cdced38504495e128e457ffd2f6b5a2c2f93a1ca05",
+      "fingerprint": "dca89b1faf6087d356389d0bc4430f25e33de2677d51dd5ba6d01c2ed6d9ac50",
+      "object": "d0c0d24c69b205aea4b5622183ee7bd4d3247b40fbdb18f07e0c1481be342c2c"
+    },
+    "HostCost.HostEndpointOracle": {
+      "source": "caca360616fc4b26257585e28ad2dc7ad1ca8d3822820b9786b90c4990ca9272",
+      "fingerprint": "3c4f0fa67ae8c463aa4c57bd7f42a91ad7d5ad0dcdb197b64f2156d1310925eb",
+      "object": "cd83fedb677dd1444eb243176fe12b727f3a08b7222121fa0a55250aab7e24b3",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostEuclidSteps": {
+      "source": "f96a6797d038de1dd873c63fa4d168ffd17ef24aa19659b49e2ca7e621c83f77",
+      "fingerprint": "f96a6797d038de1dd873c63fa4d168ffd17ef24aa19659b49e2ca7e621c83f77",
+      "object": "4de4ede4a36cb01bdf091ed0215b67d92f14716fa5be17516bb16d909e99fd0c"
+    },
+    "HostCost.HostEuclidTrace": {
+      "source": "91f41bfdb579a974805d44c71eab34ffb96c5a2493b81a2ef4110bafd84cec1c",
+      "fingerprint": "1237597ef4476a6c0cb5d6b89399863435287a601f7b63f7fea02fcc21da6705",
+      "object": "9b5ea29aa1ea5ace2ead3d2c7e3e3188689cb7cf0649410fa215f73d6d31f514"
+    },
+    "HostCost.HostExplicitInput": {
+      "source": "1f301e8c95ea5853094192b1a37d46000d06996cef3ab7e05f3c992217eb20ed",
+      "fingerprint": "708bb7f25952115ec1002297a909714f254b8479bd065c4764208a7a395c1f55",
+      "object": "8213f4f8155385df93c77d1ece87c0a5e33a229b5c626f15038f7cab13adb2e8"
+    },
+    "HostCost.HostFilterExecution": {
+      "source": "fda60c59552e942319392c84427da8cf18d32b48d4f3b0ad010657dded7284e1",
+      "fingerprint": "a16df08a5be2d0cf1c7e11f90ead81b8c333c7179a6d135e46179f0733da9082",
+      "object": "a21a9015dcbe1117a331c6be20484ca5edee3ce75143eaa0655506f049d1d26a",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostFilterPolynomial": {
+      "source": "c89d421dd58e9f8b9bbcc2be71e48362481e6c982c80e98c0fd73fdfd211957a",
+      "fingerprint": "21ec47863db395be15d21cd1d51a1363dcfdc402417d219da81b8c7d8daa9164",
+      "object": "58e90cec0c33cbe2f6f1361395655dd96f8096470884de721b9295c936997ab0",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostFullBudget": {
+      "source": "a74e14d1ec43da484b2944ac2ccfa109bc5f9fa262bd8498be4bacf71aa9b464",
+      "fingerprint": "3721830417e66ead8e17374cd9880311b94868e751c9ddf90f75e608ca905049",
+      "object": "358a557474a34d201bc4c7485306955e2987ef004a090fa85cc5bdcdb65c732b",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostFullExecution": {
+      "source": "08f7b955bf693de7ac338e7784f21d26ccab8929355a8d6de9d4593b1deb37a7",
+      "fingerprint": "70e248eddf9e317e170e7175c818a79308074c8936603c77da09323e8f5274ce",
+      "object": "3bb1ca943be8ceb6ff485f791e37fd00a7fd66bd732032b55196c1d099d76ddb",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostGridBridge": {
+      "source": "9799216f7595542087c4cd4ec25abfd46f353c1607b9ac1b8b6613e80e5de22e",
+      "fingerprint": "7ec47a70e23123260301c5bc4cdad8e8301e7394b76de9cdeb347de663acd580",
+      "object": "ee1fd29c0c654853e7149745450a37988e2c84695fae8130e8d14962f74b1187"
+    },
+    "HostCost.HostGridCells": {
+      "source": "c87770de9ca27cac19e4f870b599af580f33560c54f39c5674f431e93e3527c6",
+      "fingerprint": "10d9b93b822fc6f548c7ddc5038c0c5fb618fdeae5f0371e279d240c2ae0bd3d",
+      "object": "097f7338e29bf6e9270041a4994ca2e231ffe63e533016fd81b788256b892c9a"
+    },
+    "HostCost.HostGridCost": {
+      "source": "53903b522e35e35232c6c30211a0a514e9507369fe57a6d82b05776b716b21cf",
+      "fingerprint": "2ed87a5f8aebcae3e321b4240b51b6cbb4e0c30217495848f02f22e51ea8df34",
+      "object": "0ecd4e9a394fa1d1156c073607a0629296cae75282be4bcd296325a5724ca711"
+    },
+    "HostCost.HostGridRanks": {
+      "source": "92066fcdc25881005fcaedf9b39a6d0fc6fe794ef6a6dd105625fedef8c4cca2",
+      "fingerprint": "25bc16c16159a83c727070016e0cb5c0f64a31cd17c2ed3d509ddbf18ed4f81f",
+      "object": "d8b68ca61d091655f8e657f2b353fdba60a80c1bca564e87f420a99234b8d9e5"
+    },
+    "HostCost.HostGridWidths": {
+      "source": "5fff42e3137fb6a3773267df870f60b273e01298c4939f17453097ee73635d6c",
+      "fingerprint": "23daff0d24c61e465a5cc2c70eba0b3af1568b1ebc45ca2e6e474e5f81f09999",
+      "object": "44afdfd6a277a0f2e15de3a669448e5a53a273075f242e1649520ab1831b1787"
+    },
+    "HostCost.HostInitialExecution": {
+      "source": "d66dce9ed2bc0b62a0861f1cc7e0d123b2f039480967c341699a82086f04c0fa",
+      "fingerprint": "b3facb36bf0c760e8b4cba30b06b375044612a61930f85131d3e1d8232355c39",
+      "object": "4808d971ffddc283cc231f5160ba5e6a066925cbe5f7f55c75f9bc78cc9c443e",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostInitialGrid": {
+      "source": "ce1d863840a775ca392e9d245991d9bab5f52dddd253233618d116327524fa0c",
+      "fingerprint": "29c73bc8896a6a5141cfdbb3c8cb5335b024e718f8defcbfb071301d35a01b54",
+      "object": "5a777f6dd89879cae1d3e7c780bbeb8e2fbf40b24c7ddb1b8ee44e78fec13378",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostInputCost": {
+      "source": "d08549665f1036cbcbb8620b6d3b3322a1e05212f49cec6b232e1da10233017a",
+      "fingerprint": "f8f959baac6bb85c3f21ab65d0ef96b7552cba7dc036edfb52b070894c7108a9",
+      "object": "4485a24e8a30cc2839de7671fd44ae302c1a4c81bb76c1e812be214ee4db4b31"
+    },
+    "HostCost.HostInputPair": {
+      "source": "4e76b4b452afba424d93f38aa308df67be5650b92fbc027b41e1d9223220bd40",
+      "fingerprint": "245080693b262e330c2b198b7cac3a3e752f6669f62a2cc344dbafe14e199535",
+      "object": "40e1b11ae0a51506369ce994056bd0f9da2d6b5defe629c2d6d2a06df12c09c0"
+    },
+    "HostCost.HostJointTheorem": {
+      "source": "d732ae4863205993172dc9ed093da535f65c055b8ba33e41a510095731ec1248",
+      "fingerprint": "fd050a376371230588dc0571e2a6725e29e64ff54948327d5c3c2b3af8415c0b",
+      "object": "4f15b94a353b8486059822e07f29ef25e796183d8c16bc09d6c3b87c45200307",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostNormalize": {
+      "source": "504bc88320b7d9a4b333bcb6718ed42d6c334cf0b96d032277ed98f707b68e5f",
+      "fingerprint": "a75fc46dc11489c65f7acb9e608bc18b918aa43993246a9b8766110e50b88a4d",
+      "object": "16bef17df805e348929dcbc75c6c85bd532ffa98283ff7717d1d8c33698861db"
+    },
+    "HostCost.HostOutput": {
+      "source": "03b47cfe2f1c9df49f5cece839236c1fa9151ab44adb4fe6e5a00954808876ef",
+      "fingerprint": "5c778856fe0ff80b4ab16f7a6b313978a0a5927cfec2ce4b6b017e0c52380ef1",
+      "object": "f9694c887ce86dff311c762fe28b6794f955af4a75de30390c99216ab83fb235"
+    },
+    "HostCost.HostPhysicalBounds": {
+      "source": "76bf6bcf41debe150b7530860fefcb3940f7c27a7398b41954410d16660eb066",
+      "fingerprint": "9e7b7755484ee16c6dc2c94f92d2a6454e5e7c077a381b2ffc990e4375c091d7",
+      "object": "79cff2d8bd82837bf355c11494caf3125db83214f0bef6a4c80a2ee96562482e",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostPhysicalEndpoint": {
+      "source": "44d150f15b33f7258d32a2cece7a74100deade3f1753157cabb661afc69b2305",
+      "fingerprint": "004ceadf46dfe3a12ffe19e154ddd8b68be3690517d6048b30356561250f58e9",
+      "object": "25a0c953451b61dcd324d887bf539b33016e0d4dd664550b0f8e5abe21598fb1",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostPhysicalLimits": {
+      "source": "5e84ee2584e4d7b0133bf0bb8dadc75be65696b29d17508c43ce789faa508d62",
+      "fingerprint": "95b101636805ddbcd808bc0af1e94257b597c11c6626894dc6e9ba17a25a2475",
+      "object": "1ebae5bcebeb75689fc98c6e8278bc931f396e9ce3dd55d1d819ef61dffe8baa",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostPhysicalRound": {
+      "source": "54d239c951d24832897f70f95bdaa6df3a7117a27b7e2cb0e4e06eb62b1db770",
+      "fingerprint": "e313ed6a2e8719d418fb907f4b1baceae8f30b721c4f00c713f7536144b77dad",
+      "object": "4939adc712cae0356bd3efb446a48d4d2a9b726f262e4e035fbff4053fad0b30",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostPhysicalRoundRefine": {
+      "source": "9a1837ed93fc1f88140ad0c1563be32d9fcabec874870b69547b327f68010a16",
+      "fingerprint": "234da42715f49a9ddecc867cb95f7dc6cafc0bcf726eaeffcb5e6bb3210737e0",
+      "object": "79c360ea6015f2ec167c4992c2dddbc210ddd7e84021ad481a8a002b2befc200",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostPhysicalScan": {
+      "source": "aba0d33d7b3d3b4f8b9716ddabc0647d0aab06818ec1f67fa075f09b81f3d7c3",
+      "fingerprint": "ccee3aa2a98333b343d3e16ae72dbf2361299cf69fcfa1f0d412036a5be6c94d",
+      "object": "75824481c52d96399aa5a89ee1ef143c4a055ab89a183f16dbd24fb502393b65"
+    },
+    "HostCost.HostRepairChoice": {
+      "source": "5446d10b5e9228991e6425671c79d3589cfdd3a3e39b8ae301a73a31a8ad7938",
+      "fingerprint": "3f9ad8029264e3d78aef21fa20aa93299edc7d5e97f4df954838dca95b47e8e2",
+      "object": "72eba987a6864cf7dfad4d3cd4a6d2622fe3066862566febb99c9a7d9474902c"
+    },
+    "HostCost.HostRepairMix": {
+      "source": "89ebfe6d5c6936169c975067d13a572441716f37d1a6029be707cdb0cf30d479",
+      "fingerprint": "645c8cc3bffdbecbb4ba3d340196360a8346518fa1b95bac2c8cbe9fa7fccb46",
+      "object": "2e98bfa24fca41704e35a60352ff6b44a6973218540091bb5e9b3261d3e83127"
+    },
+    "HostCost.HostResultCases": {
+      "source": "994f61dc689e8212f1f3f06d6e737bd42430205c019ce010346454746e9cddc2",
+      "fingerprint": "46624f8ff3e23d1af26b99049402f89afd05e6d3948aaf8c15f14e683fc13585",
+      "object": "772bc178fadbb04f524a06368cfcbc9c56f9f94fc2bc629f2ae083814be1c224",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostRoundCenter": {
+      "source": "19cffeb026c0a40817f1949ef19e84a849fe258052396686acfa03f6a9436016",
+      "fingerprint": "d3976c40e7532a5209ae38d4b1a044d1aa6892375155109c753049f502e238f6",
+      "object": "63434c67b57fe92e241d460ff2c6a36892df017ce8618f9a5aa4ec4420680a6f",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostRoundCommon": {
+      "source": "7632fc283178cd22b69b781891ef1fb7a64c3641fec739cd869e0cfdd52e7390",
+      "fingerprint": "3c603f97de33c46322269d68c664757d32f69fd2e6b1e918c3bf688ea7a132b7",
+      "object": "82835e4d2a7ae3389a2e35c0565bb12be3751ffb1fb59a47ac0e2a14c458c940",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostRoundGrid": {
+      "source": "bfc833965bf9715bc6ec550849d8a48477cc30e31ff629fb2d88e9149af4ecde",
+      "fingerprint": "25701b85917f29f80a7b5875e4cdec57912fd8b9ef1069ad4a9b4cd96dd89c13",
+      "object": "27ee31ac220b6f8f01d88ec0f00ea13a4a327d5da299f805625fcd3a8c498db9",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostRoundPolynomial": {
+      "source": "5e8df3d691e5465b30f51b7f790ca374f36b741fac17c946190f0c2dff615a21",
+      "fingerprint": "771e7a3cb17326dac583ed36f69684f5583b7613f7284d6534e1f1eb9d101a57",
+      "object": "d2a5b3fa3efb91a900fe353e76713d3a60afc378e40564e970f0b398db1c3a7c",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostRoundRefine": {
+      "source": "b6a6628279ae854979398e3e2bace769decc54bd7c744510632214184c8520e7",
+      "fingerprint": "9d8d30d032349d5ac7b356744bd1f43796f5cd676b1bbc5e1090fab072e14563",
+      "object": "533d6ac933b271b3b29a8b15794f4d696c6e581bdd2b52785f5b0b14427831d1"
+    },
+    "HostCost.HostRoundWidthPolynomial": {
+      "source": "b66ddbb1cba029b64d83371641ef3a742022242dc2ab2a5d8d94b007baf552ec",
+      "fingerprint": "e55ac78a29efd947aaf6af563e3c1b3f15ccf8d774cd7c22b44c7e84f7e178bb",
+      "object": "da86e6c7c6119ff465959a24f2cc9333b77a3c39d955a565fa2c30f9e2bae9c9",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostSecurity": {
+      "source": "eb5d20d3bf2c789c06f46f9285229319f0834e9ec345024cbd3a8b4859fe5aa6",
+      "fingerprint": "cfb9123b431aba7db06d536908e2377eafeb747b3477b7e407c6cba6361c4573",
+      "object": "31e89ff3e8f4b005d9605965a36bcee77d7e93796b322f58b89fb045000775b1",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    },
+    "HostCost.HostSecurityBounds": {
+      "source": "5ed0dc5a8deff90de2f42c8bb45a2600d85cedd5cf33b00e578418b3dc0f562e",
+      "fingerprint": "5fab0edbdc04af8048f473281c02fb3eb7d3ce7aa8e13bb1ab637ee6b1998ffa",
+      "object": "8dc682ebfd5a845493126d1bf6fc64450383b927ddda4eff1d0fa0d1983ad94a",
+      "flags": [
+        "-j1",
+        "-M",
+        "3500",
+        "-DwarningAsError=true"
+      ]
+    }
+  }
+}

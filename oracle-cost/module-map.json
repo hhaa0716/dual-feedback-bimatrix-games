@@ -1,0 +1,181 @@
+{
+  "Feedback.ApproximateCache": {
+    "module": "Feedback.ApproximateCache",
+    "owner": "feedbackAudit",
+    "sha256": "8e296ba87ce438055479a196904330fc159bc36453c1a18206bbda08765b8cc0",
+    "source": "Feedback/ApproximateCache.lean"
+  },
+  "Feedback.ApproximateCacheBounds": {
+    "distributed_sha256": "bd3c6e6f4df8ef3466e3b2cee7df88f0b505d3ee40be319c6163f27b709c34a5",
+    "module": "OracleCost.ApproximateCacheBounds",
+    "owner": "feedbackOracleCost",
+    "sha256": "bd3c6e6f4df8ef3466e3b2cee7df88f0b505d3ee40be319c6163f27b709c34a5",
+    "source": "Feedback/ApproximateCacheBounds.lean"
+  },
+  "Feedback.ApproximateCachedSolve": {
+    "module": "Feedback.ApproximateCachedSolve",
+    "owner": "feedbackAudit",
+    "sha256": "a0e6418affd4f273cc1645a8a15abdd04ef9a2e33493228396658a104cf6a4ec",
+    "source": "Feedback/ApproximateCachedSolve.lean"
+  },
+  "Feedback.ApproximateCoreCost": {
+    "distributed_sha256": "51b48a083109ab47380056407c1216c6347c0ca687d5a0bd638a4b3830e79733",
+    "module": "OracleCost.ApproximateCoreCost",
+    "owner": "feedbackOracleCost",
+    "sha256": "c9471c92deb67c52efd02b598abf6c3728d2c7bab96622851fca948e547505c1",
+    "source": "Feedback/ApproximateCoreCost.lean"
+  },
+  "Feedback.ApproximateDigitCost": {
+    "module": "Feedback.ApproximateDigitCost",
+    "owner": "feedbackAudit",
+    "sha256": "81bf8a573e767652c015d1dcd0fccb71f559727b6067d479993a1ab0236ba02b",
+    "source": "Feedback/ApproximateDigitCost.lean"
+  },
+  "Feedback.ApproximateEncodedCorrect": {
+    "distributed_sha256": "27b9c865d4077ac3ce2c6232d57c2aa21b6c4d4e2b56f7342f479a6f12c78bb0",
+    "module": "OracleCost.ApproximateEncodedCorrect",
+    "owner": "feedbackOracleCost",
+    "sha256": "2a0c3b81eec50520848e3bd813fa3e5bd94bd7f5ad92b31fba5de0a1cc7a057a",
+    "source": "Feedback/ApproximateEncodedCorrect.lean"
+  },
+  "Feedback.ApproximateEncodedCost": {
+    "distributed_sha256": "abd93094d7b386c7f03f4a3698b589e2486e256cf3cc86618100051f44420534",
+    "module": "OracleCost.ApproximateEncodedCost",
+    "owner": "feedbackOracleCost",
+    "sha256": "b3155d3c889711b3b51b555683336dbcdd0d18fadc50900984ad03ae2db4563c",
+    "source": "Feedback/ApproximateEncodedCost.lean"
+  },
+  "Feedback.ApproximateEncodedOracle": {
+    "distributed_sha256": "1b81d17535956b9aef0e16e6b89cc6e363c64012228f7b14510eb6394ffc5891",
+    "module": "OracleCost.ApproximateEncodedOracle",
+    "owner": "feedbackOracleCost",
+    "sha256": "043798af757a71714a8f924f78c1a46d9f4edefd3dcc2a29b51f708fbb9c9217",
+    "source": "Feedback/ApproximateEncodedOracle.lean"
+  },
+  "Feedback.ApproximateEncodedWidth": {
+    "distributed_sha256": "b1b75a11341f706ea88dd3126919bb652db23354818cf8737c34895c9d8e8cc8",
+    "module": "OracleCost.ApproximateEncodedWidth",
+    "owner": "feedbackOracleCost",
+    "sha256": "25c64311e851d94303785bb877953a5ceab7c0d865a083b2ba74c0062f3b2272",
+    "source": "Feedback/ApproximateEncodedWidth.lean"
+  },
+  "Feedback.ApproximateLP": {
+    "module": "Feedback.ApproximateLP",
+    "owner": "feedbackAudit",
+    "sha256": "8e0728ceacd8610ffc73ea0c2bb15198d89a019244dd7fa2a615e3a5647f3174",
+    "source": "Feedback/ApproximateLP.lean"
+  },
+  "Feedback.ApproximateMeter": {
+    "module": "Feedback.ApproximateMeter",
+    "owner": "feedbackAudit",
+    "sha256": "af82a918921fad2f3be1f84c3735717326c27f886ce3b1f0c19c23197a82c315",
+    "source": "Feedback/ApproximateMeter.lean"
+  },
+  "Feedback.ApproximateMeterBasic": {
+    "module": "Feedback.ApproximateMeterBasic",
+    "owner": "feedbackAudit",
+    "sha256": "ff2575b497490b9c656f4cb64779c0fc9b8998b9ddd18b4c07eb81f0288d063b",
+    "source": "Feedback/ApproximateMeterBasic.lean"
+  },
+  "Feedback.ApproximateMeterSum": {
+    "module": "Feedback.ApproximateMeterSum",
+    "owner": "feedbackAudit",
+    "sha256": "9e95ca0bd59aafe83b7f5bff488c5f06b4035262fa6083b5e9f8f49a7aa1f486",
+    "source": "Feedback/ApproximateMeterSum.lean"
+  },
+  "Feedback.ApproximateMinCost": {
+    "module": "Feedback.ApproximateMinCost",
+    "owner": "feedbackAudit",
+    "sha256": "68688b20927707c9b4201d1255d06f05c9a64a3cba61e180ccaad513c27ea521",
+    "source": "Feedback/ApproximateMinCost.lean"
+  },
+  "Feedback.ApproximateOracleContract": {
+    "distributed_sha256": "fd60b7270f7064c4d195d79dc93c6b7c785941870606d47b2d7d37c402e7b053",
+    "module": "OracleCost.ApproximateOracleContract",
+    "owner": "feedbackOracleCost",
+    "sha256": "2f2df0b94bdf54a0338c537c55744a9c831c8f0e894d6ddb77a74d8107f79f16",
+    "source": "Feedback/ApproximateOracleContract.lean"
+  },
+  "Feedback.ApproximateOracleKernel": {
+    "distributed_sha256": "7fe4ed5f571287231fccf872af22407af7648b1ccdb3c0598662bd3c7fb8cc10",
+    "module": "OracleCost.ApproximateOracleKernel",
+    "owner": "feedbackOracleCost",
+    "sha256": "6605ea8f74a0d64635413e60f2352180ea8c9ecffa474ef29bc980722066c8a2",
+    "source": "Feedback/ApproximateOracleKernel.lean"
+  },
+  "Feedback.ApproximateOraclePolynomial": {
+    "distributed_sha256": "fd1dacc4922144f0c7e1247a304dda69095a9a9b46e89427b2137b81e3a48eec",
+    "module": "OracleCost.ApproximateOraclePolynomial",
+    "owner": "feedbackOracleCost",
+    "sha256": "f099c3a7f8ea7aaa14b621d10a547da090995a95c1fbab2a5f905137a2b7b17e",
+    "source": "Feedback/ApproximateOraclePolynomial.lean"
+  },
+  "Feedback.ApproximatePrepareCost": {
+    "distributed_sha256": "520cc072377f09a373fc7b44f0e76a47cd6930949d24993a7ebb16ce9501ca30",
+    "module": "OracleCost.ApproximatePrepareCost",
+    "owner": "feedbackOracleCost",
+    "sha256": "1d5464112e9e6af5385f48279297849e6788d042325633e0903a3f86782f3c9a",
+    "source": "Feedback/ApproximatePrepareCost.lean"
+  },
+  "Feedback.ApproximatePrimitives": {
+    "module": "Feedback.ApproximatePrimitives",
+    "owner": "feedbackAudit",
+    "sha256": "d1334bb33abd93347f1fd4de3031cec1f45a7de7aa8be66e1da6794a2e83202c",
+    "source": "Feedback/ApproximatePrimitives.lean"
+  },
+  "Feedback.ApproximateReadback": {
+    "distributed_sha256": "ffea05eea25bf9465e2580cfd7981849d59fa8756f31569731bfd4fa06116de8",
+    "module": "OracleCost.ApproximateReadback",
+    "owner": "feedbackOracleCost",
+    "sha256": "410b24ea7c7aaacda2455fc2d70eda342f47a5e8538cd97d5257a9b719ed0b35",
+    "source": "Feedback/ApproximateReadback.lean"
+  },
+  "Feedback.ApproximateRoundMeter": {
+    "module": "Feedback.ApproximateRoundMeter",
+    "owner": "feedbackAudit",
+    "sha256": "3d56bdc5026f7bf44b2040960c8241d3914de2bc21945012ce13afbbc058adb3",
+    "source": "Feedback/ApproximateRoundMeter.lean"
+  },
+  "Feedback.ApproximateStoreCost": {
+    "distributed_sha256": "18275f59c1fe141fa786a65a7a48bb06e1d0d6681e30e6ac6ea8141d1e502506",
+    "module": "OracleCost.ApproximateStoreCost",
+    "owner": "feedbackOracleCost",
+    "sha256": "0b07d86fc444a605b0f15d25fb90a5556b153fff482311d21e7f734a5576f700",
+    "source": "Feedback/ApproximateStoreCost.lean"
+  },
+  "Feedback.EncodedExtremaCost": {
+    "distributed_sha256": "3492d8082d100b7c46bdca5d882825aee94228f00608af47660c8ccf8a00c7d0",
+    "module": "OracleCost.EncodedExtremaCost",
+    "owner": "feedbackOracleCost",
+    "sha256": "3492d8082d100b7c46bdca5d882825aee94228f00608af47660c8ccf8a00c7d0",
+    "source": "Feedback/EncodedExtremaCost.lean"
+  },
+  "Feedback.EncodedReadout": {
+    "distributed_sha256": "f4484a86c185580cd6ae29f95e4388f14f1e2a3891db0ae6c62f72e1ec991d6e",
+    "module": "OracleCost.EncodedReadout",
+    "owner": "feedbackOracleCost",
+    "sha256": "f4484a86c185580cd6ae29f95e4388f14f1e2a3891db0ae6c62f72e1ec991d6e",
+    "source": "Feedback/EncodedReadout.lean"
+  },
+  "Feedback.ReadbackExtrema": {
+    "distributed_sha256": "02dab9a66d95009b4471be840bd7c3c07a6fa5fb1c5bf7835a7b62e7ae6b4750",
+    "module": "OracleCost.ReadbackExtrema",
+    "owner": "feedbackOracleCost",
+    "sha256": "eb1d606999082c43814c5e73a678715b81063c9e3abfc9df7351face28960dda",
+    "source": "Feedback/ReadbackExtrema.lean"
+  },
+  "Feedback.ReadoutCost": {
+    "distributed_sha256": "b650e292e77a2d4c9004a7cfc3e5f77844eb331fe4fe6e8fe997e0da89b22ba0",
+    "module": "OracleCost.ReadoutCost",
+    "owner": "feedbackOracleCost",
+    "sha256": "f006558d0d7f2fd8f74bfb96cc6dcb8d60ba4d2ecdded08ce34b7ef9c1fcf101",
+    "source": "Feedback/ReadoutCost.lean"
+  },
+  "Feedback.ReadoutTable": {
+    "distributed_sha256": "2b0c9582fe2993620a7600d89065e4f0b0815fa5897e1f034e21940a7975cd5a",
+    "module": "OracleCost.ReadoutTable",
+    "owner": "feedbackOracleCost",
+    "sha256": "8a50e9d1da8a77c84df159eeeb9ecdd91c1c5e884a48b3684ce7426c921716cd",
+    "source": "Feedback/ReadoutTable.lean"
+  }
+}

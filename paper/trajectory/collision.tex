@@ -1,0 +1,41 @@
+% Best-column collision theorem; insert after the minimax theorem/stability proof.
+\subsection{真实最佳列造成的损失}\label{sec:column-collision}
+在第~\ref{sec:gate}~节的最优锚比例和尺度权下，头部收益是 $H(u)(X+Y)$，尾部收益是 $-L(u)Y$，其中
+\[
+ H(u)=\tfrac34(1-\tfrac32u)\mathbf1_{[0,2/3]}(u),\qquad
+ L(u)=\bigl[\tfrac3{16}(1-3u/4)^{-2}-\tfrac34\bigr]\mathbf1_{(2/3,1]}(u).
+\]
+两个函数均非负且各有积分 $1/4$。抽象松弛允许头部取得 $X+Y=1+\ell$、尾部取得 $Y=0$，其中 $\ell=1-s/(1-s)$。真实轨迹偶尔会在头部和尾部选到同一个最佳列。对同一份反馈读取这个列，其 $Y$ 收益在两个尺度上相同。
+
+\paragraph{定理（保持同一列标签的常斜率收益界）}
+从实际执行中取一个长度为 $N$ 的窗口，按 $v=0,\ldots,N-1$ 编号。假设每轮在反馈 $q_v$ 处的逐纯列检验都失败。记 $J_t$ 为第 $t$ 轮中心的一份真实列最佳回应，$\nu_j=N^{-1}|\{t:J_t=j\}|$。令
+$X_v(j)=q_v^\top R e_j$、$Y_v(j)=q_v^\top C e_j$。把 $[0,1]$ 分为 $K$ 个等长尺度格 $I_i$，取实际离散滤波系数 $p_i=h64^{1-i}$ 及延迟核 $w_i(d)=p_i(1-p_i)^{d-1}$，$d\ge1$。定义两个概率分布
+\[
+ P(d)=4\sum_{i=1}^K\left(\int_{I_i} H\right)w_i(d),\qquad
+ Q(d)=4\sum_{i=1}^K\left(\int_{I_i} L\right)w_i(d).
+\]
+对任一分布 $A$ 和反馈收益 $V_v(j)$，写
+$[A V_v]_v=\sum_{d=1}^{N-1-v} A(d)V_v(J_{v+d})$。超出窗口的项置零，不重新归一化。则
+\[
+ S_N:=\frac1{4N}\sum_{v=0}^{N-1}
+   \bigl([P(X_v+Y_v)]_v-[QY_v]_v\bigr)
+ \ \le\ \frac{1+\ell}{4}-\frac{\ell}{4}\sum_j\nu_j^2+\frac{b_Q(N)}4,
+\]
+其中 $b_Q(N)=\mathbb E_{d\sim Q}\min\{1,d/N\}\le\min\{1,1/(Np_K),64/(7KNp_K)\}$。若 $S_N$ 距抽象上界 $(1+\ell)/4$ 至多为 $\delta$，则窗口内最佳列的有效个数 $1/\sum_j\nu_j^2$ 至少为 $\ell/(4\delta+b_Q(N))$。本式检验真实路径在常斜率最优尺度权下的收益，允许不同轮次出现不同分离权及不同极点。
+
+\textit{证明。} 将窗口中的列标签按周期 $N$ 延拓；这一步只用于估计标签的复用。固定 $v$，以 $P_{vj},Q_{vj}$ 表示两种延迟核选中标签 $j$ 的概率。先按标签归并，再在 $[0,1]^2\cap\{X+Y\le1+\ell\}$ 中逐标签优化，得到精确的松弛值
+\[
+ \frac14\sum_j\max_{X,Y}\{P_{vj}(X+Y)-Q_{vj}Y\}
+ =\frac{1+\ell}{4}-\frac{\ell}{4}\sum_j\min\{P_{vj},Q_{vj}\}.
+\]
+在 $P_{vj}\ge Q_{vj}$ 时选 $(1,\ell)$，其余情形选 $(1,0)$ 即取等。此处允许对每个反馈、每个标签独立指定收益。分组后的重叠同时界住两种损失：$\sum_j\min(P_{vj},Q_{vj})$ 至少为 $\sum_d\min(P(d),Q(d))$，也至少为 $\sum_jP_{vj}Q_{vj}$。后一项是从同一 $v$ 独立取两种延迟时的同列概率。
+
+均匀选 $v$，独立取延迟 $D_P,D_Q$。对单一几何核，作用于任一 $N$ 次单位根 $z$ 的 Fourier 乘子为 $\mathcal L_p(z)=pz/[1-(1-p)z]$。对两种速率，$\operatorname{Re}(\mathcal L_p(z)\overline{\mathcal L_q(z)})\ge0$，因为分子为 $pq$，分母的实部为
+$1+(1-p)(1-q)-(2-p-q)\operatorname{Re}z\ge pq$。对速率取任意概率混合仍保留此性质。将 Parseval 等式用于每个标签的指示序列，并将平滑后的两个序列取内积。零频贡献为 $\sum_j\nu_j^2$，其余频率的贡献相加非负，故 $\Pr[J_{v+D_P}=J_{v+D_Q}]\ge\sum_j\nu_j^2$。
+
+逐纯列失败给出 $X_v(j)+Y_v(j)\le1+\ell$。无论两个延迟取得什么列，头部缺额 $1+\ell-X_v-Y_v$ 及尾部代价 $Y_v$ 都非负。在两列相同时，二者之和是 $1+\ell-X_v\ge\ell$。故周期延拓后的收益至多为 $(1+\ell-\ell\sum_j\nu_j^2)/4$。回到原窗口，删去头部越界项只能降低收益，删去尾部越界项至多把收益提高 $b_Q(N)/4$。最后，由 $4L\le9$，$Q$ 赋给每个尺度格的权重至多 $9/K$，故
+$\mathbb E_Q d\le (9/K)\sum_{i=1}^K p_i^{-1}\le64/(7Kp_K)$。有效个数的结论由移项即得。\hfill$\square$
+
+还可以合并列方收益相近的列。将列划为若干组 $B$，各组在矩阵 $C$ 的列向量间的 $\ell^\infty$ 直径为 $e_B$，被选频率为 $\nu_B=\sum_{j\in B}\nu_j$。同组两列在任一反馈 $q_v$ 处的列收益之差至多为 $e_B$，两项损失之和至少为 $(\ell-e_B)_+$。对每个组的指示序列重复上面的论证，即可把定理中的 $\ell\sum_j\nu_j^2$ 换为 $\sum_B(\ell-e_B)_+\nu_B^2$。
+
+例如，在边界项可以忽略时，若窗口中至多有十个不同的最佳列，抽象上界至少损失约 $\ell/40$。该定理控制窗口的时间平均。输入列数随维数增长时，这个损失可以变小；它本身不能推出更低的全输入近似保证。

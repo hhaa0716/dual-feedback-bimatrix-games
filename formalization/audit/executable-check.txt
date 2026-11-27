@@ -1,0 +1,6 @@
+初等有理算法的目标文件核验
+Lean 声明  Feedback.ApproximateRun.solve
+生成的 C 模块  Feedback/ApproximateRun.c
+构建命令  leanc -O0 -c ApproximateRun.c -o ApproximateRun.o
+目标文件中的全局函数符号  0000000000000000 T lp_feedbackAudit_Feedback_ApproximateRun_solve
+Lean 为实际固定参数求解器生成了 C 函数。该模块包含对缓存有理例程 ApproximateCache.solveCached 的实际调用。目标文件中已核对求解器的全局函数符号。

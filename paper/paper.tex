@@ -1,0 +1,254 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=24mm,right=24mm,top=21mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
+\usepackage{tikz}
+\usepackage{capt-of}
+\newcommand{\besttarget}{0.198515}
+\definecolor{ink}{HTML}{182C34}\definecolor{teal}{HTML}{166568}
+\hypersetup{unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={利用对偶反馈改进双矩阵博弈的近似均衡保证},pdflang={zh-CN}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}利用对偶反馈改进双矩阵博弈的近似均衡保证}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=14pt,afterskip=6pt},
+subsection={format=\large\bfseries\color{ink},beforeskip=9pt,afterskip=5pt},
+paragraph={format=\normalsize\bfseries\color{ink},beforeskip=5pt,afterskip=.6em}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\setlength{\parskip}{0.8pt}\raggedbottom\allowdisplaybreaks[2]
+
+\newcounter{mainresult}
+\newcommand{\mainresult}[2]{\par\addvspace{.55\baselineskip}\noindent
+  \refstepcounter{mainresult}\label{#1}\textbf{定理~\themainresult（#2）}\quad\ignorespaces}
+\newcounter{auxresult}[section]
+\renewcommand{\theauxresult}{\thesection.\arabic{auxresult}}
+\newcommand{\auxresult}[2]{\par\addvspace{.55\baselineskip}\noindent
+  \refstepcounter{auxresult}\label{#1}\textbf{定理~\theauxresult（#2）}\quad\ignorespaces}
+
+\begin{document}\color{ink}\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries 利用对偶反馈改进双矩阵博弈的近似均衡保证\par}
+\vspace{4pt}{\small 研究预印本\quad 2026 年 11 月 28 日\par}
+\end{center}
+\begin{quote}\small
+\textbf{摘要}\quad 对显式给出的、收益在 $[0,1]$ 内的有理双矩阵博弈，我们给出一个确定性多项式时间算法，计算最大单方遗憾至多为 $\besttarget$ 的混合策略对。Cogentic 的 $1/5$ 算法在每轮线性规划失败后，将其对偶行策略送入多个更新速度不同的滤波器。我们在同一行策略上再优化一次混合列策略。若这一步仍失败，一个共同的对偶权重便同时约束所有列的收益。进一步，过去各轮的规划都检验过当前最佳列，而更新较快的滤波器仍保留近期反馈在该列上的收益。由此可将预热后每个失败轮次的对偶斜率上界降低 $3/20$，并用三变量区间证书排除全程失败。反过来，对每个有理数 $4/21\le s<(2-\sqrt2)/3$，我们构造有限有理博弈，使同一算法在规定时域内的每一轮都失败，且每轮的最佳列与行反馈均唯一。两个结果从上、下两侧限制了这套滤波算法能保证的精度。
+\end{quote}
+
+\section{问题与主要结果}
+在双矩阵博弈中，若双方单独改变策略都至多增收 $s$，就得到了一个 $s$-近似纳什均衡。对于显式给出的任意博弈，确定性多项式时间算法能保证多小的 $s$？Cogentic 的算法达到了 $s=1/5$~\cite{cog}。该算法在当前行策略上搜索混合列，若失败便得到一份新的对偶行策略 $q$。原算法先将 $q$ 与各纯列配对，检验失败后再送入滤波器。在 $q$ 上也搜索混合列会怎样？第~\ref{sec:mixed-example}~节的 $3\times2$ 例子中，两条纯列均失败，均匀混合却给出精确均衡。我们把这次搜索加入算法，并利用它在失败时给出的共同约束。
+
+设 $m,n\ge1$，$R,C\in([0,1]\cap\mathbb Q)^{m\times n}$ 分别为行方与列方的收益矩阵，输入总二进制编码长度为 $L$。对混合策略 $x\in\Delta_m$、$y\in\Delta_n$，两方的遗憾分别为
+\[
+ f_1(x,y)=\max_i e_i^\top Ry-x^\top Ry,\qquad
+ f_2(x,y)=\max_j x^\top Ce_j-x^\top Cy .
+\]
+记 $\operatorname{Reg}(x,y)=\max\{f_1(x,y),f_2(x,y)\}$。满足 $\operatorname{Reg}(x,y)\le s$ 的策略对称为加性 $s$-近似纳什均衡。
+
+\mainresult{thm:upper}{全输入近似保证}
+存在确定性算法，对任意上述输入在 $\operatorname{poly}(L)$ 位时间内输出编码长度为 $\operatorname{poly}(L)$ 的有理混合策略对 $(x,y)$，满足
+\[
+                      \operatorname{Reg}(x,y)\le \frac{39703}{200000}=\besttarget .
+\]
+
+把目标误差调低而保持更新与退出规则时，算法还能否保证成功？令 $T$ 为第~\ref{sec:alg}~节规定的轮数上限。下面的反例同时适用于该节的两组时间参数。
+
+\mainresult{thm:forced-window}{全时域失败构造}
+令 $s_c=(2-\sqrt2)/3$。任取有理数 $4/21\le s<s_c$，固定两组时间参数中的任一组。对每个整数 $1\le N\le T$，存在一个显式有限有理双矩阵博弈，其初始安全值使算法进入滤波阶段，且每对纯策略均未通过目标加权检验。无论如何选取合法最优解，前 $N$ 轮的三项检查（中心处的规划、反馈与纯列的配对、反馈处的参考规划）均严格失败。在这 $N$ 轮中，每轮中心的最佳列和首次规划返回的行反馈均唯一，对偶斜率恒为一。特别地，可取 $N=T$。博弈维数可以随 $N$ 增长。
+
+固定定理~\ref{thm:upper} 的时间参数。令 $s_{\rm stop}$ 为使算法对每个输入、每种合法择优均在 $T$ 轮内退出的有理精度 $s\in[4/21,1/5)$ 的下确界。两个定理给出
+\[
+                   s_c\le s_{\rm stop}\le\besttarget .
+\]
+上界给出一个可保证的精度，下界排除 $s_c$ 以下整个区间。推论无须假定退出性质随 $s$ 单调。
+
+\paragraph{上界的证明思路}
+我们将首次规划返回的行策略 $q$ 固定，再从全部混合列策略中寻找可与它配对的解。若找到，算法即可输出近似均衡。否则，第二次规划的对偶权重确定一个半平面，$q$ 在所有列上的收益对都必须落在其中。因此，同一轮里的快、慢尺度必须共用这一个权重。
+Cogentic 在时间积分中已将本轮最佳列 $j$ 代回过去各轮的约束~\cite[命题 4.1]{cog}。这里进一步问，这些约束对本轮失败的对偶斜率有何影响。当过去的中心与当前中心接近时，当时选 $j$ 的列遗憾很小。过去的规划仍然失败，就迫使其行反馈在 $j$ 上有较高收益。更新较快的支路把这些收益带到本轮，因此本轮的对偶斜率受到更强的上界。第~\ref{sec:feedback} 节证明这两条约束。第~\ref{sec:reduction} 节对沿途的收益与斜率方差一起取平均，将全程失败归结为一个只含三个实变量的必要条件，再用区间算术证明该条件不成立。
+
+\paragraph{反例的证明思路}
+第~\ref{sec:finite-barrier} 节反向设计一张收益表，让第 $t$ 轮选中指定的列 $J_t$，并恰好返回指定的行 $U_t$。由于所有轮次共享同一张表，调整某一格来控制本轮，也会影响算法在过去和未来所见的约束。构造按时间差安排主列的收益，再用一条校准列使首次规划有两个取等约束，从而固定下一份反馈。其余列和一条额外的行保证另外两项退出检查也失败。对反馈序列作归纳，就得到定理~\ref{thm:forced-window} 要求的整段运行。
+
+\paragraph{与已有保证的关系}
+Cogentic 给出了多尺度滤波、离散轨迹的连续近似以及相应的积分估计~\cite{cog}。仅保留其原权重并调整退出阈值，已有严格余量即可给出 $29999/150000=0.199993\ldots$（附录~\ref{sec:slackcontrol}）。本文进一步利用同一反馈的共同分离权重、同一斜率剖面的收益与方差，以及历史规划对当前最佳列的约束。对偶策略在近似均衡算法中已有多种用途。Deligkas、Fasoulakis 与 Markakis 扩充驻点法中的候选策略~\cite{dfm}，Li 与 Li 改进了策略混合~\cite{ll}，Gondauri 的预印本跨轮使用规划的对偶信息~\cite{gond}。Chen 等则给出一个 $3\times3$ 博弈，使指定驻点及对偶策略所张成的两条线段上的最优遗憾仍约为 $0.339321$~\cite[定理 1]{chen}。本文的反例控制从初值直到时域终点的每次规划与择优。两项主结果均为最坏情形结论。保证上界所需的固定时域极大。附录~\ref{sec:postprocess} 另行检验了一轮对偶后处理在公开算例上的效果。
+
+
+\section{带有两次线性规划的滤波算法}\label{sec:alg}
+给定行策略 $x$，我们先问能否为它找到一个合适的列策略。下面的线性规划要么给出这样一个列策略，要么给出今后仍可使用的行反馈。
+
+\subsection{固定行策略时的加权检验}
+对 $0<p\le1/2$ 定义
+\[
+ \Psi_p(a,b)=(1-p)\max(a,b)+p\min(a,b),\qquad
+ V_p(x)=\min_{y\in\Delta_n}\Psi_p(f_1(x,y),f_2(x,y)).
+\]
+固定 $x$，置 $d_{ij}=(e_i-x)^\top R e_j$，$c_j=\max_\ell x^\top C e_\ell-x^\top C e_j$。以 $(i,\lambda)$ 为行指标、$j$ 为列指标构造零和矩阵
+\[
+ B_{i\lambda,j}=(1-\lambda)d_{ij}+\lambda c_j,\qquad \lambda\in\{p,1-p\}.
+\]
+对任一 $y$，各行对 $y$ 的最大收益恰为 $\Psi_p(f_1,f_2)$，故此矩阵的值等于 $V_p(x)$。最优列策略给出检验的原始解。取任一最优对偶解 $\pi$，令
+\[
+ \bar\lambda=\sum_{i,\lambda}\lambda\pi_{i\lambda},\qquad
+ q_i=\frac{\sum_\lambda(1-\lambda)\pi_{i\lambda}}{1-\bar\lambda}.
+\]
+对偶可行性给出 $(1-\bar\lambda)(q-x)^\top R e_j+\bar\lambda c_j\ge V_p(x)$，对所有 $j$ 同时成立。因而一次规划就给出一份与列指标无关的反馈 $q$ 和权重 $\bar\lambda$。
+
+若 $\Psi_s(f_1,f_2)\le s$，就可构造目标均衡。例如，若 $f_1>s$，则 $f_2<f_1$ 且 $(1-s)f_1+s f_2\le s$。将行策略以概率 $1-s/f_1$ 混向一个最佳回应，使行遗憾降至 $s$。新列遗憾至多为 $(s/f_1)f_2+1-s/f_1\le s$。列遗憾超过 $s$ 时对称处理~\cite[引理 2.3(a)]{cog}。
+
+\subsection{初始化、退出与更新}
+算法以目标精度 $s$ 为参数，取 $4/21\le s<1/5$。在检验反馈时固定另一权重 $r=1/5$，其退出阈值为 $b=s(1-r)/(1-s)$。因为 $\Psi_s\le(1-s)\Psi_r/(1-r)$，参考检查值至多 $b$ 时也能按 $s$ 退出。
+\begin{enumerate}
+\item \emph{初始化。} 解零和博弈 $R$ 和 $C^\top$，分别得到两方的安全值。若均至多 $s$，组合使对手收益受限的两份极小策略即可退出。否则令安全值较高的一方充当行方，记其安全值为 $v_R$、安全策略为 $x_{\rm mm}$。必要时把 $(R,C)$ 换成 $(C^\top,R^\top)$，最后交换输出。
+令 $K$ 条支路都从 $x_k=e_1$ 开始。
+\item \emph{检验中心及反馈的纯列。} 在当前中心
+$\widetilde x=x_{\rm mm}/4+(3/4K)\sum_k x_k$ 求 $V_s(\widetilde x)$。若其值至多 $s$，则退出。否则取最优对偶给出的混合行反馈 $q$。若某个 $(q,e_j)$ 通过 $\Psi_s\le s$，则退出。
+\item \emph{检验反馈的混合列。} 保持 $q$ 固定，求 $V_r(q)$。若其值至多 $b$，则退出。否则对每条支路，将 $(1-h\alpha_k)x_k+h\alpha_k q$ 舍入至分母为 $D$ 的单纯形网格，进入下一轮。各规划按事先固定、可在多项式位时间执行的规则选取最优基本解，舍入采用~\cite[引理 2.1]{cog} 的补整规则。
+\end{enumerate}
+第 $k$ 条支路的衰减速率为 $\alpha_k=64^{1-k}$。定理~\ref{thm:upper} 与各项对照使用下表的两组时间参数。
+\[
+ \begin{array}{lccc}
+   &K&S&\mu\\
+  \text{定理~\ref{thm:upper}}&3\cdot2^{72}&2^{36}64^{K-1}&2^{-30}\\
+  \text{基准算法}&3\cdot2^{56}&2^{30}64^{K-1}&2^{-24}
+ \end{array}
+\]
+两组都取 $T=\lceil40S/\mu\rceil+1$、$h=S/T$、$D=\lceil100mT/\mu\rceil$。基准时域用于核对辅助精度 $s_\star=0.198530$、$0.198520$ 以及附录的 $4\times6$ 构造。
+
+\paragraph{位复杂度与终止}
+记原输入的总位长为 $L$。初始化求两个零和博弈，每轮至多再求两个 $2m\times n$ 的端点博弈；交换角色时相应交换 $m,n$。
+有理线性规划可在确定性多项式位时间内求解~\cite{khachiyan,schrijver}。固定最优面后，可依次极小化各个坐标以固定一个顶点；每次得到的坐标值都是原最优面的某个顶点坐标，因而新增等式的编码长度也受原规划的子式界控制。
+每次更新后，支路坐标都是 $j/D$，其中 $0\le j\le D$。因此下一轮中心的编码只取决于安全策略、固定的 $K$ 和网格，不会累积前几轮规划分母的乘积。
+首个规划的系数由这个中心和原始收益作有理运算得到；清除分母后，基本解的分子、分母由子式控制，位长为 $L$ 的多项式。
+用该解形成 $q$ 后再求一次参考规划，仍只复合固定次数的多项式位长界。退出时向纯最佳回应混合也只需有理运算。
+故在给定时域内模拟的位时间为 $L$ 的多项式。$K,T$ 是很大的绝对常数。下面要证明的是，无论输入和合法择优如何，在这段时域中一定有一次检查通过。附录~\ref{sec:elementary-implementation} 给出另一种实现：用可验算的有理上下界替代精确规划，仍在原始收益表上满足同一个遗憾界。
+
+\input{edition-a/mixed-example}
+
+\section{失败反馈对当前与后续各轮的约束}\label{sec:feedback}
+\subsection{同一轮中所有列共用一个分离权重}
+以下取 $4/21\le s<1/5$。设当前带锚的中心为 $\widetilde x$，且本轮全部检查失败。首次规划的对偶等值条件~\cite[引理 2.3(b)]{cog} 给出 $\lambda\in[s,1-s]$ 与 $q\in\Delta_m$，使每个纯列满足
+\[
+ Q_j+aD_j>s(1+a),\quad
+ Q_j=(q-\widetilde x)^\top Re_j,\quad
+ D_j=\max_k\widetilde x^\top Ce_k-\widetilde x^\top Ce_j,\quad
+ a=\frac{\lambda}{1-\lambda}.
+\]
+这里 $Q_j$ 是由中心改用反馈后行收益的增量，$D_j$ 是在中心处选列 $j$ 的列遗憾。取一个对 $\widetilde x$ 的列方最佳回应。此时 $D_j=0$，安全策略保证
+$\widetilde x^\top Re_j\ge v_R/4>s/4$，所以
+\[
+             s/(1-s)\le a<M:=1/s-5/4\le4 .
+\]
+写 $X_j=q^\top Re_j,\ Y_j=q^\top Ce_j$。逐纯列检查失败及
+$f_1(q,e_j)\le1-X_j,\ f_2(q,e_j)\le1-Y_j$ 给出
+$X_j+Y_j<2-s/(1-s)$。进一步，第二次规划失败意味着存在同一个 $\eta\in[r,1-r]$ 与对偶行策略 $q'$ 使每一列满足
+\[
+ (1-\eta)(q'-q)^\top Re_j+
+ \eta\bigl(\max_k q^\top Ce_k-q^\top Ce_j\bigr)>b .
+\]
+两个比较收益均至多为一，因此
+\begin{equation}\label{eq:shared}
+ (1-\eta)X_j+\eta Y_j\le1-b\qquad(1\le j\le n).
+\end{equation}
+权重 $\eta$ 随轮次而变，但在固定的一轮中，它对所有列必须相同。
+由于参考规划严格失败，$b<(1-\eta)(1-X_j)+\eta(1-Y_j)
+\le (1-r)(2-X_j-Y_j)$。所以在这一分支上，参考规划本身也推出
+$X_j+Y_j<2-s/(1-s)$。算法较早执行的逐纯列检查还可以直接给出退出策略。
+取 $\delta=b/(1-r)$。仅按收益和取闭包，会同时容许 $(1,1-\delta)$ 和 $(1-\delta,1)$。要在式~\eqref{eq:shared} 中容许第一点，须有 $\eta\ge1-r$，而第二点要求 $\eta\le r$。这两个端点不可能由同一权重解释（图~\ref{fig:shared-columns}）。
+\input{edition-a/columns-figure}
+
+\subsection{较早的反馈限制当前斜率}\label{sec:round-slope}
+\paragraph{命题（跨轮斜率上界）}
+取 $0.198\le s<1/5$、第~\ref{sec:alg}~节任一组时域参数和初值 $x_k=e_1$。用 $v$ 编号离散轮次，从 $0$ 开始。置 $p_i=h64^{1-i}$、$F=3K/16$、$t_0=\lceil8/p_F\rceil$。若此前各轮均未退出，且第 $v$ 轮的首次规划失败，则任一最优对偶解的原始斜率 $c_v=\lambda_v/(1-\lambda_v)$ 满足
+\[
+ v\ge t_0\qquad\Longrightarrow\qquad c_v<M_*:=M-3/20 .
+\]
+结论对任意行列数成立，也允许此前各轮在并列最优解中任意择优。
+
+为说明斜率上端为何会下降，取第 $v$ 轮带锚中心 $x_v=\widetilde x_v$ 的任一最佳列 $j$。较早的中心 $x_u$ 与 $x_v$ 接近时，在 $x_u$ 处选第 $j$ 列的遗憾很小。第 $u$ 轮的首次规划已检查过该列，其分离不等式便要求反馈 $q_u$ 在该列上的行收益较高。更新较快的支路保留了足够多这样的近期反馈。对 $i\le F$ 分别回看最近 $\lceil8/p_i\rceil$ 步，把这些行收益按支路权重相加，得到
+\[
+ x_v^\top R e_j>v_R/4+3s/20 .
+\]
+当前列遗憾为零，故 $1\ge q_v^\top R e_j>x_v^\top R e_j+s(1+c_v)$。用 $v_R>s$ 即得命题。附录~\ref{sec:cross-bound} 给出各支路的收益下界、求和及舍入误差。下文只在前 $t_0$ 轮为截断斜率另计损失。
+
+\subsection{离散反馈的斜率与缩放误差}
+为了把前两节的约束代入终止性证明，先将原始斜率调整到参考区间，并计算代价。这一步只改变证明中乘在列遗憾上的系数。算法更新各条支路时仍使用实际反馈 $q$。
+把斜率下端升至参考区间 $I=[1/4,4]$，记 $a'=\max(a,1/4)$、
+$d=s(1/4-s/(1-s))$。对每列仍有
+\[
+ Q_j+a'D_j>s(1+a')-\ell(a'),\qquad
+ \ell(a')=d\,\frac{M-a'}{M-1/4}.
+\]
+当 $a<1/4$ 时左边只能增大，右端提高的阈值至多为 $d$；当 $a\ge1/4$ 时 $\ell(a')$ 非负。
+
+为采用参考权重 $r$ 的连续归约，将全部收益乘以
+$\kappa=(7/4)/(2-s/(1-s))$。对第 $j$ 列，将连续系统的行锚数据取为 $\max\{r,\kappa x_{\rm mm}^\top R e_j\}$。由安全值 $v_R>s$，各列抬升至多 $\Delta=r-\kappa s$。锚占 $1/4$，故行侧分离量减少至多 $\Delta/4$。上述缩放和锚调整用于~\cite[定义 2.4]{cog} 的连续不等式，算法仍在原矩阵上计算。缩放后反馈的收益和至多为 $7/4$。把每轮反馈延拓为时间步上的常量。连续支路以指数核代替离散更新，依~\cite[式 (2.5)]{cog}，未锚定查询的 $\ell^1$ 误差小于 $11\mu/100$。分离式中一项行收益和两项列收益均为 $1$-Lipschitz，故误差至多 $(1+2a')(3/4)(11\mu/100)<\mu$。因此，对缩放、插值并加锚后的收益，参考阈值 $r(1+a')$ 每时刻至多损失 $\mu+A+Ba'$，其中
+\begin{equation}\label{eq:AB}
+ A=\frac54\Delta+\frac{\kappa d M}{M-1/4},\qquad
+ B=\Delta-\frac{\kappa d}{M-1/4}.
+\end{equation}
+这是 $\Delta(1+a')+\Delta/4+\kappa\ell(a')$ 的常数项和斜率项。在 $s=s_\star$ 时 $0<A<1/4$、$0<B<r$。
+
+定理~\ref{thm:upper} 在上式中用 $M_*$ 作为斜率上端，同时单独支付前 $t_0$ 轮的截断误差。下一节说明逐轮损失 $A+Ba'$ 怎样进入整段轨迹的平均值。
+
+
+\input{edition-a/reduction}
+\input{cross-round/barrier-main}
+
+\paragraph{研究与写作说明}
+研究问题与方向由项目发起人提出。\mbox{OpenAI Codex} 用于数学推导、复核程序的编写与文稿撰写。
+
+\begin{thebibliography}{9}\small
+\bibitem{chen} Z. Chen, X. Deng, W. Huang, H. Li and Y. Li. \emph{On Tightness of Tsaknakis--Spirakis Descent Methods for Approximate Nash Equilibria}. Information and Computation, 2023. \href{https://doi.org/10.1016/j.ic.2023.105046}{期刊版本}。
+\bibitem{khachiyan} L. G. Khachiyan. \emph{A Polynomial Algorithm in Linear Programming}. Soviet Mathematics Doklady 20 (1979), 191--194.
+\bibitem{schrijver} A. Schrijver. \emph{Theory of Linear and Integer Programming}. Wiley, 1986.
+\bibitem{dfm} A. Deligkas, M. Fasoulakis and E. Markakis. \emph{A Polynomial-Time Algorithm for $1/3$-Approximate Nash Equilibria in Bimatrix Games}. \href{https://doi.org/10.4230/LIPIcs.ESA.2022.41}{ESA 2022, 41:1--41:14}.
+\bibitem{ll} D. Li and H. Li. \emph{A Simple Algorithm Breaking the $1/3$ Barrier for Approximate Nash Equilibria in Bimatrix Games}. \href{https://arxiv.org/abs/2610.05317}{arXiv:2610.05317}, 2026.
+\bibitem{gond} D. Gondauri. \emph{A Deterministic $(0.3092+\delta)$-Approximation Algorithm for Bimatrix Games: A Refined Guarantee of $0.30919+\delta$}. \href{https://doi.org/10.5281/zenodo.23311158}{Zenodo 预印本}, 2026.
+\bibitem{cog} Cogentic. \emph{An Exact Polynomial-Time Algorithm for $1/5$-Approximate Nash Equilibria in Bimatrix Games}. \href{https://github.com/google-research/google-research/tree/master/cogentic_research_papers/bimatrix_nash_equilibrium}{Google Research 研究稿}, 2026. 本文沿用引理 2.1--2.3、定义 2.4 及命题 4.1 的有限时间估计。
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf}{固定修订本 4a7bc8a}。
+\bibitem{fis} J. Fearnley, T. P. Igwe and R. Savani. \emph{An Empirical Study of Finding Approximate Equilibria in Bimatrix Games}. 2015. \href{https://arxiv.org/pdf/1502.04980\#page=14}{附录 A.2，四个公开算例}。
+\bibitem{fiscode} J. Fearnley, T. P. Igwe and R. Savani. \emph{eps-nash-algos}. \href{https://github.com/bimatrix-games/eps-nash-algos/tree/9bf494e173d7dee8214b7c943164057fe97dece6/src/ts}{TS 的 C 实现，提交 9bf494e}。
+\end{thebibliography}
+
+\clearpage
+\appendix
+\input{edition-a/cube}
+\subsection{仅使用原证书余量的对照}\label{sec:slackcontrol}
+取 $s_0=29999/150000$，保留 Cogentic 原线性规划的权重 $r=1/5$，对原始解及对偶反馈的纯列检验均使用阈值 $b_0=s_0(1-r)/(1-s_0)$。安全策略筛查使用 $s_0$。由第~\ref{sec:alg}~节的权重比较，任一检验成功即可按 $s_0$ 退出。记
+\[
+ c=\frac{7/4}{2-s_0/(1-s_0)},\qquad
+ e=c\mu+5(r-cb_0)+(r-cs_0)/4 .
+\]
+若所有检验均失败，原权重给出的斜率已在 $[1/4,4]$ 内。逐纯列失败把收益和界为 $2-s_0/(1-s_0)$。按第~\ref{sec:feedback}~节缩放并抬高锚点后，参考阈值 $r(1+a)$ 的损失至多为 $e$，其中用到了 $1+a\le5$。代入原命题~4.1 的误差界得
+\[
+ 6e+360\cdot2^{-30}+450\cdot64^{-20}+16600/K+600\cdot2^{-25}
+ <317/10^6<1/3000 .
+\]
+这里 $2^{-25}$ 界住 $\sqrt{(1+\log K)/K}$。与~\cite[引理 5.2、5.4]{cog} 的严格分离量 $1/3000$ 合并即证。这个对照给出既有证书可以达到的一个值，其最优阈值仍待确定。
+\subsection{固定原估计式所得的数值对照}
+\input{trajectory/target}
+\input{trajectory/fixed_point}
+\input{trajectory/head-coupling}
+\input{cross-round/certificate}
+\input{cross-round/barrier}
+\input{cross-round/full-score}
+\input{edition-a/minimax}
+\input{trajectory/main}
+\input{cross-round/group-main}
+\section{局部轨迹构造的收益表与证明}\label{sec:local-details}
+\input{trajectory/static}
+\input{trajectory/minimum}
+\subsection{两列共存而最佳回应恒定的例子}\label{sec:exampletrajectory}
+\input{trajectory/constructive}
+\input{trajectory/native_switch}
+\input{trajectory/native_schedule_intro}
+\input{trajectory/native_schedule_proof}
+\subsection{按各尺度的真实观测质量归一}\label{sec:profile-metric}
+\input{trajectory/stable_profile}
+\section{固定与变化斜率下的同列收益界}\label{sec:column-details}
+\input{trajectory/selector}
+\input{trajectory/uniform}
+\input{trajectory/collision}
+\input{cross-round/groups}
+\input{trajectory/causal}
+\input{edition-a/postprocess}
+\input{cross-round/elementary}
+\end{document}

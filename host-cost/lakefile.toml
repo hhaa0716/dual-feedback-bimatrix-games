@@ -1,0 +1,18 @@
+name = "feedbackHostCost"
+defaultTargets = ["HostCost"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "feedbackAudit"
+path = "../formalization"
+
+[[require]]
+name = "resourceAudit"
+path = "../resource-audit"
+
+[[require]]
+name = "feedbackOracleCost"
+path = "../oracle-cost"
+
+[[lean_lib]]
+name = "HostCost"

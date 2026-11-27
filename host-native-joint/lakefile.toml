@@ -1,0 +1,14 @@
+name = "feedbackHostNative"
+defaultTargets = ["HostNativeJoint"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "feedbackHostCost"
+path = "../host-cost"
+
+[[require]]
+name = "feedbackNativeAudit"
+path = "../optional-native"
+
+[[lean_lib]]
+name = "HostNativeJoint"

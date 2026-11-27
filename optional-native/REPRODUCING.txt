@@ -1,0 +1,7 @@
+Place this directory next to the verified pure package named formalization.
+Use the pinned Lean toolchain, then run within optional-native:
+  lake build
+  lake env lean -DwarningAsError=true NativeAxioms.lean
+  lake env leanchecker -v NativeForest
+Each successful native_decide produces a compiler-evaluation axiom.
+The per-goal transitive list appears in verification.json and native-axioms.txt.

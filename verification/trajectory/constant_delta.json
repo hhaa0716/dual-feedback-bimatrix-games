@@ -1,0 +1,245 @@
+{
+  "design.json": {
+    "source_sha256": "e34c4e5066ace972a41dae01c4d9204252ed744734c8e0a79ffd8a99142692e5",
+    "new_sha256": "5966ace7323e12194d20b1ef64d04d564600b26f1a639f2135d3d12667e11256",
+    "edits": [
+      {
+        "line": 1,
+        "old": [
+          "{\"s\": \"19853/100000\", \"mid\": \"11/10\", \"ending\": \"13/20\", \"cap\": \"43/25\", \"gamma\": \"33/200\", \"slope\": \"1\", \"coeffs\": [\"-85497/2000000\", \"-13913/10000000\", \"-31323/10000000\", \"42093/2500000\", \"120799/10000000\", \"227179/5000000\", \"39973/2500000\", \"0\", \"0\", \"0\", \"69119/10000000\", \"-543551/10000000\", \"0\", \"0\", \"0\", \"0\", \"0\", \"-2633/500000\", \"-2633/2000000\", \"-17653/2500000\", \"0\", \"0\"]}"
+        ],
+        "new": [
+          "{\"s\": \"3536/17811\", \"mid\": \"11/10\", \"ending\": \"13/20\", \"cap\": \"43/25\", \"gamma\": \"33/200\", \"slope\": \"1\", \"coeffs\": [\"-85497/2000000\", \"-13913/10000000\", \"-31323/10000000\", \"42093/2500000\", \"120799/10000000\", \"227179/5000000\", \"39973/2500000\", \"0\", \"0\", \"0\", \"69119/10000000\", \"-543551/10000000\", \"0\", \"0\", \"0\", \"0\", \"0\", \"-2633/500000\", \"-2633/2000000\", \"-17653/2500000\", \"0\", \"0\"]}\n"
+        ]
+      }
+    ]
+  },
+  "binary.cfg": {
+    "source_sha256": "bc7d97818a07c6b5e3611c1566e54e1ed6a7ab8e7c0b63496fba4bfd1ecbe92e",
+    "new_sha256": "fb0c103d9700524289e22718d59b56f125c2a4cada7c323a444e3df45d0172ba",
+    "edits": [
+      {
+        "line": 1,
+        "old": [
+          "147 100000\n",
+          "-1 100000\n"
+        ],
+        "new": [
+          "131 89055\n",
+          "-1 1000000\n"
+        ]
+      }
+    ]
+  },
+  "cube.cpp": {
+    "source_sha256": "ba13537ac39a428f9f03792e3446f7a653b6568ca6666334defaf53a329b6c3a",
+    "new_sha256": "fba246a9e7325fc4a45b3284d9c7aa9fb73b24cddc494fff9ce8fff2fa6cec8e",
+    "edits": [
+      {
+        "line": 1,
+        "old": [
+          "// Rigorous single-threshold joint-tail cube certificate for target 19853/100000.\n"
+        ],
+        "new": [
+          "// Rigorous single-threshold joint-tail cube certificate for target 3536/17811.\n"
+        ]
+      },
+      {
+        "line": 175,
+        "old": [
+          "  D qa = c(682393773789,257615340160000), qb=c(515628573789,322019175200000);\n"
+        ],
+        "new": [
+          "  D qa = c(29540142763,11144346190956), qb=c(22321095109,13930432738695);\n"
+        ]
+      },
+      {
+        "line": 201,
+        "old": [
+          "    const V b=cn(79412,400735), kk=cn(80147,80252);\n"
+        ],
+        "new": [
+          "    const V b=cn(14144,71375), kk=cn(99925,100056);\n"
+        ]
+      },
+      {
+        "line": 246,
+        "old": [
+          "  constexpr int target_den = 100000;\n"
+        ],
+        "new": [
+          "  constexpr int target_den = 1000000;\n"
+        ]
+      }
+    ]
+  },
+  "binary.cpp": {
+    "source_sha256": "7f45818483d24ce619473bb4230e804fda15a6b8d66deaa9fd6184eff2841794",
+    "new_sha256": "7f45818483d24ce619473bb4230e804fda15a6b8d66deaa9fd6184eff2841794",
+    "edits": []
+  },
+  "ledger.py": {
+    "source_sha256": "262611908e27816af5dc6e31cb68b91a912359b47e0a054050428ebbd6fd87e2",
+    "new_sha256": "81edff7f0707238ac04c16220ba2a2e05f9267958334df6583e3b9e2ef31c11f",
+    "edits": [
+      {
+        "line": 62,
+        "old": [
+          "    K=3*2**56; H=F(1,2**30); T=F(1,64**20); mu=F(1,2**24)\n",
+          "    total=6*mu+360*H+450*T+F(16600,K)+600*15*H+(12*A+24*B)*(H+T)+(16*p+12*q)*H+(48*lp+16*lq)*T+(180*lp2+48*q)*20/K\n"
+        ],
+        "new": [
+          "    K=3*2**72; H=F(1,2**36); T=F(1,64**20); mu=F(1,2**30)\n",
+          "    total=6*mu+360*H+450*T+F(16600,K)+600*5*H+(12*A+24*B)*(H+T)+(16*p+12*q)*H+(48*lp+16*lq)*T+(180*lp2+48*q)*20/K\n"
+        ]
+      },
+      {
+        "line": 90,
+        "old": [
+          "INPUT_HASHES = {'design.json': 'e34c4e5066ace972a41dae01c4d9204252ed744734c8e0a79ffd8a99142692e5', 'cube.cpp': 'ba13537ac39a428f9f03792e3446f7a653b6568ca6666334defaf53a329b6c3a', 'binary.cpp': '7f45818483d24ce619473bb4230e804fda15a6b8d66deaa9fd6184eff2841794', 'binary.cfg': 'bc7d97818a07c6b5e3611c1566e54e1ed6a7ab8e7c0b63496fba4bfd1ecbe92e'}\n"
+        ],
+        "new": [
+          "INPUT_HASHES = {'design.json': '5966ace7323e12194d20b1ef64d04d564600b26f1a639f2135d3d12667e11256', 'cube.cpp': 'fba246a9e7325fc4a45b3284d9c7aa9fb73b24cddc494fff9ce8fff2fa6cec8e', 'binary.cpp': '7f45818483d24ce619473bb4230e804fda15a6b8d66deaa9fd6184eff2841794', 'binary.cfg': 'fb0c103d9700524289e22718d59b56f125c2a4cada7c323a444e3df45d0172ba'}\n"
+        ]
+      },
+      {
+        "line": 110,
+        "old": [
+          "    assert config == [F(1,5)-s,-F(1,100000),slope,mid,ending,cap,F(1,2),gamma,*coefficients]\n"
+        ],
+        "new": [
+          "    assert config == [F(1,5)-s,-F(1,1000000),slope,mid,ending,cap,F(1,2),gamma,*coefficients]\n"
+        ]
+      },
+      {
+        "line": 122,
+        "old": [
+          "    assert (1+F(11,10)+56*F(7,10))/(3*2**56) < F(15,2**30)**2\n"
+        ],
+        "new": [
+          "    assert (1+F(11,10)+72*F(7,10))/(3*2**72) < F(5,2**36)**2\n"
+        ]
+      },
+      {
+        "line": 125,
+        "old": [
+          "    assert curvature <= -2*F(design['gamma']) and total < F(1,100000)\n"
+        ],
+        "new": [
+          "    assert curvature <= -2*F(design['gamma']) and total < F(1,1000000)\n"
+        ]
+      }
+    ]
+  },
+  "check_tuned.py": {
+    "source_sha256": "61b42009a439ca0486fd8cbfd66f193843a43dca3f34c60317638e38978ab6a0",
+    "new_sha256": "8ace0a0b386ced91231a63ea7e78f66687310b6bc7ef8e7bc403b068ed2f7cf9",
+    "edits": [
+      {
+        "line": 89,
+        "old": [
+          "    assert cfg==[F(1,5)-s,-F(1,100000),slope,mid,ending,cap,F(1,2),gamma,*cf]\n"
+        ],
+        "new": [
+          "    assert cfg==[F(1,5)-s,-F(1,1000000),slope,mid,ending,cap,F(1,2),gamma,*cf]\n"
+        ]
+      },
+      {
+        "line": 153,
+        "old": [
+          "    H=F(1,2**30); tiny=F(1,64**20); K=3*2**56\n"
+        ],
+        "new": [
+          "    H=F(1,2**36); tiny=F(1,64**20); K=3*2**72\n"
+        ]
+      },
+      {
+        "line": 156,
+        "old": [
+          "    assert F(1+F(11,10)+56*F(7,10),K)<(15*H)**2\n",
+          "    total=(6*F(1,2**24)+360*H+450*tiny+F(16600,K)+600*15*H\n"
+        ],
+        "new": [
+          "    assert F(1+F(11,10)+72*F(7,10),K)<(5*H)**2\n",
+          "    total=(6*F(1,2**30)+360*H+450*tiny+F(16600,K)+600*5*H\n"
+        ]
+      },
+      {
+        "line": 159,
+        "old": [
+          "    assert total<F(1,100000)\n"
+        ],
+        "new": [
+          "    assert total<F(1,1000000)\n"
+        ]
+      },
+      {
+        "line": 167,
+        "old": [
+          "        assert 'constexpr int target_den = 100000;' in cpp\n"
+        ],
+        "new": [
+          "        assert 'constexpr int target_den = 1000000;' in cpp\n"
+        ]
+      },
+      {
+        "line": 197,
+        "old": [
+          "    print('worst one-sided curvature:',curv,'; rounded ledger total:',f'{float(total):.15g}','; rounded slack:',f'{float(F(1,100000)-total):.15g}')\n"
+        ],
+        "new": [
+          "    print('worst one-sided curvature:',curv,'; rounded ledger total:',f'{float(total):.15g}','; rounded slack:',f'{float(F(1,1000000)-total):.15g}')\n"
+        ]
+      }
+    ]
+  },
+  "check_published_points.py": {
+    "source_sha256": "80a515880030185bfed5b6db4864cdd4c384f30b4367d3562637864db00e7b7e",
+    "new_sha256": "48a47ed72ec48cb626167f05a9d84dd5cda301750e0d983a2a2618de059ecf25",
+    "edits": [
+      {
+        "line": 1,
+        "old": [
+          "\"\"\"Exact boundary-point comparisons for the published 0.198530 certificate.\n"
+        ],
+        "new": [
+          "\"\"\"Exact boundary-point comparisons for the published 3536/17811 certificate.\n"
+        ]
+      },
+      {
+        "line": 46,
+        "old": [
+          "    A = F(682393773789,257615340160000)\n",
+          "    B = F(515628573789,322019175200000)\n"
+        ],
+        "new": [
+          "    A = F(29540142763,11144346190956)\n",
+          "    B = F(22321095109,13930432738695)\n"
+        ]
+      },
+      {
+        "line": 62,
+        "old": [
+          "    scale, b = F(80147,80252), F(79412,400735)\n"
+        ],
+        "new": [
+          "    scale, b = F(99925,100056), F(14144,71375)\n"
+        ]
+      },
+      {
+        "line": 160,
+        "old": [
+          "    print(f\"0.198530: {len(pts)} points, {len(rows)} point/branch cases, two separate enclosures per solver passed.\")\n"
+        ],
+        "new": [
+          "    print(f\"3536/17811: {len(pts)} points, {len(rows)} point/branch cases, two separate enclosures per solver passed.\")\n"
+        ]
+      }
+    ]
+  },
+  "replay.py": {
+    "source_sha256": "7e42f67c3aaee65ba2120aa89c1dd39a246ba9f92467710b3b875f1c7734905e",
+    "new_sha256": "7e42f67c3aaee65ba2120aa89c1dd39a246ba9f92467710b3b875f1c7734905e",
+    "edits": []
+  }
+}

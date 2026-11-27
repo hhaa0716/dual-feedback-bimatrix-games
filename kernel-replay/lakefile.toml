@@ -1,0 +1,11 @@
+name = "kernelCubeCertificate"
+version = "1.0.0"
+defaultTargets = ["KernelForest"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "feedbackAudit"
+path = "../formalization"
+
+[[lean_lib]]
+name = "KernelForest"

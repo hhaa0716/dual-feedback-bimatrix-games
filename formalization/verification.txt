@@ -1,0 +1,24 @@
+03A 纯内核工程核验记录
+2026-11-28
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib  0df444a360eaa60ab8c11dca51a86af692955474
+
+从独立工程目录内的源码构建 219 个本地模块，包括总导入 Feedback。已核对锁文件中 9 个依赖的 Git 提交与跟踪文件，依赖使用相应缓存。
+
+lake build
+退出码 0。项目编译启用 warningAsError。
+
+lake env lean -DwarningAsError=true CheckAxioms.lean
+退出码 0。检查 17267 条导入的项目声明记录，项目自建公理数为 0。
+逐项检查 1902 条公开定理声明，传递公理并集为 propext、Classical.choice、Quot.sound。
+
+lake env leanchecker -v Feedback
+退出码 0。对模块逐一重放，实际名单与冻结源码一致。完整名单、每个源码和配置文件的 SHA-256，以及统一盒证书模块名时所改的 import 行见 verification.json。
+
+可选原生后端使用独立的入口与公理核验记录。
+
+全输入定理和可执行对象
+
+两张非空有限有理收益矩阵 R、C 的条目各在 [0,1] 中。行数和列数可不同。Feedback.PhysicalConclusion.game_guarantee_of_cube 证明长时钟 paperOutput 返回一对有理混合策略，两方的最大单方遗憾分别至多 39703/200000。此入口使用精确有理鞍点的数学选择器。Feedback.ApproximateRun.all_games_of_cube 则对初等有理求解器 solve 的实际返回值证明同一保证。其 .c 输出已编译成包含全局函数符号的目标文件，详情见 audit/executable-check.txt。该项编译核验没有运行固定超长时钟的完整算例，也没有测量运行时间或证明位复杂度。
+
+这两条标准公理路径共同保留一个数值前提，即具体函数 Feedback.Cube.finalObjective 在 [1/4,4]³ 上处处至多 −1/1,000,000。Feedback.Cube.checkObjectiveDAG_sound 说明整数叶盒检查的数学可靠性。记录树的整数最大值 −1,099,537 与对每个叶盒计算函数的上界，是不同的检查。两个有数值实参的全输入定理及其逐项传递公理见配套 optional-native 工程。各定理的完整类型和有关定义见 audit/entrypoints.log 与 audit/definitions.log。

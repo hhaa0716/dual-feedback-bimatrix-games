@@ -1,0 +1,54 @@
+% Designed as an independent section of paper.tex. Requires amsmath.
+\section{实际最佳回应对快、慢尺度施加的约束}\label{sec:trajectory-causal}
+第~\ref{sec:gate}~节在给定反馈处沿未来时间选列。实际运行还必须满足反方向的一项限制：今天最优的同一列，昨天的首次规划也检查过它。以下直接在离散算法中使用这件事，保留舍入和窗口端点。
+
+记锚比例为 $\rho=1/4$，$a=1-\rho$。在算法给定的 $T$ 轮时域内，取一个连续执行了 $N$ 次首次规划且这 $N$ 次均未通过的窗口，$1\le N\le T$，从 $v=0$ 重新编号。令 $x_v=\rho x_{\rm mm}+aK^{-1}\sum_i z_i(v)$ 为真实中心，$z_i(v)$ 为舍入后的支路。允许窗口从任意已有状态开始。令 $q_v$ 为真实对偶反馈，$c_v=\lambda_v/(1-\lambda_v)$ 为首次规划给出的原始斜率。取 $j_t\in\arg\max_j x_t^\top Ce_j$，记 $Z_i(t)=z_i(t)^\top Re_{j_t}$。置
+\[
+ p_i=h64^{1-i},\quad w_i(d)=p_i(1-p_i)^{d-1}\ (d\ge1),\qquad
+ \Gamma_i=\frac1K\sum_{\ell=1}^K
+ \frac{p_\ell}{p_\ell+p_i-p_\ell p_i},\qquad \epsilon=\frac{m}{2D}.
+\]
+每次舍入在总变差距离下的误差至多为 $\epsilon$。由 $D=\lceil100mT/\mu\rceil$ 和 $N\le T$，有 $N\epsilon\le Tm/(2D)\le\mu/200$。写 $W_i(t)=1-(1-p_i)^t$。
+
+\paragraph{引理（用较早的规划检查同一最佳列）}
+对 $0\le t<N$ 及各 $i$，
+\begin{align*}
+ Z_i(t)\ \ge\;&W_i(t)\bigl(2s+x_t^\top Re_{j_t}\bigr)-3a\Gamma_i
+ -(1+3a)N\epsilon\\
+ &-(1-s)\sum_{v<t}w_i(t-v)|c_v-1|,
+ \qquad
+ x_t^\top Re_{j_t}\ge\rho v_R+\frac aK\sum_{\ell=1}^K Z_\ell(t).
+\end{align*}
+此处 $v_R$ 是行安全值。左端和全体支路的平均都使用同一真实最佳列。
+
+\textit{证明。} 记 $D_j(x)=\max_k x^\top Ce_k-x^\top Ce_j$。首次规划失败给出
+$(q_v-x_v)^\top Re_j+c_v D_j(x_v)>s(1+c_v)$ 对每列都成立。因 $0\le D_j(x_v)\le1$，把 $c_v$ 换为 $1$ 后，右端至少为 $2s-(1-s)|c_v-1|$。对 $j=j_t$，有 $D_{j_t}(x_v)\le2\,\mathrm{TV}(x_t,x_v)$，而同一列的行收益变化至多为 $\mathrm{TV}(x_t,x_v)$。因此
+\[
+ q_v^\top Re_{j_t}\ge 2s+x_t^\top Re_{j_t}
+ -3\,\mathrm{TV}(x_t,x_v)-(1-s)|c_v-1|.
+\]
+展开支路递推，间隔 $d=t-v$ 中的新混合质量至多为 $1-(1-p_\ell)^d$，各步舍入至多再带来 $d\epsilon$，从而
+\[
+ \mathrm{TV}(x_t,x_v)\le a\left[K^{-1}\sum_\ell(1-(1-p_\ell)^d)+d\epsilon\right].
+\]
+对过去时刻按 $w_i(d)$ 求和，补至全部 $d\ge1$ 的几何级数给出
+$\sum_{d\ge1}w_i(d)(1-(1-p_\ell)^d)=p_\ell/(p_\ell+p_i-p_\ell p_i)$。支路的初始收益非负，舍入总损失至多为 $N\epsilon$。代入即得第一式，第二式由安全策略的定义得到。\hfill$\square$
+
+\paragraph{推论（在未来所选的列上检验低行收益见证）}
+记 $H=2K/3$、$F=K/32$、$\ell_s=1-s/(1-s)$。
+第~\ref{sec:gate}~节的一支极点见证在整个头部取 $(X,Y)=(\ell_s,1)$。为检验它，固定过去的 $v$，先对未来最佳列按尺度 $i$ 取平均，定义头部行收益的偏差
+\[
+ E_N=\frac1{NK}\sum_{v=0}^{N-1}\sum_{i=1}^{H}
+ \left|\sum_{d=1}^{N-1-v}w_i(d)\bigl(q_v^\top Re_{j_{v+d}}-\ell_s\bigr)\right|.
+\]
+若 $Np_H\ge1000$、$N^{-1}\sum_v|c_v-1|\le10^{-3}$，则在 $s=0.198530$ 时 $E_N>0.00096$，在 $s=0.195$ 时 $E_N>0.00064$。这两个判据均允许任意尾部收益。绝对值放在每个未来时间平均之外，因此允许同一尺度内不同未来列的偏差抵消。
+
+\textit{证明。} 记 $\bar\Gamma_F=F^{-1}\sum_{i=1}^F\Gamma_i$，$\bar e=N^{-1}\sum_v|c_v-1|$。对 $i$ 固定，将支路按过去反馈展开，再在 $t=0,\ldots,N-1$ 平均。换序后的反馈项恰为 $E_N$ 中取绝对值之前的项沿 $v$ 的平均，再加上 $\ell_s$。余项来自初值和舍入，其绝对值至多为 $(Np_i)^{-1}+N\epsilon$，因为 $N^{-1}\sum_t (1-p_i)^t\le(Np_i)^{-1}$。故快组 $i\le F$ 的 $Z_i$ 时间及尺度均值至多为 $\ell_s+(K/F)E_N+(Np_F)^{-1}+N\epsilon$。全体尺度均值至少为 $(H/K)\ell_s-E_N-(H/K)((Np_H)^{-1}+N\epsilon)$，这里用了尾部的非负性。在引理中对快组和时间取平均，以 $2s+x_t^\top Re_{j_t}\le 2s+1$ 控制 $1-W_i(t)$ 的损失，以 $\bar e$ 控制斜率误差。合并可得
+\begin{align*}
+ (K/F+a)E_N\ \ge\;&(2+\rho)s-(1-aH/K)\ell_s-3a\bar\Gamma_F\\
+ &-\frac{2+2s}{Np_F}-\frac{aH/K}{Np_H}
+ -(2+3a+aH/K)N\epsilon-(1-s)\bar e .
+\end{align*}
+这里用 $v_R>s$。在 $\Gamma_i$ 的和中对 $\ell\le i$ 各界为一，对 $\ell>i$ 各界为 $64^{i-\ell}$，得到 $\bar\Gamma_F\le((F+1)/2+1/63)/K$。代入原稿的 $K,\mu$ 以及 $Np_F\ge Np_H$，即得所示数值。\hfill$\square$
+
+此推论排除了长窗口中保持近单位原始斜率、并在头部逼近所指单一极点的方案。锚比例最优时，头部另一极点为 $(1,\ell_s)$，它也能使第~\ref{sec:gate}~节最优尺度权的支撑函数取等。上述快组不等式对这个方向留下空间。两端点随反馈时刻交替、原始斜率剧烈振荡的情况，以及整个算法的误差门槛，需要另外分析。

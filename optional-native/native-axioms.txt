@@ -1,0 +1,965 @@
+piece Feedback.Cube.NativeForest.p000 | Feedback.Cube.NativeForest.p000._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p001 | Feedback.Cube.NativeForest.p001._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p002 | Feedback.Cube.NativeForest.p002._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p003 | Feedback.Cube.NativeForest.p003._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p004 | Feedback.Cube.NativeForest.p004._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p005 | Feedback.Cube.NativeForest.p005._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p006 | Feedback.Cube.NativeForest.p006._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p007 | Feedback.Cube.NativeForest.p007._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p008 | Feedback.Cube.NativeForest.p008._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p009 | Feedback.Cube.NativeForest.p009._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p010 | Feedback.Cube.NativeForest.p010._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p011 | Feedback.Cube.NativeForest.p011._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p012 | Feedback.Cube.NativeForest.p012._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p013 | Feedback.Cube.NativeForest.p013._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p014 | Feedback.Cube.NativeForest.p014._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p015 | Feedback.Cube.NativeForest.p015._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p016 | Feedback.Cube.NativeForest.p016._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p017 | Feedback.Cube.NativeForest.p017._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p018 | Feedback.Cube.NativeForest.p018._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p019 | Feedback.Cube.NativeForest.p019._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p020 | Feedback.Cube.NativeForest.p020._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p021 | Feedback.Cube.NativeForest.p021._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p022 | Feedback.Cube.NativeForest.p022._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p023 | Feedback.Cube.NativeForest.p023._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p024 | Feedback.Cube.NativeForest.p024._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p025 | Feedback.Cube.NativeForest.p025._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p026 | Feedback.Cube.NativeForest.p026._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p027 | Feedback.Cube.NativeForest.p027._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p028 | Feedback.Cube.NativeForest.p028._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p029 | Feedback.Cube.NativeForest.p029._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p030 | Feedback.Cube.NativeForest.p030._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p031 | Feedback.Cube.NativeForest.p031._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p032 | Feedback.Cube.NativeForest.p032._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p033 | Feedback.Cube.NativeForest.p033._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p034 | Feedback.Cube.NativeForest.p034._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p035 | Feedback.Cube.NativeForest.p035._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p036 | Feedback.Cube.NativeForest.p036._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p037 | Feedback.Cube.NativeForest.p037._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p038 | Feedback.Cube.NativeForest.p038._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p039 | Feedback.Cube.NativeForest.p039._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p040 | Feedback.Cube.NativeForest.p040._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p041 | Feedback.Cube.NativeForest.p041._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p042 | Feedback.Cube.NativeForest.p042._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p043 | Feedback.Cube.NativeForest.p043._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p044 | Feedback.Cube.NativeForest.p044._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p045 | Feedback.Cube.NativeForest.p045._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p046 | Feedback.Cube.NativeForest.p046._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p047 | Feedback.Cube.NativeForest.p047._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p048 | Feedback.Cube.NativeForest.p048._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p049 | Feedback.Cube.NativeForest.p049._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p050 | Feedback.Cube.NativeForest.p050._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p051 | Feedback.Cube.NativeForest.p051._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p052 | Feedback.Cube.NativeForest.p052._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p053 | Feedback.Cube.NativeForest.p053._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p054 | Feedback.Cube.NativeForest.p054._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p055 | Feedback.Cube.NativeForest.p055._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p056 | Feedback.Cube.NativeForest.p056._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p057 | Feedback.Cube.NativeForest.p057._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p058 | Feedback.Cube.NativeForest.p058._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p059 | Feedback.Cube.NativeForest.p059._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p060 | Feedback.Cube.NativeForest.p060._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p061 | Feedback.Cube.NativeForest.p061._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p062 | Feedback.Cube.NativeForest.p062._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p063 | Feedback.Cube.NativeForest.p063._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p064 | Feedback.Cube.NativeForest.p064._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p065 | Feedback.Cube.NativeForest.p065._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p066 | Feedback.Cube.NativeForest.p066._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p067 | Feedback.Cube.NativeForest.p067._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p068 | Feedback.Cube.NativeForest.p068._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p069 | Feedback.Cube.NativeForest.p069._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p070 | Feedback.Cube.NativeForest.p070._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p071 | Feedback.Cube.NativeForest.p071._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p072 | Feedback.Cube.NativeForest.p072._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p073 | Feedback.Cube.NativeForest.p073._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p074 | Feedback.Cube.NativeForest.p074._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p075 | Feedback.Cube.NativeForest.p075._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p076 | Feedback.Cube.NativeForest.p076._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p077 | Feedback.Cube.NativeForest.p077._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p078 | Feedback.Cube.NativeForest.p078._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p079 | Feedback.Cube.NativeForest.p079._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p080 | Feedback.Cube.NativeForest.p080._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p081 | Feedback.Cube.NativeForest.p081._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p082 | Feedback.Cube.NativeForest.p082._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p083 | Feedback.Cube.NativeForest.p083._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p084 | Feedback.Cube.NativeForest.p084._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p085 | Feedback.Cube.NativeForest.p085._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p086 | Feedback.Cube.NativeForest.p086._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p087 | Feedback.Cube.NativeForest.p087._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p088 | Feedback.Cube.NativeForest.p088._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p089 | Feedback.Cube.NativeForest.p089._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p090 | Feedback.Cube.NativeForest.p090._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p091 | Feedback.Cube.NativeForest.p091._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p092 | Feedback.Cube.NativeForest.p092._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p093 | Feedback.Cube.NativeForest.p093._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p094 | Feedback.Cube.NativeForest.p094._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p095 | Feedback.Cube.NativeForest.p095._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p096 | Feedback.Cube.NativeForest.p096._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p097 | Feedback.Cube.NativeForest.p097._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p098 | Feedback.Cube.NativeForest.p098._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p099 | Feedback.Cube.NativeForest.p099._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p100 | Feedback.Cube.NativeForest.p100._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p101 | Feedback.Cube.NativeForest.p101._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p102 | Feedback.Cube.NativeForest.p102._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p103 | Feedback.Cube.NativeForest.p103._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p104 | Feedback.Cube.NativeForest.p104._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p105 | Feedback.Cube.NativeForest.p105._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p106 | Feedback.Cube.NativeForest.p106._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p107 | Feedback.Cube.NativeForest.p107._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p108 | Feedback.Cube.NativeForest.p108._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p109 | Feedback.Cube.NativeForest.p109._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p110 | Feedback.Cube.NativeForest.p110._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p111 | Feedback.Cube.NativeForest.p111._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p112 | Feedback.Cube.NativeForest.p112._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p113 | Feedback.Cube.NativeForest.p113._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p114 | Feedback.Cube.NativeForest.p114._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p115 | Feedback.Cube.NativeForest.p115._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p116 | Feedback.Cube.NativeForest.p116._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p117 | Feedback.Cube.NativeForest.p117._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p118 | Feedback.Cube.NativeForest.p118._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p119 | Feedback.Cube.NativeForest.p119._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p120 | Feedback.Cube.NativeForest.p120._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p121 | Feedback.Cube.NativeForest.p121._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p122 | Feedback.Cube.NativeForest.p122._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p123 | Feedback.Cube.NativeForest.p123._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p124 | Feedback.Cube.NativeForest.p124._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p125 | Feedback.Cube.NativeForest.p125._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p126 | Feedback.Cube.NativeForest.p126._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p127 | Feedback.Cube.NativeForest.p127._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p128 | Feedback.Cube.NativeForest.p128._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p129 | Feedback.Cube.NativeForest.p129._native.native_decide.ax_1
+piece Feedback.Cube.NativeForest.p130 | Feedback.Cube.NativeForest.p130._native.native_decide.ax_1
+goal Feedback.Cube.NativeForest.full_cube | NativeForest.Full | native 131 | standard [propext,
+ Classical.choice,
+ Quot.sound]
+goal-standard Feedback.Cube.NativeForest.full_cube | propext
+goal-standard Feedback.Cube.NativeForest.full_cube | Classical.choice
+goal-standard Feedback.Cube.NativeForest.full_cube | Quot.sound
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p000._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p001._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p002._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p003._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p004._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p005._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p006._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p007._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p008._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p009._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p010._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p011._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p012._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p013._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p014._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p015._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p016._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p017._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p018._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p019._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p020._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p021._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p022._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p023._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p024._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p025._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p026._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p027._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p028._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p029._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p030._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p031._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p032._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p033._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p034._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p035._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p036._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p037._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p038._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p039._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p040._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p041._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p042._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p043._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p044._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p045._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p046._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p047._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p048._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p049._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p050._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p051._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p052._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p053._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p054._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p055._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p056._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p057._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p058._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p059._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p060._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p061._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p062._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p063._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p064._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p065._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p066._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p067._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p068._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p069._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p070._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p071._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p072._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p073._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p074._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p075._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p076._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p077._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p078._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p079._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p080._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p081._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p082._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p083._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p084._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p085._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p086._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p087._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p088._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p089._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p090._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p091._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p092._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p093._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p094._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p095._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p096._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p097._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p098._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p099._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p100._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p101._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p102._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p103._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p104._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p105._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p106._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p107._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p108._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p109._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p110._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p111._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p112._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p113._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p114._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p115._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p116._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p117._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p118._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p119._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p120._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p121._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p122._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p123._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p124._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p125._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p126._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p127._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p128._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p129._native.native_decide.ax_1
+goal-assertion Feedback.Cube.NativeForest.full_cube | Feedback.Cube.NativeForest.p130._native.native_decide.ax_1
+goal Feedback.NativeGame.game_guarantee | NativeForest.GameGuarantee | native 131 | standard [propext,
+ Classical.choice,
+ Quot.sound]
+goal-standard Feedback.NativeGame.game_guarantee | propext
+goal-standard Feedback.NativeGame.game_guarantee | Classical.choice
+goal-standard Feedback.NativeGame.game_guarantee | Quot.sound
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p000._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p001._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p002._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p003._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p004._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p005._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p006._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p007._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p008._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p009._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p010._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p011._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p012._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p013._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p014._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p015._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p016._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p017._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p018._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p019._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p020._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p021._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p022._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p023._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p024._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p025._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p026._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p027._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p028._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p029._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p030._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p031._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p032._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p033._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p034._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p035._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p036._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p037._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p038._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p039._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p040._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p041._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p042._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p043._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p044._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p045._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p046._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p047._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p048._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p049._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p050._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p051._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p052._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p053._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p054._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p055._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p056._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p057._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p058._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p059._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p060._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p061._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p062._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p063._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p064._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p065._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p066._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p067._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p068._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p069._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p070._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p071._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p072._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p073._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p074._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p075._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p076._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p077._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p078._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p079._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p080._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p081._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p082._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p083._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p084._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p085._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p086._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p087._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p088._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p089._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p090._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p091._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p092._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p093._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p094._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p095._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p096._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p097._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p098._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p099._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p100._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p101._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p102._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p103._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p104._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p105._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p106._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p107._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p108._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p109._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p110._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p111._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p112._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p113._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p114._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p115._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p116._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p117._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p118._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p119._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p120._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p121._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p122._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p123._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p124._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p125._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p126._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p127._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p128._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p129._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.game_guarantee | Feedback.Cube.NativeForest.p130._native.native_decide.ax_1
+goal Feedback.NativeGame.approximate_game_guarantee | NativeForest.ApproximateGameGuarantee | native 131 | standard [propext,
+ Classical.choice,
+ Quot.sound]
+goal-standard Feedback.NativeGame.approximate_game_guarantee | propext
+goal-standard Feedback.NativeGame.approximate_game_guarantee | Classical.choice
+goal-standard Feedback.NativeGame.approximate_game_guarantee | Quot.sound
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p000._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p001._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p002._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p003._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p004._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p005._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p006._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p007._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p008._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p009._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p010._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p011._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p012._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p013._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p014._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p015._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p016._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p017._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p018._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p019._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p020._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p021._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p022._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p023._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p024._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p025._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p026._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p027._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p028._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p029._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p030._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p031._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p032._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p033._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p034._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p035._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p036._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p037._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p038._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p039._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p040._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p041._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p042._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p043._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p044._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p045._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p046._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p047._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p048._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p049._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p050._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p051._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p052._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p053._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p054._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p055._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p056._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p057._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p058._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p059._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p060._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p061._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p062._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p063._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p064._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p065._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p066._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p067._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p068._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p069._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p070._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p071._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p072._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p073._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p074._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p075._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p076._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p077._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p078._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p079._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p080._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p081._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p082._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p083._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p084._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p085._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p086._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p087._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p088._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p089._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p090._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p091._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p092._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p093._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p094._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p095._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p096._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p097._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p098._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p099._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p100._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p101._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p102._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p103._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p104._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p105._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p106._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p107._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p108._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p109._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p110._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p111._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p112._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p113._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p114._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p115._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p116._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p117._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p118._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p119._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p120._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p121._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p122._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p123._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p124._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p125._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p126._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p127._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p128._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p129._native.native_decide.ax_1
+goal-assertion Feedback.NativeGame.approximate_game_guarantee | Feedback.Cube.NativeForest.p130._native.native_decide.ax_1
+native-evaluations 131
+Feedback.Cube.NativeForest.full_cube : ∀ (p : Feedback.CubeCover.Point),
+  Feedback.CubeCover.InsideCube p → Feedback.Cube.finalObjective p.z p.u p.v ≤ -1 / 1000000
+'Feedback.Cube.NativeForest.full_cube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Feedback.Cube.NativeForest.p000._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p001._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p002._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p003._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p004._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p005._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p006._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p007._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p008._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p009._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p010._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p011._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p012._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p013._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p014._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p015._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p016._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p017._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p018._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p019._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p020._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p021._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p022._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p023._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p024._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p025._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p026._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p027._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p028._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p029._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p030._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p031._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p032._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p033._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p034._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p035._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p036._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p037._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p038._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p039._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p040._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p041._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p042._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p043._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p044._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p045._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p046._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p047._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p048._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p049._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p050._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p051._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p052._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p053._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p054._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p055._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p056._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p057._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p058._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p059._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p060._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p061._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p062._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p063._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p064._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p065._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p066._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p067._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p068._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p069._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p070._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p071._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p072._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p073._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p074._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p075._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p076._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p077._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p078._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p079._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p080._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p081._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p082._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p083._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p084._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p085._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p086._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p087._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p088._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p089._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p090._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p091._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p092._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p093._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p094._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p095._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p096._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p097._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p098._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p099._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p100._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p101._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p102._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p103._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p104._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p105._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p106._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p107._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p108._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p109._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p110._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p111._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p112._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p113._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p114._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p115._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p116._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p117._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p118._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p119._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p120._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p121._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p122._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p123._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p124._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p125._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p126._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p127._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p128._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p129._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p130._native.native_decide.ax_1]
+@Feedback.NativeGame.game_guarantee : ∀ {m n : ℕ} [inst : Nonempty (Fin m)] [inst_1 : Nonempty (Fin n)]
+  (R C : Fin m → Fin n → ℚ),
+  (∀ (i : Fin m) (j : Fin n), 0 ≤ R i j ∧ R i j ≤ 1) →
+    (∀ (i : Fin m) (j : Fin n), 0 ≤ C i j ∧ C i j ≤ 1) →
+      Feedback.PaperAlgorithm.Certified R C Feedback.AllGamesReduction.rationalTarget
+        (Feedback.PaperAlgorithm.paperOutput R C Feedback.Clock.long Feedback.AllGamesReduction.rationalTarget)
+'Feedback.NativeGame.game_guarantee' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Feedback.Cube.NativeForest.p000._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p001._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p002._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p003._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p004._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p005._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p006._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p007._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p008._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p009._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p010._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p011._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p012._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p013._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p014._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p015._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p016._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p017._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p018._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p019._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p020._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p021._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p022._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p023._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p024._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p025._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p026._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p027._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p028._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p029._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p030._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p031._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p032._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p033._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p034._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p035._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p036._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p037._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p038._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p039._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p040._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p041._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p042._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p043._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p044._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p045._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p046._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p047._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p048._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p049._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p050._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p051._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p052._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p053._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p054._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p055._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p056._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p057._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p058._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p059._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p060._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p061._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p062._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p063._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p064._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p065._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p066._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p067._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p068._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p069._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p070._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p071._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p072._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p073._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p074._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p075._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p076._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p077._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p078._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p079._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p080._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p081._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p082._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p083._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p084._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p085._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p086._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p087._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p088._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p089._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p090._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p091._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p092._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p093._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p094._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p095._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p096._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p097._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p098._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p099._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p100._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p101._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p102._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p103._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p104._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p105._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p106._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p107._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p108._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p109._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p110._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p111._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p112._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p113._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p114._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p115._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p116._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p117._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p118._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p119._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p120._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p121._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p122._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p123._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p124._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p125._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p126._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p127._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p128._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p129._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p130._native.native_decide.ax_1]
+@Feedback.NativeGame.approximate_game_guarantee : ∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n]
+  (R C : Fin m → Fin n → ℚ) (hR : ∀ (i : Fin m) (j : Fin n), 0 ≤ R i j ∧ R i j ≤ 1)
+  (hC : ∀ (i : Fin m) (j : Fin n), 0 ≤ C i j ∧ C i j ≤ 1),
+  ∃ x y,
+    Feedback.ApproximateRun.solve { R := R, C := C, hR := hR, hC := hC } = some (x, y) ∧
+      Feedback.AlgorithmExit.eqm (39703 / 200000) R C x y ∧
+        Feedback.WeightedTest.rowRegret (Feedback.RationalGateOutput.table R) (Feedback.RationalGateOutput.lit x)
+              (Feedback.RationalGateOutput.lit y) ≤
+            39703 / 200000 ∧
+          Feedback.WeightedTest.colRegret (Feedback.RationalGateOutput.table C) (Feedback.RationalGateOutput.lit x)
+              (Feedback.RationalGateOutput.lit y) ≤
+            39703 / 200000
+'Feedback.NativeGame.approximate_game_guarantee' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Feedback.Cube.NativeForest.p000._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p001._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p002._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p003._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p004._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p005._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p006._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p007._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p008._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p009._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p010._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p011._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p012._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p013._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p014._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p015._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p016._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p017._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p018._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p019._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p020._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p021._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p022._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p023._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p024._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p025._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p026._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p027._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p028._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p029._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p030._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p031._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p032._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p033._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p034._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p035._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p036._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p037._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p038._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p039._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p040._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p041._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p042._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p043._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p044._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p045._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p046._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p047._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p048._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p049._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p050._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p051._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p052._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p053._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p054._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p055._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p056._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p057._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p058._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p059._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p060._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p061._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p062._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p063._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p064._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p065._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p066._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p067._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p068._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p069._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p070._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p071._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p072._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p073._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p074._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p075._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p076._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p077._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p078._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p079._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p080._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p081._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p082._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p083._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p084._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p085._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p086._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p087._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p088._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p089._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p090._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p091._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p092._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p093._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p094._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p095._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p096._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p097._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p098._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p099._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p100._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p101._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p102._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p103._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p104._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p105._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p106._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p107._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p108._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p109._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p110._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p111._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p112._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p113._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p114._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p115._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p116._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p117._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p118._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p119._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p120._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p121._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p122._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p123._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p124._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p125._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p126._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p127._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p128._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p129._native.native_decide.ax_1,
+ Feedback.Cube.NativeForest.p130._native.native_decide.ax_1]

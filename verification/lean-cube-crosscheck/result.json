@@ -1,0 +1,27 @@
+{
+  "input_sha256": {
+    "trace": "afc933a43c0b1169c935ed90cc4c5584fb70b251e96643dd48b8b1f53b10c21a",
+    "programs": "00cd77f0b82088f0248bd82bc5cc68215840562b786ff360b7b156ff5c90ebce",
+    "interval_source": "ab4ad025e9e49d0b0c361bc8666740c384dba0dca50c8d43e86223bc1efd6a94"
+  },
+  "leaves_by_root": [
+    7806,
+    1212,
+    3915,
+    78956,
+    4347
+  ],
+  "scale": 1099511627776,
+  "threshold": -1099512,
+  "result": {
+    "checked": 96236,
+    "base": 57360,
+    "fallback": 2573,
+    "bin": 36303,
+    "require_refinement": 0,
+    "max_selected_upper": -1099537,
+    "no_greater_than_record": 93979,
+    "max_selected_minus_record": 35,
+    "greater_than_record": 2257
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "toolchain": "Lean 4.33.1",
+  "checker_sha256": "31b506f83737b7d629fd11699df5aaf88c3b50be23c28219e6b283f0de98f85c",
+  "start_utc": "2026-11-27T16:52:51.678353+00:00",
+  "verbosity": "-v",
+  "LEAN_NUM_THREADS": 1,
+  "mode": "replay locally defined declarations in the previously elaborated import environment",
+  "inventory": "published umbrella and library modules, excluding smoke/axiom scripts",
+  "package_runs": {
+    "HostCost": {
+      "arguments": [
+        "-v",
+        "HostCost"
+      ],
+      "started_utc": "2026-11-27T16:52:51.678353+00:00",
+      "completed_utc": "2026-11-27T16:57:12.005688+00:00",
+      "exit_code": 0,
+      "module_count": 52,
+      "exactly_once": true,
+      "raw_log": "supplementary-kernel-HostCost.txt",
+      "raw_log_sha256": "30772de70d9291d932b9d191a2615be59bbfae69081962281b54efc2095d4697",
+      "modules": {
+        "HostCost.ApproximateCalls": {
+          "source_sha256": "b7a88efaa803003afce85763cec87f84c1a36d70084b9500fe9f561ae858aeb9",
+          "object_sha256": "5ad9bbeebd4e2feeedd721214ec53b4fe2e8f488305d27036bb80f5c58949b64"
+        },
+        "HostCost.GridPairRank": {
+          "source_sha256": "44c828a11b25b3e5f861e84556a6e14293d8eb91f998e260740be341b92f92a9",
+          "object_sha256": "7051c21870799bff5abbe599305a0fdbe2270bd05f9eee9e1988bdcdbd30f1a2"
+        },
+        "HostCost.HostActualRun": {
+          "source_sha256": "a78e3a23560efe38ceb650447fd85547136e842fa8930d939e14532a06d7ca0b",
+          "object_sha256": "99b6e52dea03e90d3c254efdc8500717c36b239b409a17ef84b81aa51cfc2bad"
+        },
+        "HostCost.HostAgree": {
+          "source_sha256": "13b06fdf9e919ad63930858e9e4b13b0b51fbfcf43bbd91a66e41d427b2324f5",
+          "object_sha256": "5e0a45cef565560ba95bffeba4672d0dfc4a36963ad4614e5687d36667eadcbb"
+        },
+        "HostCost.HostCandidateCost": {
+          "source_sha256": "a34e820c73151cca83839dc5f648984cf0c731c9b6339dee7c4836c935bd2a18",
+          "object_sha256": "5c32dc029a7970c610fa0cfac138194f0c4341cb3314f4c56b62dd4d696dbfed"
+        },
+        "HostCost.HostCandidatePolynomial": {
+          "source_sha256": "6679da0d3faaa86f345fd4a1adc7ca5fc17afb4a43e3be1bdd0d5e8aa8d5a746",
+          "object_sha256": "bf3a21a1e7c559839b19a916ef0ac7d29ac5c36c56ea359c6fe39c4330492bb9"
+        },
+        "HostCost.HostCandidateRepair": {
+          "source_sha256": "323bb5dc68fbbb76c1d38f5e8d1a72dd14fbf7b8a0e9bd0f58a0e4715888e361",
+          "object_sha256": "2ed6dd111206915e4e0d62d964dced43b0893c88e243cebeeb799e8b2ec3a142"
+        },
+        "HostCost.HostCandidateSide": {
+          "source_sha256": "23287e9aa98baf74989eda5eb3a8b83478a1b3287f36a763fc4bd0381556da33",
+          "object_sha256": "3e28e9a9a0c437e750c50135d2e93a6a00eb2cd2c9e4eaa85f8cab8ae3913539"
+        },
+        "HostCost.HostCenterCost": {
+          "source_sha256": "9c5e41434878a0ece18a63f09834bc97256dc7730358de2ea2babf11a92fd4f8",
+          "object_sha256": "2332e8f7a3791ecf0d0c077eac3fff50a43cf301dfe24c10b292d0874f55f80b"
+        },
+        "HostCost.HostClockTable": {
+          "source_sha256": "2d9f6f69bf10d05a5f89f56e9994086551b67b5bc5752afdd4afcde4d07d6f32",
+          "object_sha256": "0273c6bae4144e1ab36c61a4449bc3736c5fe33d8d034ada73dab5a188fdfc8e"
+        },
+        "HostCost.HostComparison": {
+          "source_sha256": "e999d6e776a20b41fc1ef9db5351d6a30aa63280558079989361233fa65b23ed",
+          "object_sha256": "deb5f209c31dbffecb795652c76e1bb7e479e0ebb029328ea2dde532ca621fc0"
+        },
+        "HostCost.HostControl": {
+          "source_sha256": "3182c640c867fdbb974229c696ff2d8211fcb052e43de9cde2c9c8d4c298882e",
+          "object_sha256": "adc42d7c236bb6a9afdc0fe9e2f568886da0de026572cb5f837a699e1a5d1762"
+        },
+        "HostCost.HostDispatchCost": {
+          "source_sha256": "5e133716a61b6f78247cfc2c1fd1b74873df986cdf969c170ef879fe0aca5ccd",
+          "object_sha256": "56275b79fb6645b47056032b8f9d28d0dd9bf2eefe3296259e97327dcaa76710"
+        },
+        "HostCost.HostEndpointCost": {
+          "source_sha256": "3684a11ad7798e73cfe278cdced38504495e128e457ffd2f6b5a2c2f93a1ca05",
+          "object_sha256": "d0c0d24c69b205aea4b5622183ee7bd4d3247b40fbdb18f07e0c1481be342c2c"
+        },
+        "HostCost.HostEndpointOracle": {
+          "source_sha256": "caca360616fc4b26257585e28ad2dc7ad1ca8d3822820b9786b90c4990ca9272",
+          "object_sha256": "cd83fedb677dd1444eb243176fe12b727f3a08b7222121fa0a55250aab7e24b3"
+        },
+        "HostCost.HostEuclidSteps": {
+          "source_sha256": "f96a6797d038de1dd873c63fa4d168ffd17ef24aa19659b49e2ca7e621c83f77",
+          "object_sha256": "4de4ede4a36cb01bdf091ed0215b67d92f14716fa5be17516bb16d909e99fd0c"
+        },
+        "HostCost.HostEuclidTrace": {
+          "source_sha256": "91f41bfdb579a974805d44c71eab34ffb96c5a2493b81a2ef4110bafd84cec1c",
+          "object_sha256": "9b5ea29aa1ea5ace2ead3d2c7e3e3188689cb7cf0649410fa215f73d6d31f514"
+        },
+        "HostCost.HostExplicitInput": {
+          "source_sha256": "1f301e8c95ea5853094192b1a37d46000d06996cef3ab7e05f3c992217eb20ed",
+          "object_sha256": "8213f4f8155385df93c77d1ece87c0a5e33a229b5c626f15038f7cab13adb2e8"
+        },
+        "HostCost.HostFilterExecution": {
+          "source_sha256": "fda60c59552e942319392c84427da8cf18d32b48d4f3b0ad010657dded7284e1",
+          "object_sha256": "a21a9015dcbe1117a331c6be20484ca5edee3ce75143eaa0655506f049d1d26a"
+        },
+        "HostCost.HostFilterPolynomial": {
+          "source_sha256": "c89d421dd58e9f8b9bbcc2be71e48362481e6c982c80e98c0fd73fdfd211957a",
+          "object_sha256": "58e90cec0c33cbe2f6f1361395655dd96f8096470884de721b9295c936997ab0"
+        },
+        "HostCost.HostFullBudget": {
+          "source_sha256": "a74e14d1ec43da484b2944ac2ccfa109bc5f9fa262bd8498be4bacf71aa9b464",
+          "object_sha256": "358a557474a34d201bc4c7485306955e2987ef004a090fa85cc5bdcdb65c732b"
+        },
+        "HostCost.HostFullExecution": {
+          "source_sha256": "08f7b955bf693de7ac338e7784f21d26ccab8929355a8d6de9d4593b1deb37a7",
+          "object_sha256": "3bb1ca943be8ceb6ff485f791e37fd00a7fd66bd732032b55196c1d099d76ddb"
+        },
+        "HostCost.HostGridBridge": {
+          "source_sha256": "9799216f7595542087c4cd4ec25abfd46f353c1607b9ac1b8b6613e80e5de22e",
+          "object_sha256": "ee1fd29c0c654853e7149745450a37988e2c84695fae8130e8d14962f74b1187"
+        },
+        "HostCost.HostGridCells": {
+          "source_sha256": "c87770de9ca27cac19e4f870b599af580f33560c54f39c5674f431e93e3527c6",
+          "object_sha256": "097f7338e29bf6e9270041a4994ca2e231ffe63e533016fd81b788256b892c9a"
+        },
+        "HostCost.HostGridCost": {
+          "source_sha256": "53903b522e35e35232c6c30211a0a514e9507369fe57a6d82b05776b716b21cf",
+          "object_sha256": "0ecd4e9a394fa1d1156c073607a0629296cae75282be4bcd296325a5724ca711"
+        },
+        "HostCost.HostGridRanks": {
+          "source_sha256": "92066fcdc25881005fcaedf9b39a6d0fc6fe794ef6a6dd105625fedef8c4cca2",
+          "object_sha256": "d8b68ca61d091655f8e657f2b353fdba60a80c1bca564e87f420a99234b8d9e5"
+        },
+        "HostCost.HostGridWidths": {
+          "source_sha256": "5fff42e3137fb6a3773267df870f60b273e01298c4939f17453097ee73635d6c",
+          "object_sha256": "44afdfd6a277a0f2e15de3a669448e5a53a273075f242e1649520ab1831b1787"
+        },
+        "HostCost.HostInitialExecution": {
+          "source_sha256": "d66dce9ed2bc0b62a0861f1cc7e0d123b2f039480967c341699a82086f04c0fa",
+          "object_sha256": "4808d971ffddc283cc231f5160ba5e6a066925cbe5f7f55c75f9bc78cc9c443e"
+        },
+        "HostCost.HostInitialGrid": {
+          "source_sha256": "ce1d863840a775ca392e9d245991d9bab5f52dddd253233618d116327524fa0c",
+          "object_sha256": "5a777f6dd89879cae1d3e7c780bbeb8e2fbf40b24c7ddb1b8ee44e78fec13378"
+        },
+        "HostCost.HostInputCost": {
+          "source_sha256": "d08549665f1036cbcbb8620b6d3b3322a1e05212f49cec6b232e1da10233017a",
+          "object_sha256": "4485a24e8a30cc2839de7671fd44ae302c1a4c81bb76c1e812be214ee4db4b31"
+        },
+        "HostCost.HostInputPair": {
+          "source_sha256": "4e76b4b452afba424d93f38aa308df67be5650b92fbc027b41e1d9223220bd40",
+          "object_sha256": "40e1b11ae0a51506369ce994056bd0f9da2d6b5defe629c2d6d2a06df12c09c0"
+        },
+        "HostCost.HostJointTheorem": {
+          "source_sha256": "d732ae4863205993172dc9ed093da535f65c055b8ba33e41a510095731ec1248",
+          "object_sha256": "4f15b94a353b8486059822e07f29ef25e796183d8c16bc09d6c3b87c45200307"
+        },
+        "HostCost.HostNormalize": {
+          "source_sha256": "504bc88320b7d9a4b333bcb6718ed42d6c334cf0b96d032277ed98f707b68e5f",
+          "object_sha256": "16bef17df805e348929dcbc75c6c85bd532ffa98283ff7717d1d8c33698861db"
+        },
+        "HostCost.HostOutput": {
+          "source_sha256": "03b47cfe2f1c9df49f5cece839236c1fa9151ab44adb4fe6e5a00954808876ef",
+          "object_sha256": "f9694c887ce86dff311c762fe28b6794f955af4a75de30390c99216ab83fb235"
+        },
+        "HostCost.HostPhysicalBounds": {
+          "source_sha256": "76bf6bcf41debe150b7530860fefcb3940f7c27a7398b41954410d16660eb066",
+          "object_sha256": "79cff2d8bd82837bf355c11494caf3125db83214f0bef6a4c80a2ee96562482e"
+        },
+        "HostCost.HostPhysicalEndpoint": {
+          "source_sha256": "44d150f15b33f7258d32a2cece7a74100deade3f1753157cabb661afc69b2305",
+          "object_sha256": "25a0c953451b61dcd324d887bf539b33016e0d4dd664550b0f8e5abe21598fb1"
+        },
+        "HostCost.HostPhysicalLimits": {
+          "source_sha256": "5e84ee2584e4d7b0133bf0bb8dadc75be65696b29d17508c43ce789faa508d62",
+          "object_sha256": "1ebae5bcebeb75689fc98c6e8278bc931f396e9ce3dd55d1d819ef61dffe8baa"
+        },
+        "HostCost.HostPhysicalRound": {
+          "source_sha256": "54d239c951d24832897f70f95bdaa6df3a7117a27b7e2cb0e4e06eb62b1db770",
+          "object_sha256": "4939adc712cae0356bd3efb446a48d4d2a9b726f262e4e035fbff4053fad0b30"
+        },
+        "HostCost.HostPhysicalRoundRefine": {
+          "source_sha256": "9a1837ed93fc1f88140ad0c1563be32d9fcabec874870b69547b327f68010a16",
+          "object_sha256": "79c360ea6015f2ec167c4992c2dddbc210ddd7e84021ad481a8a002b2befc200"
+        },
+        "HostCost.HostPhysicalScan": {
+          "source_sha256": "aba0d33d7b3d3b4f8b9716ddabc0647d0aab06818ec1f67fa075f09b81f3d7c3",
+          "object_sha256": "75824481c52d96399aa5a89ee1ef143c4a055ab89a183f16dbd24fb502393b65"
+        },
+        "HostCost.HostRepairChoice": {
+          "source_sha256": "5446d10b5e9228991e6425671c79d3589cfdd3a3e39b8ae301a73a31a8ad7938",
+          "object_sha256": "72eba987a6864cf7dfad4d3cd4a6d2622fe3066862566febb99c9a7d9474902c"
+        },
+        "HostCost.HostRepairMix": {
+          "source_sha256": "89ebfe6d5c6936169c975067d13a572441716f37d1a6029be707cdb0cf30d479",
+          "object_sha256": "2e98bfa24fca41704e35a60352ff6b44a6973218540091bb5e9b3261d3e83127"
+        },
+        "HostCost.HostResultCases": {
+          "source_sha256": "994f61dc689e8212f1f3f06d6e737bd42430205c019ce010346454746e9cddc2",
+          "object_sha256": "772bc178fadbb04f524a06368cfcbc9c56f9f94fc2bc629f2ae083814be1c224"
+        },
+        "HostCost.HostRoundCenter": {
+          "source_sha256": "19cffeb026c0a40817f1949ef19e84a849fe258052396686acfa03f6a9436016",
+          "object_sha256": "63434c67b57fe92e241d460ff2c6a36892df017ce8618f9a5aa4ec4420680a6f"
+        },
+        "HostCost.HostRoundCommon": {
+          "source_sha256": "7632fc283178cd22b69b781891ef1fb7a64c3641fec739cd869e0cfdd52e7390",
+          "object_sha256": "82835e4d2a7ae3389a2e35c0565bb12be3751ffb1fb59a47ac0e2a14c458c940"
+        },
+        "HostCost.HostRoundGrid": {
+          "source_sha256": "bfc833965bf9715bc6ec550849d8a48477cc30e31ff629fb2d88e9149af4ecde",
+          "object_sha256": "27ee31ac220b6f8f01d88ec0f00ea13a4a327d5da299f805625fcd3a8c498db9"
+        },
+        "HostCost.HostRoundPolynomial": {
+          "source_sha256": "5e8df3d691e5465b30f51b7f790ca374f36b741fac17c946190f0c2dff615a21",
+          "object_sha256": "d2a5b3fa3efb91a900fe353e76713d3a60afc378e40564e970f0b398db1c3a7c"
+        },
+        "HostCost.HostRoundRefine": {
+          "source_sha256": "b6a6628279ae854979398e3e2bace769decc54bd7c744510632214184c8520e7",
+          "object_sha256": "533d6ac933b271b3b29a8b15794f4d696c6e581bdd2b52785f5b0b14427831d1"
+        },
+        "HostCost.HostRoundWidthPolynomial": {
+          "source_sha256": "b66ddbb1cba029b64d83371641ef3a742022242dc2ab2a5d8d94b007baf552ec",
+          "object_sha256": "da86e6c7c6119ff465959a24f2cc9333b77a3c39d955a565fa2c30f9e2bae9c9"
+        },
+        "HostCost.HostSecurity": {
+          "source_sha256": "eb5d20d3bf2c789c06f46f9285229319f0834e9ec345024cbd3a8b4859fe5aa6",
+          "object_sha256": "31e89ff3e8f4b005d9605965a36bcee77d7e93796b322f58b89fb045000775b1"
+        },
+        "HostCost.HostSecurityBounds": {
+          "source_sha256": "5ed0dc5a8deff90de2f42c8bb45a2600d85cedd5cf33b00e578418b3dc0f562e",
+          "object_sha256": "8dc682ebfd5a845493126d1bf6fc64450383b927ddda4eff1d0fa0d1983ad94a"
+        },
+        "HostCost": {
+          "source_sha256": "e06ce3d425348fd1b3165d71b320937414eff7c5e4599cac23dc434cfd8cae24",
+          "object_sha256": "a6cfd7fe6ca119dd159e2ecb93b4f8204ff688043f647a50286b0ec9e8796136"
+        }
+      }
+    },
+    "OracleCost": {
+      "arguments": [
+        "-v",
+        "OracleCost"
+      ],
+      "started_utc": "2026-11-27T16:57:12.007685+00:00",
+      "completed_utc": "2026-11-27T16:59:10.937436+00:00",
+      "exit_code": 0,
+      "module_count": 18,
+      "exactly_once": true,
+      "raw_log": "supplementary-kernel-OracleCost.txt",
+      "raw_log_sha256": "363db6863916c5996132631ce3f358d6786799202de333f36b94598165850daf",
+      "modules": {
+        "OracleCost.ApproximateCacheBounds": {
+          "source_sha256": "bd3c6e6f4df8ef3466e3b2cee7df88f0b505d3ee40be319c6163f27b709c34a5",
+          "object_sha256": "5735eefc9f8a0fa1cc452312e2384646a22224196996dc793a048be60f15ce65"
+        },
+        "OracleCost.ApproximateCoreCost": {
+          "source_sha256": "51b48a083109ab47380056407c1216c6347c0ca687d5a0bd638a4b3830e79733",
+          "object_sha256": "8427c915c4612347b7caac131a4b44352611490d14ace8c1c18a05799af1eb90"
+        },
+        "OracleCost.ApproximateEncodedCorrect": {
+          "source_sha256": "27b9c865d4077ac3ce2c6232d57c2aa21b6c4d4e2b56f7342f479a6f12c78bb0",
+          "object_sha256": "97c7ba567988750e727952b99b507c3e4b6c1f57d5603fa1a7af8a0969fdbde1"
+        },
+        "OracleCost.ApproximateEncodedCost": {
+          "source_sha256": "abd93094d7b386c7f03f4a3698b589e2486e256cf3cc86618100051f44420534",
+          "object_sha256": "65fe1dda3ffe00411327911b2c2dc08962f6517fd94273df3c7f19d530fd30bd"
+        },
+        "OracleCost.ApproximateEncodedOracle": {
+          "source_sha256": "1b81d17535956b9aef0e16e6b89cc6e363c64012228f7b14510eb6394ffc5891",
+          "object_sha256": "33d2fc33a0bad060fcc9d60cdd3df3b818db4f3fcb466cf52e9a9425606acce7"
+        },
+        "OracleCost.ApproximateEncodedWidth": {
+          "source_sha256": "b1b75a11341f706ea88dd3126919bb652db23354818cf8737c34895c9d8e8cc8",
+          "object_sha256": "61a4d1525dac0bf419b261fa6cf0ba03bb14349a1a55f85e2d14b8820f4ffa69"
+        },
+        "OracleCost.ApproximateOracleContract": {
+          "source_sha256": "fd60b7270f7064c4d195d79dc93c6b7c785941870606d47b2d7d37c402e7b053",
+          "object_sha256": "03ec7419af994c48b5bd62ae79a9cb29827911999b7efd11ad04c8d90604c72e"
+        },
+        "OracleCost.ApproximateOracleKernel": {
+          "source_sha256": "7fe4ed5f571287231fccf872af22407af7648b1ccdb3c0598662bd3c7fb8cc10",
+          "object_sha256": "2b326c85f315bbaf3829507de2619db3701691e76d5198f4e24cd372b3a3be7f"
+        },
+        "OracleCost.ApproximateOraclePolynomial": {
+          "source_sha256": "fd1dacc4922144f0c7e1247a304dda69095a9a9b46e89427b2137b81e3a48eec",
+          "object_sha256": "44cb90f2d934f0d938bab88c4083afaae0e886fa59adc39a434d864ec5f76dbd"
+        },
+        "OracleCost.ApproximatePrepareCost": {
+          "source_sha256": "520cc072377f09a373fc7b44f0e76a47cd6930949d24993a7ebb16ce9501ca30",
+          "object_sha256": "784a0f0be0333cb070512f4dcf77a355fc80887592475e5d12397d5061703b5e"
+        },
+        "OracleCost.ApproximateReadback": {
+          "source_sha256": "ffea05eea25bf9465e2580cfd7981849d59fa8756f31569731bfd4fa06116de8",
+          "object_sha256": "8e399798ec30186d11e02a372020ef2412ffa2e92036fc20c1920a43105580c9"
+        },
+        "OracleCost.ApproximateStoreCost": {
+          "source_sha256": "18275f59c1fe141fa786a65a7a48bb06e1d0d6681e30e6ac6ea8141d1e502506",
+          "object_sha256": "c87e42f0bfae5722b22b29adff05ea940a3d7862928ba27cea25f8046286d12c"
+        },
+        "OracleCost.EncodedExtremaCost": {
+          "source_sha256": "3492d8082d100b7c46bdca5d882825aee94228f00608af47660c8ccf8a00c7d0",
+          "object_sha256": "2e36377a83dc26a6536f4b8b8802cb445b36302ca42bd3c1aa5fc3e7092d02f1"
+        },
+        "OracleCost.EncodedReadout": {
+          "source_sha256": "f4484a86c185580cd6ae29f95e4388f14f1e2a3891db0ae6c62f72e1ec991d6e",
+          "object_sha256": "575bba05789856bd4e514160ef6f2d762837b73a2d5a421e2b1fa1aa661e47ce"
+        },
+        "OracleCost.ReadbackExtrema": {
+          "source_sha256": "02dab9a66d95009b4471be840bd7c3c07a6fa5fb1c5bf7835a7b62e7ae6b4750",
+          "object_sha256": "45bd9e06779ecf6395d2908f37ba65565b2fe8aa57def7ceed3dbc504a7ac0e7"
+        },
+        "OracleCost.ReadoutCost": {
+          "source_sha256": "b650e292e77a2d4c9004a7cfc3e5f77844eb331fe4fe6e8fe997e0da89b22ba0",
+          "object_sha256": "ceca2d2521072ac39ce45512a8d843264e18678e96127ed86aecb47b233ec677"
+        },
+        "OracleCost.ReadoutTable": {
+          "source_sha256": "2b0c9582fe2993620a7600d89065e4f0b0815fa5897e1f034e21940a7975cd5a",
+          "object_sha256": "27de239ac6deed7c374075a20c4863b80721554a8b903b37ced62710a445ec84"
+        },
+        "OracleCost": {
+          "source_sha256": "990da748cf92d3d29b18146132c7154f5d05e27538ddaf1f8c66525335ab20db",
+          "object_sha256": "244d5ae5b14712440b66c83e71935bb71bc108a8b352499809f8d7f4bf6ab654"
+        }
+      }
+    },
+    "ResourceAudit": {
+      "arguments": [
+        "-v",
+        "ResourceAudit"
+      ],
+      "started_utc": "2026-11-27T16:59:10.938899+00:00",
+      "completed_utc": "2026-11-27T17:03:24.322047+00:00",
+      "exit_code": 0,
+      "module_count": 52,
+      "exactly_once": true,
+      "raw_log": "supplementary-kernel-ResourceAudit.txt",
+      "raw_log_sha256": "83a620cfbb00f31fa555a8272099ec72807b63a42a660e5e090451857747fbf6",
+      "modules": {
+        "ResourceAudit.ActualWireTraffic": {
+          "source_sha256": "2f21f9197bbaa8f3fcf6b9cad0517c791f0a7647e6d4c9d3d3b470a0b8050318",
+          "object_sha256": "3676c9934c4282cbacc2b0ec397a407a981653ba4a3d5b22610b072223f72834"
+        },
+        "ResourceAudit.BasicLexSaddle": {
+          "source_sha256": "9275b8df4cba7b54905874211bfeabde40d64252e7e5bd473bb8f4af6dd50fbb",
+          "object_sha256": "0311c1b11b417c85d2de2fca8eb9f73a72e7682f2982d763240056d2e261da03"
+        },
+        "ResourceAudit.BasicSaddle": {
+          "source_sha256": "9add8c65a41509c6d8c180c1dba60df4b58c6f76628583ebed0ec6944780f679",
+          "object_sha256": "2b3a1e9a01b9334fe72f51131ce694f012eb1f1c4711cd5a310ee52cbd711c68"
+        },
+        "ResourceAudit.CenterEncoding": {
+          "source_sha256": "cc21ab2056eb8ac22e730c9da79e3c5c0ba52524033d9f4c61b0f3f67bde4af3",
+          "object_sha256": "1ff11cb7b2da434968cdc2d59403feae2a6b58951229c5b602b34ac559c1aa94"
+        },
+        "ResourceAudit.DenseLPBits": {
+          "source_sha256": "b77755f55d43c20c7c2e0705e175c0d2c543f6090e00154877361a1e0b5d3fde",
+          "object_sha256": "ad59bf75fdb6179164e6eeff83146e901350ca20bfdb53a30aea6156f1a4256a"
+        },
+        "ResourceAudit.DeterministicExit": {
+          "source_sha256": "59dd0b74443cad8ee2c166f03fa839738220ac0fefec3ebe109d708b2b93e25a",
+          "object_sha256": "62c85d1f320c92715337de69eee7083a281f52387b9355ad5c96b5570057c848"
+        },
+        "ResourceAudit.ExactCallSchedule": {
+          "source_sha256": "8006b13381576e9823981e947fab05a906bc7a8f7c955bd68ff4e343097354fb",
+          "object_sha256": "b87c7ee912618603b5bf20f7cbf80af167858c6fde34fd3f0903ac785d367e25"
+        },
+        "ResourceAudit.ExactGameExchange": {
+          "source_sha256": "b7cd9bd2455cedf5b604d9ff0fdfc2e24fcbd48ec9ad78bd8a90f78c6d0f1215",
+          "object_sha256": "6001931ddf7f7e2ff8cd6e9ef8c0ad38fa6841df167aba52ffb9a3e7f430eb5e"
+        },
+        "ResourceAudit.ExactGridBudget": {
+          "source_sha256": "4e539aa30de3348438f50f691fbf24f8798c14657b9690523d0868fc7216aa5e",
+          "object_sha256": "f8050faa6092e57ae843a46ab42f4777d627db56851af9e047a1101ce623d703"
+        },
+        "ResourceAudit.ExactOracleReduction": {
+          "source_sha256": "0b18697f3475b0b641d428a6ff3b0a3ca353f1c69dd913177ead7f5a54a8e6aa",
+          "object_sha256": "d6de27b3c744ac1a0947e54d2feae1d2182c6082b52ee6330b4c3bc2d0df6110"
+        },
+        "ResourceAudit.ExactRoundBudget": {
+          "source_sha256": "baa5daa11ad9543c494b9212d8362c5060f3453eb4081d43dee68f4056472fa0",
+          "object_sha256": "34006b7b983ef7ab1c5a6a9fa04a924a26b2391c6eb65c774ee946d339c6b702"
+        },
+        "ResourceAudit.ExactWireTheorem": {
+          "source_sha256": "74788fc93c8bd8015ae6eaa1684e445d7345ddba810058b90d3a0bb6b4281fe3",
+          "object_sha256": "edcfa63acf160ab4d8d0c08ce568e0368cab00889dc1600f971e742eef51bb09"
+        },
+        "ResourceAudit.ExitEncoding": {
+          "source_sha256": "f76951cda412d9f39324efcbbeedbfbecd50f5be2574fbf54302e372516d35fd",
+          "object_sha256": "dfb65db125a18cd4e9910ea2e60ea71b449796f026067a885885a774053ebfd7"
+        },
+        "ResourceAudit.ForestResource": {
+          "source_sha256": "907b0daa4454e4f2117994cdecb527eba4a64b91fe9aa92533b6029a0f6c6b4c",
+          "object_sha256": "53afb5b777a37b3edc509b69a2b6a01646d0736f54797257fa71a2f9c10cac58"
+        },
+        "ResourceAudit.GameInputSize": {
+          "source_sha256": "676c3624b05522ac346bfcf46f44a134e90a6ce9bb8ecb1cb2176e4ca6d7975e",
+          "object_sha256": "4343988e577178b1bf9cfb40520b4f6e58cc3eb9dc4c9610ccaa1574244ebbf1"
+        },
+        "ResourceAudit.GameInputTable": {
+          "source_sha256": "3bb9400692613008d5d87e28a5624cf08cdac280ee916f0810dc3ac7398a8409",
+          "object_sha256": "290791a1321d9ab687f0ac7b00f2e7fd39759c3a853bbf420ce2244a7cd44383"
+        },
+        "ResourceAudit.GameQueryLengths": {
+          "source_sha256": "30d2bacadade6ab2803ecbdd1a9d01d4cdcce31066033cef3531e5df3e09ae7b",
+          "object_sha256": "ec72833d821f166fabf272f60dc4661ae7e6b9fa20a161dc108bc5902998bbcf"
+        },
+        "ResourceAudit.GridIntegerSorting": {
+          "source_sha256": "0b36497ed1e1a22e86bfb00a7d516cb8b314cb6ae6dc01b2b4a351e4928070ab",
+          "object_sha256": "e07f2d4446c2dbd0c4d0e6ef4b51bd4491bc108b95139c562867e595549747c9"
+        },
+        "ResourceAudit.GridTransitionEncoding": {
+          "source_sha256": "aab3b2779fcdacf7ade039c5910ec060819cdc55b3ff71b3e800f5516c8cdd79",
+          "object_sha256": "6d22441dbe7900efb3fba6900747ad485059b54fb15c0fdbf1ee47eb5b2eb98d"
+        },
+        "ResourceAudit.LexBasic": {
+          "source_sha256": "18237695a491d24a31237f17bc62e759bc641ccd4a7fb62136b341b6c5ef0942",
+          "object_sha256": "fb4cb67e32bc9068f511901aa4ef2ff6f43e3bba553d6a68b37a9675152f4643"
+        },
+        "ResourceAudit.LPHeader": {
+          "source_sha256": "54e4e4d08cf4e0f24c56e17453291b80a3e5807e0ed3cff0eea0313807ad7e26",
+          "object_sha256": "bb1eedcf793304d6f0b66ede025d162d624e23d06b2bd49dca08dd94ac3f54e3"
+        },
+        "ResourceAudit.LPRatBits": {
+          "source_sha256": "cb5cc611112fb6936c4d511a7afd0995a38c04b08b8d1b665cdc29d81509be93",
+          "object_sha256": "9a242e9efc88a98caa655d3c76c83cee0151820b6dbaff896e92e88767d89ea6"
+        },
+        "ResourceAudit.MatrixWidth": {
+          "source_sha256": "e468da16bceaffe94c3a945b9a7b374f335d6ed1828743f25f453ec2f5010ece",
+          "object_sha256": "94ace35f84eea00248410d02576d9c7c0b52ea8832efbd7f79d596f5833161e9"
+        },
+        "ResourceAudit.OracleLift": {
+          "source_sha256": "c8a2e7d666ca83f6cbb3f0a114a44e7e31dfce2e3d2aef63d175503ec7afb228",
+          "object_sha256": "ff94d3c7adb779fe7b2f8b531be6dd455e4b5a43fc213b16df6fddb41a54abce"
+        },
+        "ResourceAudit.OraclePolynomial": {
+          "source_sha256": "8cb56bd32d052a5ffcc32d5210b84fa0a51f3cca01649f2a33bdd1cf15298524",
+          "object_sha256": "fa2968eef52fce771329052935d180cff30475d189dfe78c9637ca5b5f40b5e8"
+        },
+        "ResourceAudit.PolytopeEncoding": {
+          "source_sha256": "fd669609eb79d6400990c7e45c3df5c5bd1120e203a0eb4d52b6c382360b1549",
+          "object_sha256": "12ba1be213081cfed557f535d6339a2ee03d324d0ef3fd9c9ec057a347b55b88"
+        },
+        "ResourceAudit.ProfileReplyWire": {
+          "source_sha256": "6aa4298bf372e32bf3b039c762618778b04b56de42ad1c2c87fdcc5069371e00",
+          "object_sha256": "fcadf3073e34234e1666e7cf26a25e28d519cb51fc6fb69de68fe48778ca1eab"
+        },
+        "ResourceAudit.QueryEncodingLength": {
+          "source_sha256": "c88f6b78ee2bf76cd41026f233501601eb8e419a7b36161c92a618f388516b9e",
+          "object_sha256": "7ef84c8f62e27332d437a2307259dda204d032fdca82ad67923b5c8c7f07a56b"
+        },
+        "ResourceAudit.QueryLengthBounds": {
+          "source_sha256": "f2c13577aa1e6ba153ba967ffdc925ef0079a4432fb71f1dc2fd104113b8644c",
+          "object_sha256": "d9403d6b5aee008899dec2ea1ef672f1e8b35d5956d3bcc928e3721506242749"
+        },
+        "ResourceAudit.RationalGameCorrect": {
+          "source_sha256": "889ba000624359ecfa5ba236dc11d2309578be8b11e6b9d60f576d3f4948919b",
+          "object_sha256": "0643fc9f190c7bbe1c816b7c7ab38bdccb5fa37e17b76df00633178c28195ca8"
+        },
+        "ResourceAudit.RationalGameCube": {
+          "source_sha256": "f3818734c36b08fd66c8ca9206a63575808d4485c3cad1df519104a3fb633683",
+          "object_sha256": "84891f169c5248eb98ba5fa65a40e053725dc66f9b8ab1abbb7a18c8d4886b12"
+        },
+        "ResourceAudit.RationalGameDriver": {
+          "source_sha256": "a8f02d9afe82caaa42d2407886f9d42f32d28b85a642b7966fa583b1ac50e044",
+          "object_sha256": "efe83908eb498d36e2ca6846332db05bc00ae3156173d0eb4512a823f2e4b2ef"
+        },
+        "ResourceAudit.RationalGameResources": {
+          "source_sha256": "b5478e4a004f9d894f0ee2cd8088793339f409cc887f57607e5650ae698e2215",
+          "object_sha256": "54de674a4b754eb8c717c56ceddb0940a891edbc0888659758224a17ab9bc950"
+        },
+        "ResourceAudit.RationalGridState": {
+          "source_sha256": "a1b73534629f7300f43e1e0d551ea7e870baaffa924186dadf5d161c51d51a61",
+          "object_sha256": "86b61fedff9bbf6d1d36fce6773c0c6d75036863fa7d90ed15f38ce53569f8b1"
+        },
+        "ResourceAudit.RationalOracleLoop": {
+          "source_sha256": "5a2c6b9bd76b2cdc315fc19838abcbff8b6364b8da38a12dd09ed6f48020003e",
+          "object_sha256": "e8bad69c0bf3b7650fb280d819f24a778390fa3539d20d4f15fe6ab3043c62ed"
+        },
+        "ResourceAudit.RationalOracleRunSound": {
+          "source_sha256": "8a0bbe624175e520ccb2d2b9c808242da931ef1f6d978a9fc483e83f4c079b1c",
+          "object_sha256": "df40e7e80440c560e203fcd22757c5bfbe338a1673ee50c10f859a07e45b497f"
+        },
+        "ResourceAudit.RationalOracleSound": {
+          "source_sha256": "6a1faa8d53ef17fc10a1e16ef2a44acc5f4f3aedf10ec7697912b39b2643b3e6",
+          "object_sha256": "8d220957eb7b3bed6cb5b2dd169bc6b9572381d028b8cd7779ea3c1cbde65d02"
+        },
+        "ResourceAudit.RationalOracleTrajectory": {
+          "source_sha256": "66db0ae98c924e01dd63db2bef430c018ad2848dee1aec854f3d3f9c07d0e494",
+          "object_sha256": "a266ab57b802ffee897bdd364435a486de6e74979ae8c2bcb3a9a1e483424a5c"
+        },
+        "ResourceAudit.SaddleCompact": {
+          "source_sha256": "0227f35a4477abd3d67a7b3e2ab59e9856a7423513159a531f9c55a6e19214ec",
+          "object_sha256": "b5f5f67db0175f81193efdd93d119455cb502b20fafb9c6de4c655dc0ee11590"
+        },
+        "ResourceAudit.SaddleRows": {
+          "source_sha256": "4832acd1bf8cbeb1321315c98e0c09c51295a84b1f1a401a07d772885da04746",
+          "object_sha256": "d825d2a00d7e4be3eb7a40f68bb9ae9e9e451699044a05970cac29d389ccfc40"
+        },
+        "ResourceAudit.ScalarBinaryClient": {
+          "source_sha256": "3d3ded0da11244987a65a1fb65e3edf9b3189bb5c9cb78c88ccdb4686282f9ef",
+          "object_sha256": "3372f138021ac2d23de0579b11725cc0bb1855212834289e21bdd67ff1f3e87c"
+        },
+        "ResourceAudit.ScalarCallAccount": {
+          "source_sha256": "899b7f7df535765a718645c6ce3869d5f1fa587e8724f8d24d0885437a784d61",
+          "object_sha256": "bc603b6abe1ac70d773bcd42771c98a14c891df17a15f9cc2ae8ae4045706c09"
+        },
+        "ResourceAudit.ScalarGame": {
+          "source_sha256": "a27628777f23d2922510d67c2c070348c6fd7efe91e976edbdf6de88bb44c1d9",
+          "object_sha256": "656d2f6a822ac51b14990685131b59c1e76c8bbdd641e139fa85b98c9f67b7fc"
+        },
+        "ResourceAudit.ScalarLPClient": {
+          "source_sha256": "ed196e3204ca2f39bc86cb6556ab53bd629a4abcd3fc850b0fef551055086f65",
+          "object_sha256": "ce3dfb442db9f4f6f703a9f14c02d519afac44552105769591b30157cb519619"
+        },
+        "ResourceAudit.ScalarReplyBits": {
+          "source_sha256": "b339cecc011cc20cf91899a767851a7e8bd7785bb36a662bd31f0ddf1b4653be",
+          "object_sha256": "67beb1e2ef31be566ead208b1ccd6aa572eb40b7bba8d4a1a74595fd6fbc556f"
+        },
+        "ResourceAudit.ScalarTranscript": {
+          "source_sha256": "bed08783eaade4262ace5d1853104f8f4916ec8dbe7e31cce6d1aa042731fcfa",
+          "object_sha256": "5c92af9f38bf1ffe0570b42ee3a2a544055577cbfc2aa6a2d26a622a7031d330"
+        },
+        "ResourceAudit.TypedBoundedPoint": {
+          "source_sha256": "d542e550b31290fd1210242293ab87617043e714a41cc4ad6f029f84d611e346",
+          "object_sha256": "58b42313987fb3c3581ce4c92500cd3cfb81d948f1a72515ede4c56035b3ec43"
+        },
+        "ResourceAudit.ValueOraclePrefix": {
+          "source_sha256": "c0b61b4865eeaefc8cf9c095db56bb6cc1e0c5c6cfa3d8857cf9e587bba49a1d",
+          "object_sha256": "52dc7cb63cc8b14af5238b5a06271ba4ff1a8e7f2272403bf0a1ed2f3c8e6dab"
+        },
+        "ResourceAudit.WholeOracleResource": {
+          "source_sha256": "1089d85b80c6dee119ca3f9d8336ab2a045721e5f14f6793eb3f2f918457cfe1",
+          "object_sha256": "3b4b4ddd8ea5b5171c0f104b33151a9e4573f1eef3329b88c70f9cccfaa375ab"
+        },
+        "ResourceAudit.WireGameAccount": {
+          "source_sha256": "675b05e8f390dbe2d01ec4f6e06bdb512aaf83994b4e5097ef6a2d5c9d7c7aee",
+          "object_sha256": "1ee16110dfd82e7073acc1630f3ffdbb14ad85885f2a75ee4acdc65394547a99"
+        },
+        "ResourceAudit.WireGameHost": {
+          "source_sha256": "a63db3b3635abb0972f2eaa5021f46bf48b6141a3d3fcf21abacbcc7c42221b1",
+          "object_sha256": "9339dadbc75ecde3711ad91efe6d013817baea3d8fc2dded59fd567ecc304002"
+        },
+        "ResourceAudit": {
+          "source_sha256": "71528363f8739f4ade36a65d4b7fbf40edb1b6b7c3800065d9b9c65eb771d8e3",
+          "object_sha256": "6f671d96d637ca630331e6d45f7cbfc1f335050b6c31b77ac70277741fcb3075"
+        }
+      }
+    },
+    "HostNativeJoint": {
+      "arguments": [
+        "-v",
+        "HostNativeJoint"
+      ],
+      "started_utc": "2026-11-27T17:03:24.322811+00:00",
+      "completed_utc": "2026-11-27T17:03:43.058112+00:00",
+      "exit_code": 0,
+      "module_count": 1,
+      "exactly_once": true,
+      "raw_log": "supplementary-kernel-HostNativeJoint.txt",
+      "raw_log_sha256": "85d15f5c5cc4189666b17d13c6fa9b7f95330e03b3739b3eaff2630f92e71d9d",
+      "modules": {
+        "HostNativeJoint": {
+          "source_sha256": "434db20fd9769b05a80b7697f76c05055f07631b00e2ce1f9f494add0089d33f",
+          "object_sha256": "f94f1e7d5c6b1baa406fd6ab5465ac08475f3f087a4ff8c45867e749ce2d8284"
+        }
+      }
+    }
+  },
+  "completed_utc": "2026-11-27T17:03:43.058112+00:00",
+  "total_modules": 123
+}
