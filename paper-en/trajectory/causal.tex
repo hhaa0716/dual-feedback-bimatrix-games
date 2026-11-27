@@ -1,0 +1,54 @@
+\section{Constraints from best responses across fast and slow scales}\label{sec:trajectory-causal}
+Section~\ref{sec:gate} fixes a feedback strategy and considers the columns selected at later times. The first linear program at an earlier time also tests every column that will later be a best response. We apply this observation to the discrete algorithm, keeping track of both rounding and the ends of the time window.
+
+Let $\rho=1/4$ be the anchor weight and write $a=1-\rho$. Within the $T$-round horizon, consider a window in which $N$ consecutive first linear programs fail their tests, where $1\le N\le T$. Number the rounds starting at $v=0$. The window may start at any state reached by the algorithm. Its actual center is $x_v=\rho x_{\rm mm}+aK^{-1}\sum_i z_i(v)$, where $z_i(v)$ is the rounded state of branch $i$. Let $q_v$ be the dual feedback returned by the first linear program and $c_v=\lambda_v/(1-\lambda_v)$ its unmodified slope. Take $j_t\in\arg\max_j x_t^\top Ce_j$ and set $Z_i(t)=z_i(t)^\top Re_{j_t}$. Define
+\[
+ p_i=h64^{1-i},\quad w_i(d)=p_i(1-p_i)^{d-1}\ (d\ge1),\qquad
+ \Gamma_i=\frac1K\sum_{\ell=1}^K
+ \frac{p_\ell}{p_\ell+p_i-p_\ell p_i},\qquad \epsilon=\frac{m}{2D}.
+\]
+Each rounding step introduces an error of at most $\epsilon$ in total variation distance. Since $D=\lceil100mT/\mu\rceil$ and $N\le T$, we have $N\epsilon\le Tm/(2D)\le\mu/200$. Write $W_i(t)=1-(1-p_i)^t$.
+
+\paragraph{Lemma (testing the same best-response column in earlier rounds).}
+For $0\le t<N$ and each $i$,
+\begin{align*}
+ Z_i(t)\ \ge\;&W_i(t)\bigl(2s+x_t^\top Re_{j_t}\bigr)-3a\Gamma_i
+ -(1+3a)N\epsilon\\
+ &-(1-s)\sum_{v<t}w_i(t-v)|c_v-1|,\qquad
+ x_t^\top Re_{j_t}\ge\rho v_R+\frac aK\sum_{\ell=1}^K Z_\ell(t).
+\end{align*}
+Here $v_R$ is the row player's security value. Both $Z_i(t)$ and the average over the branches use the same best-response column $j_t$.
+
+\textit{Proof.}
+Write $D_j(x)=\max_k x^\top Ce_k-x^\top Ce_j$. When the first linear program fails its test,
+$(q_v-x_v)^\top Re_j+c_v D_j(x_v)>s(1+c_v)$ for every column. Since $0\le D_j(x_v)\le1$, replacing $c_v$ by $1$ on the left gives a lower bound of $2s-(1-s)|c_v-1|$. For $j=j_t$ we have $D_{j_t}(x_v)\le2\,\mathrm{TV}(x_t,x_v)$, and the row payoff against the same column changes by at most $\mathrm{TV}(x_t,x_v)$. Hence
+\[
+ q_v^\top Re_{j_t}\ge 2s+x_t^\top Re_{j_t}
+ -3\,\mathrm{TV}(x_t,x_v)-(1-s)|c_v-1|.
+\]
+Expanding the branch recursion over $d=t-v$ steps, we find that fresh feedback accounts for at most $1-(1-p_\ell)^d$ of the mass on branch $\ell$. Rounding contributes at most $d\epsilon$ in total. Thus
+\[
+ \mathrm{TV}(x_t,x_v)\le a\left[K^{-1}\sum_\ell(1-(1-p_\ell)^d)+d\epsilon\right].
+\]
+Sum over earlier rounds with weights $w_i(d)$, bounding the nonnegative error terms by the full geometric sums. In particular,
+$\sum_{d\ge1}w_i(d)(1-(1-p_\ell)^d)=p_\ell/(p_\ell+p_i-p_\ell p_i)$. The initial branch payoff is nonnegative, and the total rounding loss is at most $N\epsilon$. Substitution proves the first inequality. The second follows from the definition of the security strategy.\hfill$\square$
+
+\paragraph{Corollary (testing a low-row-payoff witness on future best responses).}
+Write $H=2K/3$, $F=K/32$, and $\ell_s=1-s/(1-s)$.
+One of the extremal witnesses in Section~\ref{sec:gate} takes $(X,Y)=(\ell_s,1)$ throughout the head. To test this witness, fix an earlier round $v$ and average over future best-response columns at each scale $i$. Define the deviation of the row payoff on the head by
+\[
+ E_N=\frac1{NK}\sum_{v=0}^{N-1}\sum_{i=1}^{H}
+ \left|\sum_{d=1}^{N-1-v}w_i(d)\bigl(q_v^\top Re_{j_{v+d}}-\ell_s\bigr)\right|.
+\]
+If $Np_H\ge1000$ and $N^{-1}\sum_v|c_v-1|\le10^{-3}$, then $E_N>0.00096$ at $s=0.198530$ and $E_N>0.00064$ at $s=0.195$. Both bounds allow arbitrary payoffs on the tail. Taking the absolute value after averaging over future times permits cancellation between different future columns at the same scale.
+
+\textit{Proof.}
+Write $\bar\Gamma_F=F^{-1}\sum_{i=1}^F\Gamma_i$ and $\bar e=N^{-1}\sum_v|c_v-1|$. Fix $i$, expand the branch state in past feedback strategies, and average over $t=0,\ldots,N-1$. After exchanging the summations and centering the payoffs at $\ell_s$, the mean equals $\ell_s$ plus the average over $v$ of the signed inner sum in $E_N$, up to the initial-state and rounding terms. Their combined absolute value is at most $(Np_i)^{-1}+N\epsilon$, since $N^{-1}\sum_t (1-p_i)^t\le(Np_i)^{-1}$. Thus the mean of $Z_i$ over time and over the fast group $i\le F$ is at most $\ell_s+(K/F)E_N+(Np_F)^{-1}+N\epsilon$. The mean over time and all scales is at least $(H/K)\ell_s-E_N-(H/K)((Np_H)^{-1}+N\epsilon)$ by nonnegativity on the tail. Average the lemma over the fast group and over time. Use $2s+x_t^\top Re_{j_t}\le 2s+1$ to bound the loss from $1-W_i(t)$, and use $\bar e$ to bound the slope error. Combining the estimates gives
+\begin{align*}
+ (K/F+a)E_N\ \ge\;&(2+\rho)s-(1-aH/K)\ell_s-3a\bar\Gamma_F\\
+ &-\frac{2+2s}{Np_F}-\frac{aH/K}{Np_H}
+ -(2+3a+aH/K)N\epsilon-(1-s)\bar e .
+\end{align*}
+Here we used $v_R>s$. Bound each summand in $\Gamma_i$ by one for $\ell\le i$ and by $64^{i-\ell}$ for $\ell>i$. This gives $\bar\Gamma_F\le((F+1)/2+1/63)/K$. Substituting the stated $K,\mu$ and using $Np_F\ge Np_H$ gives the two numerical bounds.\hfill$\square$
+
+The corollary rules out approximating this single extremal point throughout the head on a long window when the unmodified slopes stay close to one on average. At the optimal anchor weight, the other extremal point on the head, $(1,\ell_s)$, also attains the support-function bound for the optimal scale weights in Section~\ref{sec:gate}. The inequality for the fast group leaves this possibility open. Alternation between the two endpoints across feedback rounds, large oscillations in the unmodified slope, and the approximation threshold of the full algorithm require further analysis.

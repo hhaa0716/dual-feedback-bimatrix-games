@@ -1,0 +1,23 @@
+\paragraph{A time-domain bound for forward and backward filters.}
+At source time $t$, the integral comparison for the shared weight gives the backward filter
+$B_k^\leftarrow(t)=\int_t^S\alpha_k e^{-\alpha_k(v-t)}a(v)\,dv$.
+Replacing it by the forward state $A_k(t)$ requires control of the error averaged over scales.
+We obtain this bound by comparing energies at successive scales. For $K\ge3$, $S>0$, a measurable input $0\le a\le4$, rates $\alpha_k=64^{1-k}$, and any common initial state $A_k(0)=a_0\in[0,4]$, we have
+\[
+ \frac{1}{KS}\sum_{k=1}^K\int_0^S |B_k^\leftarrow(t)-A_k(t)|\,dt
+ \le \frac{9}{\sqrt K}+\frac{4}{S\alpha_K}.
+\]
+This bound is within the tracking-error allowance used in this section.
+
+First impose periodic boundary conditions with the same input $a$. Let $A,B$ be the periodic forward and backward states at rate $\alpha$, and $C$ the periodic forward state at rate $\alpha/64$. Each initial value is an exponentially weighted average of the input over one period.
+Set $d=B-A$, $e=A-C$, $F=d+128e/63$, and $G=A-64C$. The filter equations give
+$F'=\alpha(d-2e/63)$ and $G'=-\alpha e$. By periodicity,
+$\int F(d-2e/63)=\int Ge=0$, where all integrals below are over $[0,S]$.
+Expanding pointwise yields
+\[
+ \tfrac{63}{13}(A^2-C^2)+2F(d-2e/63)+\tfrac2{13}Ge-d^2
+   =(d+2e)^2+\tfrac{3457}{3969}e^2\ge0.
+\]
+It follows that $\int d^2\le(63/13)\int(A^2-C^2)$.
+For the last comparison, introduce the periodic forward state at rate $\alpha_K/64$. Summing over all $K$ scales cancels the intermediate energies. The first scale contributes at most $16S$. Cauchy--Schwarz then bounds the absolute error averaged over time and scale by $4\sqrt{63/(13K)}<9/\sqrt K$.
+On restoring the actual boundary values, the forward initial discrepancy and the backward terminal discrepancy each decay exponentially away from their respective endpoints. Their combined integrated cost at scale $k$ is at most $8/\alpha_k$. The claimed bound follows from $\sum_k\alpha_k^{-1}<64/(63\alpha_K)$ and $K\ge3$.

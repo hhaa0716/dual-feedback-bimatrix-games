@@ -1,0 +1,34 @@
+\subsection{A game whose best response switches at the scale boundary}\label{sec:schedule}
+The common-column condition still leaves us free to specify the sequence of future columns. We now construct a single game in which the algorithm's own best responses generate a near-extremal sequence. Set $s=19853/100000$, $\delta=s/(1-s)$, and $\lambda=1-\delta$. For the optimal scale weights and anchor proportion of Section~\ref{sec:gate}, choosing payoffs independently across scales gives a maximum integral of $U_*=(1+\lambda)/4$ before subtraction of the threshold. Write $m=2K/3$. For each head cell, let $h_i$ be the integral of the common nonnegative coefficient $A_g=B_g$. For each tail cell, let $l_i$ be the integral of $-B_g$, with $A_g=0$ there. The head masses and the tail masses each sum to $1/4$.
+
+Fix the first feedback strategy $q_0$. For the column best response $j_n$ to the $n$th subsequent query, $n\ge1$, write $X_n=q_0^\top R e_{j_n}$ and $Y_n=q_0^\top C e_{j_n}$. The impulse weight of discrete branch $i$ at lag $d$ is $\pi_i(d)=p_i(1-p_i)^d$, with $p_i=h64^{1-i}$. If the algorithm exits at query $N$, its integral is
+\[
+ U_{\rm run}=
+ \sum_{i\le m}h_i\sum_{n=1}^{N}\pi_i(n-1)(X_n+Y_n)
+ -\sum_{i>m}l_i\sum_{n=1}^{N}\pi_i(n-1)Y_n .
+\]
+Both sums stop at the last observed column, so only the kernel mass observed during the run contributes.
+
+\paragraph{Theorem (near-attainment for fixed scale weights).}
+Use the step size, grid, and branches of Section~\ref{sec:alg}. There exist a deterministic rule, fixed in advance, for breaking ties among optimal basic solutions and a family of $4\times6$ rational games such that every first linear program along the resulting trajectory has dual slope exactly one and
+\[
+                0\le U_*-U_{\rm run}<\frac{201}{K^2}.
+\]
+The same construction works for every $3\mid K,\ K\ge6000$, with the time parameters chosen as functions of $K$ as in Section~\ref{sec:alg}. Thus, with these optimal weights and exponential kernels, an actual run attains the $K^{-2}$ order of the loss due to the common choice of columns. This rate describes the local integral for one feedback strategy. The payoffs from feedback at other times and the global termination inequality of Section~\ref{sec:reduction} may still have slack.
+
+The construction uses just two feedback strategies. The first is $e_2$, and every subsequent failed round returns $e_3$. Near the characteristic time of branch $m$, the column best response switches from $H$ to $T$. Against the same strategy $e_2$, the payoffs are $(1,\lambda-\varepsilon)$ at $H$ and $(1,0)$ at $T$. The former approaches the worst-case head vertex, and the latter maximizes the tail's linear payoff. Take any rational $0<\varepsilon\le K^{-2}$, put $Y=\lambda-\varepsilon$ and $v=0.201$, and order the columns as $H,T,B_2,B_3,L_H,L_T$. The matrices are
+\[
+ R=\begin{pmatrix}
+ v&v&v&v&v&v\\
+ 1&1&.003&.59&.18&.18\\
+ 1&1&.003&.59&.18&.18\\
+ 1&1&1&1&.18&.18
+ \end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ 1&.94&0&0&.18&.12\\
+ Y&0&1&0&Y&0\\
+ .50&.56&0&1&.50&.56\\
+ 0&0&0&0&0&0
+ \end{pmatrix}.
+\]
+The columns $L_H,L_T$ calibrate the linear programs for $H,T$, respectively. Whichever column becomes a best response, the corresponding pair of constraints fixes the dual slope at one. Appendix~\ref{sec:schedule-proof} verifies the optimal solutions and accounts for rounding over the entire run through termination.

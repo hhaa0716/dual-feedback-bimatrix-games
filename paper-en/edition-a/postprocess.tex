@@ -1,0 +1,31 @@
+\section{Dual feedback as a postprocessing step}\label{sec:postprocess}
+
+The two LPs of Section~\ref{sec:alg} can also be applied to the output of an existing solver. Suppose its strategy pair misses the target $s_\star=0.198530$. Can the dual row strategy $q$ of the first LP be paired with a mixed column strategy that meets the target? The experiments below use a single round of tests. The all-input guarantee in Theorem~\ref{thm:upper} uses the full filtering algorithm.
+
+\paragraph{Paired comparisons from the same starting point.}
+We used the four $5\times5$ games in Appendix~A.2 of Fearnley, Igwe, and Savani, labeled A--D in their original order. For each player we linearly rescaled the integer payoffs to $[0,1]$. Table~\ref{tab:ts-paired} reports baselines obtained with the authors' public TS001 implementation in C, CPLEX~22.2, stopping parameter $\delta=0.001$, and glibc random seed $1$~\cite{fis,fiscode}. On each instance the two postprocessing variants start from the same TS output $(x_0,y_0)$. Both first compute $V_{s_\star}(x_0)$. If the test fails, they use the dual feedback $q$ actually returned by this LP and test each pure-column pair $(q,e_j)$. If both steps fail, the first variant returns the original solution. The second variant also computes $V_{1/5}(q)$ and applies the reference threshold and exit rule from Section~\ref{sec:alg}. It returns the original solution if this last test fails.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Maximum unilateral regret after postprocessing the same TS001 output. The last column is the additional time for the second LP.}\label{tab:ts-paired}
+\smallskip
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Game & TS001 & Without second LP & With second LP & Extra time (ms)\\\midrule
+A & 0.338514 & 0.135605 & 0.135605 & 0 (skipped)\\
+B & 0.318913 & 0.318913 & 0.115460 & 1.48\\
+C & 0.325432 & 0.325432 & 0.156401 & 1.54\\
+D & 0.325344 & 0.325344 & 0.156401 & 1.60\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+The first LP already meets the target on A. On B, the reference LP applied directly to the TS row strategy misses the target, as does the pure-column test applied to $q$. Allowing a mixed column strategy at $q$ reduces the maximum regret by $0.203452$, computed from the unrounded values. The feedback $q$ is $e_1$ on B and $e_4$ on both C and D. At these same three row strategies, an ordinary LP minimizing $\max(f_1,f_2)$ attains the same regrets reported in Table~\ref{tab:ts-paired} to the displayed precision.
+
+A further control dispenses with both TS and the feedback. Fix $e_1$, the first row in the original ordering of each published matrix, and optimize the column strategy alone. The ordinary LP gives optimal regrets of $0.151822$, $0.115460$, $0.104392$, and $0.104392$ on A--D, respectively. We checked rational primal and dual solutions and give the values to six decimal places. This simple rule therefore meets the target on all four instances. Table~\ref{tab:ts-paired} measures the improvement from adding one LP to the postprocessing of the specified TS outputs. Games C and D differ in just one entry of the row player's payoff matrix.
+
+Postprocessing used the HiGHS dual simplex solver. The incremental times are medians over 15 runs after warm-up on an Intel Core i7-13650HX and include model construction, solution, and regret evaluation. We timed the two stages separately on B--D. The two medians sum to approximately $3$\,ms on each instance. After rounding and normalizing each of the four final strategy pairs in rational arithmetic, we recomputed both players' regrets on the exactly normalized integer payoff tables. All were strictly below $19853/100000$.
+
+\paragraph{Starting points and frequency of the second LP.}
+When initialized with the security anchor of Section~\ref{sec:alg}, the first LP met the target in all four games. With seven additional random starts and one uniform start per instance, TS001 met the target on its own in all $32$ additional runs. We also executed the algorithm's first round on $480$ small games sampled from prespecified distributions. Of these, $473$ reached the target before the second LP. The remaining $7$ triggered it, of which $4$ then met the target and $3$ still missed it at the end of the round. The counts describe the selected distributions and starts. The strategies, rational certificates, and timing records are in \path{experiments/ts-postprocessing} in the repository.
+
+The four TS instances happen to produce pure row feedback. In the binary game of Section~\ref{sec:mixed-example}, the unique feedback is a mixed row strategy. The best regret obtainable by enumerating pure rows is $1/3$, whereas optimizing the mixed column strategy at the feedback yields an exact equilibrium.

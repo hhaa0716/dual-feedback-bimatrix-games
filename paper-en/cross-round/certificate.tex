@@ -1,0 +1,156 @@
+\section{Proof and global certificate for the termination criterion}\label{sec:cross-bound}
+Section~\ref{sec:reduction} reduces Theorem~\ref{thm:upper} to~\eqref{eq:failure-criterion}. We first sharpen the slope bound after an initial sequence of updates, recompute the resulting error, and certify the bound on the full three-dimensional domain. We then derive the integral and variance estimates that connect the per-round separation inequalities to the criterion.
+\input{cross-round/slope-burn}
+
+\subsection{A global certificate for Theorem~\ref{thm:upper}}\label{sec:final-cube-data}
+Take $s=39703/200000$, $K=3\cdot2^{72}$, $S=2^{36}64^{K-1}$, and $\mu=2^{-30}$.
+The threshold for the reference program is $b=158812/801485$, and the payoff scaling factor is $\kappa=1122079/1123564$. Set the constant term of the potential $Q$ to $0.0166372$ and keep the remaining coefficients from the expansion in Appendix~\ref{sec:gate-data}.
+We use the gate function, head potential, six variance intervals, and strong concavity parameter $\gamma=16499/100000$ of Appendix~\ref{sec:joint-head}. Replacing $M$ in~\eqref{eq:AB} by the bound $M_*=722079/198515$ on the unclipped slope from Appendix~\ref{sec:lag-slope} gives the affine loss coefficients
+\[
+ A=\frac{258915873386511}{96709234264448000},\qquad
+ B=\frac{121780097246511}{75554089269100000}.
+\]
+The improved slope bound enters the criterion through $A$ and $B$. We check the entire cube $[1/4,4]^3$. With this value of $B$, the supremum of the second derivative of the tail expression, including its potential, over all smooth pieces is
+\[
+ -\frac{311659434519634073}{944426115863750000}<-2\gamma .
+\]
+For the longer horizon, $\sqrt{(1+\ln K)/K}<5\cdot2^{-36}$, which bounds the original finite-horizon error by $5.463\cdot10^{-8}$. The computation reserves $10^{-10}$ for the initial rounds, covering the bound of $10^{-20}$ obtained above. The two errors together are less than $5.473\cdot10^{-8}$.
+
+The fixed-point integer computation covers the whole cube with $96\,236$ closed leaf boxes. Its largest certified upper endpoint is $-1099537/2^{40}$. An independent binary64 computation with outward rounding uses $78\,793$ closed leaf boxes and obtains a largest upper endpoint below $-1.0001124\cdot10^{-6}$. Both children of each split include the splitting plane. Each bound applies at every real point in its box. For a box containing a kink, the estimate at the center uses a bound on difference quotients throughout the box. It therefore suffices for each closed leaf box to pass the common threshold. The two computations may use different partitions and obtain different endpoints. Thus
+\[
+  \sup_{[1/4,4]^3}\mathcal H\le-10^{-6}
+     <-\bigl(E_{\rm time}+E_{\rm init}\bigr).
+\]
+Equation~\eqref{eq:failure-criterion} rules out failure throughout the horizon. Every successful branch gives an $s$-approximate equilibrium for the original payoffs. The bit-complexity analysis of Section~\ref{sec:alg} applies, completing the proof of Theorem~\ref{thm:upper} at the stated parameters.
+
+\paragraph{Verification in Lean.}
+The theorem \texttt{game\_guarantee\_of\_cube} connects this argument to the strategies returned by the algorithm. It quantifies over every pair of finite rational payoff matrices of positive dimensions with entries in $[0,1]$. Its only additional mathematical hypothesis is the uniform upper bound $-10^{-6}$ on the explicit three-variable function over the cube. The derivation of the rational output from this hypothesis includes the exchange of player roles at initialization, the first successful round, and the two regret bounds for the returned strategies on the original matrices.
+For any real point in the cube, the partition supplies a leaf box containing it. The integer interval checker, whose soundness is proved in Lean, recomputes the upper bound on that box. All $96\,236$ leaves of the five trees are grouped into $131$ subtrees and checked by Lean's \texttt{native\_decide}. Substituting the global bound in the preceding theorem yields \texttt{game\_guarantee}. Its input conditions involve only the matrix dimensions and payoff range, and its conclusion bounds the regrets of the two rational strategies that the algorithm returns. The executable version in Appendix~\ref{sec:elementary-implementation} uses the same global bound.
+
+The analytic reduction and the soundness proof for the integer checker use only Lean's three standard axioms. The final theorem also trusts the Lean compiler's evaluation of the $131$ finite computations. The accompanying source lists each computational assertion and its subtree. This theorem verifies the output guarantee in Theorem~\ref{thm:upper}. Section~\ref{sec:alg} gives the bit-time analysis using rational linear programs, and Appendix~\ref{sec:finite-barrier-proof} gives the construction for Theorem~\ref{thm:forced-window}.
+
+\paragraph{Contribution of the cross-round bound at fixed parameters.}
+Keep $s$, the gate, the potentials, the variance intervals, and the longer horizon fixed. Vary only the upper bound on the slope in~\eqref{eq:AB}. At the rational point $(z,u,v)=(1.1286,1.1241,0.9118)$, the certificate function before adding the finite-horizon error satisfies
+\[
+ \begin{array}{c|ccc}
+ \text{Slope bound}& M & M-9/100&M-3/20\\\hline
+ \mathcal H(z,u,v)&>3.45\cdot10^{-6}&>3.47\cdot10^{-7}&<-1.817\cdot10^{-6}
+ \end{array}
+\]
+With slope bound $M$, the function is positive at this point. Hence, at these fixed parameters, even zero finite-horizon error would not suffice to rule out failure by~\eqref{eq:failure-criterion}. The last column shows that the point meets the required negative bound when we use $M_*$. The two full covers above extend the conclusion to arbitrary inputs.
+
+\subsection{Two boundary terms in the time average}\label{sec:moment-ledger}
+We now derive the integral estimates used in Section~\ref{sec:reduction}. Let $a(t)$ denote the clipped slope used in the analysis. Define $A_k(t)$ by $A_k'=\alpha_k(a-A_k)$, with each initial value equal to the average of $a$ on $[0,S]$. At time $t$, put $c_t(\xi)=A_k(t)$ on $((k-1)/K,k/K]$. The head and tail meet at scale $2/3$, and the tail density is $w(\xi)=3/[16(1-3\xi/4)^2]$. The three state variables are
+\[
+ z=A_{2K/3+\ell}(t),\qquad u=\tfrac32\int_0^{2/3}c_t,\qquad
+ v=2\int_{2/3}^1w c_t,\qquad \ell=20.
+\]
+Since $\int_{2/3}^1 w=1/2$, all three lie in $I=[1/4,4]$. The scale weights depend on $z$ through
+\[
+ f(z)=\min\{43/25,\ 1+(z-7/8)_+-(7/20)(z-11/10)_+\},\qquad t_+=\max(t,0).
+\]
+Set $\phi_z(\xi)=3f(z)/4$ on the head $[0,2/3]$ and $\phi_z=w$ on the tail. Let $g_k(t)$ be the average of $\phi_z$ over the $k$th scale cell. Define
+\[
+ L_i(t)=\frac1K\sum_k g_k(t)A_k(t)^i=\int_0^1\phi_z(\xi)c_t(\xi)^i\,d\xi,
+ \qquad i=1,2 .
+\]
+
+Write $\langle\cdot\rangle$ for the time average, $H_0=1/(S\alpha_K)$, and $H_1=64^{-\ell}$. The baseline horizon has $H_0=2^{-30}$ and the longer horizon has $H_0=2^{-36}$.
+In Step~3 of the proof of Cogentic's Proposition~4.1, one applies each earlier separation inequality to a best-response column selected at future time $t$ and multiplies by the nonnegative kernel
+\[
+ W(t,\tau)=\frac{a(t)}K\sum_k g_k(t)\,\alpha_k e^{-\alpha_k(t-\tau)}
+ \qquad(0\le\tau\le t).
+\]
+The additional losses from~\eqref{eq:AB} in the weighted average are therefore $A\langle\int_0^t W\rangle$ and $B\langle\int_0^t W a(\tau)\,d\tau\rangle$. For the first term, each exponential kernel has integral at most one. For the second, the nonnegative initial state bounds the convolution at scale $k$ by $A_k(t)$.
+Integrating $\alpha_k^{-1}A'_k=a-A_k$ and $(2\alpha_k)^{-1}(A_k^2)'=aA_k-A_k^2$ by parts as in~\cite[Proposition 4.1, Step 2(c)]{cog} gives
+\[
+ \Big\langle\int_0^t W(t,\tau)\,d\tau\Big\rangle\le\langle L_1\rangle+12(H_0+H_1),
+ \qquad
+ \Big\langle\int_0^t W(t,\tau)a(\tau)\,d\tau\Big\rangle\le\langle L_2\rangle+24(H_0+H_1).
+\]
+The tail weights are constant, with boundary terms at most $12H_0$ and $24H_0$, respectively. The head weights depend on the buffer branch, with rate ratio $\alpha_{2K/3+\ell}/\alpha_k\le64^{-\ell}$. The gate is $1$-Lipschitz, so the extra costs on the head are at most $12H_1$ and $24H_1$, respectively. Thus if the trajectory fails in every round, we add $A L_1+B L_2$ to the reference filter functional and $(12A+24B)(H_0+H_1)$ to its finite-horizon error. Keeping both moments preserves the variation of the quadratic term at a fixed mean.
+
+\subsection{The payoff correction from a shared separating weight}\label{sec:shared-ledger}
+Step~4 of the reference proof fixes an earlier time $\tau$ and bounds a linear combination of the payoffs of columns selected at future times, separately at each scale. All these payoffs use the same feedback $q$ at time $\tau$, so they satisfy~\eqref{eq:shared} with a common weight. Given two linear coefficients, write $U_+,V_+$ for their positive parts. After scaling by $\kappa$, the support function of the intersection of the payoff square with this half-plane is
+\[
+ S_\eta=\kappa\left(U_++V_+-b\min\left\{U_+/(1-\eta),V_+/\eta\right\}\right).
+\]
+Indeed, starting from $(1,1)$, one can remove the excess $b$ by decreasing only the coordinate with the smaller cost per unit, since $b\le\min(\eta,1-\eta)$. For a negative coefficient one can set the corresponding payoff to zero. The reference region $[0,1]^2\cap\{X+Y\le7/4\}$ has support function $S_0=U_++V_+-\min(U_+,V_+)/4$. The difference $S_0-S_\eta$ is exactly
+\[
+ (1-\kappa)|U_+-V_+|+\kappa b
+ \left[\min\{U_+/(1-\eta),V_+/\eta\}-\min(U_+,V_+)/(1-r)\right].
+\]
+For $\eta\le1/2$, the term in brackets is at least $\min\{3V_+/4,5(U_+-V_+)_+/4\}$. To see this when $U_+\ge V_+$, subtract $5V_+/4$ from the two candidate terms in the first minimum. The resulting terms are at least $5(U_+-V_+)/4$ and $3V_+/4$, respectively. When $U_+<V_+$, the lower bound is zero and follows from $\eta,1-\eta\le4/5$. For the other half of the interval, exchange $U_+$ and $V_+$.
+
+To retain this difference through the scale integration, fix a feedback time $\tau$ and write
+$(X_j^\kappa,Y_j^\kappa)=\kappa(q(\tau)^\top R e_j,q(\tau)^\top C e_j)$.
+Put $k_i(d)=\alpha_i e^{-\alpha_i d}$. Let $(\widehat U_i,\widehat V_i)$ denote the scale coefficients at $\tau$ from Step~3 of the reference proof (there denoted by $\widehat\eta_i$ and $3\widehat B_i/4$).
+For any best-response column $j^*(t)$ selected at any future time $t\ge\tau$, inequality~\eqref{eq:shared} gives
+\[
+ \widehat U_i X_{j^*(t)}^\kappa+\widehat V_i Y_{j^*(t)}^\kappa
+ \ \le\ S_{\eta(\tau)}(\widehat U_i,\widehat V_i).
+\]
+The right-hand side depends only on $\tau$ and $i$. Multiply by the nonnegative weight $a(t)k_i(t-\tau)$ and first integrate over $t\in[\tau,S]$. The right-hand side becomes
+$B_i^\leftarrow(\tau)S_{\eta(\tau)}(\widehat U_i,\widehat V_i)$, where
+$B_i^\leftarrow(\tau)=\int_\tau^S a(t)k_i(t-\tau)\,dt$.
+For these coefficients, $0\le S_{\eta(\tau)}\le S_0\le6$. Replacing $B_i^\leftarrow$ by $A_i$ therefore costs at most six times their $L^1$ tracking error in the average, as in~\cite[Lemma 3.2(2) and Proposition 4.1, Step 4]{cog}. Since the feasible region lies in $[0,1]^2$, its support function $S_{\eta(\tau)}$ is $1$-Lipschitz in each linear coefficient. We may therefore use the error bound from Step~4 when passing from discrete to continuous scale coefficients. Both replacements keep $\eta(\tau)$ fixed.
+
+\input{cross-round/periodic-energy}
+
+Finally integrate $S_0-S_{\eta(\tau)}$ over the head scales. Divide the coefficient interval $[D_L,D_0]$ into $32$ subintervals. Compute one sum for $\eta(\tau)\le1/2$ and one for $\eta(\tau)\ge1/2$, using the same partition, and take the smaller of the two sums. The resulting improvement $G_{32}(z,u,v)$ applies to every shared weight at time $\tau$. Appendix~\ref{sec:cubedata} gives the endpoints and formulas. The contribution from the tail has the same sign, so we may discard it. The feedback from each round supplies its own weight, giving a piecewise constant function of $\tau$ that suffices for time averaging.
+
+We also check the constants in the reference proof that depend on $f$. Our $f$ equals one on $[1/4,7/8]$, takes values in $[1,9/5]$, and has Lipschitz constant at most one. Hence $zf(z)$ and $(z-2)f(z)$ have Lipschitz constants at most $29/5$ and $39/5$, respectively. The coefficient $\theta$ from Step~1 varies with $z$ on the lower interval and equals $1/2$ on the upper one, giving $\operatorname{Lip}(\theta f)\le4$. Bounding the terms of $\Lambda_0$ in the appendix separately gives $|\Lambda_0|\le5$ and coordinatewise Lipschitz constants at most $5151/1600$ and $69/160$, both below four. The head weight $3f(z)/4$ has Lipschitz constant in time at most $3\alpha_{2K/3+\ell}$.
+Just before equation~(4.10) in Step~4 of the reference proof, the head scales $i\le2K/3$ use
+$H_i^{(1)}(z)=\frac34 f(z)\bigl(\frac12-\frac{3(2i-1)}{4K}\bigr)$.
+The absolute value of the term in parentheses is at most $1/2$. Changing the gate thus raises the Lipschitz bound from $3/10$ to $3/8$. The application of Step~2(a) there uses the upper bound $1$, which already covers this increase.
+
+\subsection{Variance at fast and slow scales with fixed means}\label{sec:variance-ledger}
+At each fixed time, $L_1=(fu+v)/2$. For the second moment, combining $BL_2$ with the negative term $-r\int\phi_z c_t^2$ in the original functional gives a quadratic coefficient of $-(r-B)$. Set
+$I_2=\int_0^{2/3}(c_t-u)^2$. With $\theta(z)=\min\{1/2,4(z-3/4)_+\}$, define on the head
+\[
+ D(\xi)=\tfrac12(v+fu-2f)+\tfrac{3f}{2}\Bigl(\xi-\int_0^\xi c_t\Bigr),
+ \qquad g_H(x)=\int_x^{2/3}\mathbf1_{\{D(\xi)>0\}}\,d\xi .
+\]
+Put $\bar g_H=\frac32\int_0^{2/3}g_H$ and
+$W_2=\int_0^{2/3}[g_H(x)-\bar g_H-\theta(z)(1/3-x)]^2\,dx$.
+Step~6 of the reference proof uses $\int_0^{2/3}(c_t-u)=0$ to eliminate the constant term, then bounds the head fluctuation by $(9f/32)\sqrt{I_2 W_2}$ using Cauchy--Schwarz. Consequently,
+\[
+ \sup_{I_2\ge0}\left\{\tfrac{9f}{32}\sqrt{I_2W_2}-\tfrac{3f}{4}(r-B)I_2\right\}
+ =\frac{135 f W_2}{1024(1-5B)} .
+\]
+The piecewise bound $E_{\rm var}$ on $135fW_2/1024$ in the original proof uses $f=1$ for $z\le7/8$ and $\theta=1/2$ for $z>7/8$. Both properties hold here. The bound acquires the factor $(1-5B)^{-1}$, and the squared means contribute a further $B(fu^2+v^2)/2$.
+
+Introduce the auxiliary functions $P(z,v)$ and $Q(v)$, with rational coefficients given in Appendix~\ref{sec:cubedata}. Subtract $P(z,v)(u-z)+Q(v)(z-v)$ from the three-variable function. Retaining only the tail scales $k\ge2K/3+2\ell$ and renormalizing their weights gives a mean $v_{\rm buf}$ with $|v-v_{\rm buf}|\le48\ell/K$. Since $|u-z|\le15/4$, substituting $v_{\rm buf}$ for $v$ in $P(z,v)(u-z)$ costs at most $180L_{P,2}\ell/K$. Applying~\cite[Proposition 4.1, Step 2(a)]{cog} to the remaining head scales costs $16M_PH_0+48L_PH_1$. For the second term, subtract $2wQ(c_t)(z-c_t)$ inside the tail integral. The $w$-mass of the far tail is at most $1/2$, so Step~2(b) gives $12M_QH_0+16L_QH_1$. For the remaining at most $2\ell-1$ scales, $w\le3$ and $|z-c_t|\le15/4$ bound the cost by $45M_Q\ell/K$. We use the slightly larger allowance $48M_Q\ell/K$ in the total error.
+
+Let $\chi(v)=1/4-v/40+2Q(v)$. The piecewise curvature check in the appendix gives $\Phi_z''\le-2\gamma$ for $\Phi_z(t)=-(r-B)t^2-\chi(t)(z-t)$. The baseline parameters use $\gamma=33/200$. Theorem~\ref{thm:upper} uses $\gamma=16499/100000$, as verified above.
+Since $Q\in C^1$, the same strong concavity bound holds across the joins. Applying Jensen's inequality with the strong concavity correction to the tail probability measure $2w(\xi)d\xi$ gives, in addition to the value at the mean $v$, a term
+$-(\gamma/2)\int(c_t-v)^2\,2w\,d\xi$. This penalty acts on the same profile as the positive tail payoff.
+
+To evaluate the two terms together, change the tail coordinate to $x=2\int_{2/3}^{\xi}w$. Set $h_0(x)=(1+x)^{-2}$, and write $c(x)$ for the tail profile in the new coordinate. Then $\int_0^1c=v$ and $d\xi=2h_0(x)dx/3$. Put
+$U(\xi)=2u/3+\int_{2/3}^\xi c_t$ and $V(\xi)=\int_\xi^1 wc_t$. Since $(UV)'=c_t(V-wU)$ and $V-wU$ is nonincreasing, integrating the positive part amounts to maximizing over the endpoint of a prefix. Over profiles with $c(x)\in I$, $\int_0^1 c=v$, and cutoffs $p\in[0,1]$, the positive tail payoff together with its variance penalty is bounded by
+\[
+ J_\gamma=\sup_{c,p}
+ \left\{\tfrac14\left[\left(u+\int_0^p h_0c\right)\left(v-\int_0^p c\right)-uv\right]
+ -\tfrac{\gamma}{2}\int_0^1(c-v)^2\right\}.
+\]
+Fix $a_0\in[0,1]$. Put $g=(h_0-a_0)_+$, $\bar g=\int g$, $V_g=\int(g-\bar g)^2$, and $w'=v-\int_0^p c$. On the prefix,
+$\int_0^p h_0c\le a_0(v-w')+\int gc$.
+Substitute $c=v+e$. Since $\int e=0$, we have $\int ge=\int(g-\bar g)e$. Completing the square in $e$ gives
+$w'\int(g-\bar g)e-2\gamma\int e^2\le (w')^2 V_g/(8\gamma)$, and hence
+\[
+ 4J_\gamma+uv\le\max_{0\le w'\le v}
+ \bigl\{w'(u+a_0v+v\bar g)-(w')^2(a_0-V_g/(8\gamma))\bigr\}.
+\]
+If $u\ge v$, then $V(2/3)-w(2/3)U(2/3)=(v-u)/2\le0$, so the positive tail payoff vanishes. Otherwise put $d_0=v-u$, $x_0=d_0/(4v)$, and $a_0=(1-x_0)^2$. Direct integration gives $\bar g=x_0^2$ and $V_g=2x_0^3(2-3x_0)/3$. Let $k=x_0(2-3x_0)/(12\gamma)$. Maximizing the concave quadratic on the right over the real line yields
+\begin{equation}\label{eq:joint}
+ J_\gamma\le
+ \frac{d_0^2\big[(1+x_0)^2+(1-4x_0)(1+k)\big]}
+ {64\big[(1-x_0)^2-x_0^2k\big]} .
+\end{equation}
+The bracket in the denominator exceeds $1/2$, since $x_0\le1/4$ and $k<1/4$. Setting $d_0=(v-u)_+$ covers both cases. Inequality~\eqref{eq:joint} thus bounds the tail payoff and variance jointly.
+
+At the baseline precision $s=s_\star$, use $M$ in~\eqref{eq:AB} and take $E_{\rm init}=0$.
+Substituting the preceding integral estimates in~\cite[Proposition 4.1, Steps 3--6]{cog} and evaluating the upper envelope in Appendix~\ref{sec:cubedata} gives
+$\sup\mathcal H\le-10^{-5}$ and $E_{\rm time}<9.084\cdot10^{-6}$. This leaves a strict margin exceeding $9.16\cdot10^{-7}$. These parameters therefore also rule out failure on the entire horizon and yield an $s_\star$-approximate equilibrium in time polynomial in the input encoding length.
+
+At $s=s_\star$ we can also isolate the contribution of the shared separating weight. Evaluate the function at $(z,u,v)=(1.51,1.53,1.38)$ with all parameters as in Appendix~\ref{sec:cubedata}. If we keep the first term of $G_{32}$ and remove only the shared-weight term containing $\min\{H_-,H_+\}$, the function is approximately $-8.3737676773\times10^{-6}$, which becomes positive after adding the finite-horizon error $E_{\rm time}\approx9.0836523476\times10^{-6}$. Keeping the shared-weight term gives approximately $-3.9690506725\times10^{-5}$, which remains negative after adding the same error. This computation quantifies the contribution of the term at the specified parameters and error budget.

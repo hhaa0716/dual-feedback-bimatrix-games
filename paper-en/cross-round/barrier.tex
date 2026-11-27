@@ -1,0 +1,83 @@
+\section{Payoffs and optimality for the full-horizon failure trajectory}\label{sec:finite-barrier-proof}
+Fix $s$, $N$, and either schedule as in Theorem~\ref{thm:forced-window}. Assume $N\ge6$. For shorter runs, take the corresponding prefix of the construction for $N=6$. Write $\rho=1/4$ for the mass of the anchor and $\gamma=3/4$ for the remaining mass, and set $r=1/5$ and $b=s(1-r)/(1-s)$. Choose rational numbers satisfying
+\[
+ \max\{3/4,9s-1\}<Y<1-\frac{s}{1-s},\qquad
+ s<r_0<\min\{1-Y,1+Y-8s\},\qquad x=1-Y .
+\]
+The first upper endpoint exceeds $3/4$ since $s<1/5$, and exceeds $9s-1$ precisely when $2-12s+9s^2>0$.
+Both upper bounds on $r_0$ exceed $s$. The condition $r_0<1-Y$ keeps the payoff of the security row below $x$, and $r_0<1+Y-8s$ makes the value of the first LP exceed $s$. The rest of the construction uses these parameters and the actual discrete rates of the branches.
+
+\paragraph{The payoff matrices.}
+Average the weights that the branches assign to past feedback. After $t$ updates, let $\sigma(t)$ be the mass remaining on the initial row and $F(t)$ the total mass on the last $t$ feedback rows. For $p_i=h64^{1-i}$, $1\le i\le K$, define
+\[
+ \sigma(t)=K^{-1}\sum_i(1-p_i)^t,\quad F(t)=1-\sigma(t)\quad(t\ge0),
+ \qquad F(t)=0\quad(t<0).
+\]
+Let $k$ be the smallest integer with $F(k)\ge H:=2/3$. Both schedules have $p_1<10^{-8}$, so $k\ge2$. Write $\mathbb E_d$ for the average over cutoffs $d$, with rational weight $\theta=(H-F(k-1))/(F(k)-F(k-1))\in(0,1]$ on $d=k$ and the remaining weight on $k-1$. Thus $\mathbb E_d F(d)=H$. Let $w(u)$ be the weight of cutoffs that include lag $u$. The correction $z_t$ on the initial row makes the prescribed mass exactly $H$ at round $t$, including the first few rounds when the history is still short. Set
+\[
+ w(u)=\mathbb E_d\mathbf1_{u\le d},\qquad
+ z_t=\mathbb E_d\frac{(F(d)-F(t))_+}{\sigma(t)},\qquad
+ G=\rho(x-r_0)+\gamma YH=\frac{1+Y-r_0}{4}>2s .
+\]
+The first row is the initial row $I$. The remaining rows are the security row $A$, feedback rows $U_0,\ldots,U_{N-1}$, a certificate row $P$, and six rows $W_1,\ldots,W_6$.
+In the table, $0\le t,v<N$ and $1\le i\le6$. Each entry gives the provisional row payoff $R^0$ followed by the final column payoff $C$.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c c c c c@{}}
+\toprule
+ & Main $J_t$ & Calibration $L$ & Private $B_t$ & Security $O$ \\
+\midrule
+$I$ & $(x+Yz_t,\,Yz_t)$ & $(x,0)$ & $(0,0)$ & $(0,0)$ \\
+$A$ & $(r_0,1)$ & $(r_0,1)$ & $(r_0,0)$ & $(r_0,0)$ \\
+$U_v$ & $(x+Yw(t-v),\,Y\mathbf1_{t>v}w(t-v))$ & $(x,0)$ & $(0,\mathbf1_{v=t})$ & $(0,0)$ \\
+$P$ & $(1,0)$ & $(x,1)$ & $(1,0)$ & $(0,0)$ \\
+$W_i$ & $(0,0)$ & $(1,0)$ & $(0,\mathbf1_{t=i-1})$ & $(0,0)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+To obtain the final row payoffs, modify only the entries of $I,P,U_v$ in the main columns. First set $R=x+(1-\varepsilon)(R^0-x)$ there, then set $R(U_t,J_t)=1-\varepsilon\gamma HY$. We choose a rational $0<\varepsilon<1/100$ below. All rows added for padding are copies of $W_1$. Since $0\le z_t,w(u)\le1$, all entries of both payoff matrices lie in $[0,1]$.
+Column $O$ forces $A$ to be the unique security strategy of the row player, with value $r_0>s$. A uniform mixture over the six rows $W_i$ holds the column player's payoff to at most $1/6<s$, so the column security value is below $s$.
+
+\paragraph{Column $J_v$ is the unique best response in round $v$.}
+Suppose the first $v$ rounds have returned $U_0,\ldots,U_{v-1}$ in order. Compute the center using the exact recursion. We verify in the last paragraph that grid rounding preserves this recursion.
+At the start of the round, the unanchored center puts mass $\sigma(v)$ on $I$ and mass
+$F(v-j)-F(v-j-1)$ on $U_j$ for $0\le j<v$. Write $u=(v-t)_+$. Its average payoffs at main column $J_t$ in the provisional table are
+\[
+     x+Y h_{vt},\qquad Y[h_{vt}-F(u)],\qquad
+ h_{vt}=\mathbb E_d\begin{cases}
+ 1-\sigma(v)(1-F(d))/\sigma(t),&t\le d,\\
+ F(d+v-t),&t>d .
+ \end{cases}
+\]
+When $t\le d$, every past feedback row satisfies $t-j\le d$. Adding the initial row's contribution gives the first case. When $t>d$, only past rows with $j\ge t-d$ contribute. For the column payoff, also subtract the total mass $F(u)$ of rows with $j\ge t$. Thus $h_{vv}=H$. For $t>v$, strict increase of $F$ on nonnegative indices gives $h_{vt}<H$. For $t<v$, we have
+\[
+              h_{vt}-H\le (1-H)F(v-t).
+\]
+Indeed, $\sigma(l+u)\ge\sigma(l)\sigma(u)$ because $((1-p_i)^l)_i$ and $((1-p_i)^u)_i$ are monotone in the same direction. Apply this with $l=t,d$ in the respective formulas for $h_{vt}$ and average over $d$. Every past column therefore satisfies $h_{vt}-F(u)\le H-HF(u)<H$.
+At the anchored center $\widetilde x_v$, column $J_v$ gives the column player $\rho+\gamma YH$. Column $L$ gives only $\rho$, each $B_t$ gives at most $\gamma p_1$ since no past feedback row has mass above $p_1$ in the unanchored center, and $O$ gives zero. Hence $J_v$ is the unique best column. The perturbation affects only row payoffs and preserves this comparison.
+
+\paragraph{Every optimal dual solution of the first LP returns $U_v$.}
+We exhibit feasible primal and dual solutions of equal value. The dual solution uses the two endpoints of a single row, and the primal solution mixes $J_v$ and $L$. Every other row is strictly worse than $U_v$ against this mixture, which will force the dual feedback.
+Write $Q_j=(e_{U_v}-\widetilde x_v)^\top R e_j$ and $D_j=\widetilde x_v^\top C(e_{J_v}-e_j)$. For row feedback $U_v$ and average weight $\bar\lambda=1/2$, the dual score on column $j$ is $(Q_j+D_j)/2$.
+First set $\varepsilon=0$. The pairs $(Q_j,D_j)$ at $J_v$ and $L$ are $(G,0)$ and $(\rho(x-r_0),\gamma YH)$, respectively. The two components at $L$ also sum to $G$, using $\gamma H=1/2$ and $x+Y=1$. When $t-v<k$ we have $w(t-v)=1$, so subtraction gives
+\[
+    Q_{J_t}+D_{J_t}-G=\gamma Y[2(H-h_{vt})+F((v-t)_+)] .
+\]
+This is strictly positive for $0<t-v<k$. For $t<v$, the bracket is at least $(2H-1)F(v-t)>0$. When $t-v\ge k$, we have $h_{vt}=0$, and $Q_{J_t}+D_{J_t}$ exceeds $G$ by $Yw(t-v)$, which is $Y\theta$ for $t-v=k$ and zero for $t-v>k$. Each private column and $O$ satisfy $Q_j+D_j-G\ge\rho Y-\gamma p_1>0$.
+
+Restore the perturbation. On $J_v$, the payoffs of the center and of $U_v$ both decrease by $\varepsilon\gamma HY$, since $U_v$ has no mass at the center yet. All payoffs on $L$ are unchanged. For a distant future column $J_t$ with $t-v>k$, the initial row, every past feedback row, and $U_v$ originally earned $x$ there, so these tight constraints also remain tight. All other constraints had strict slack. The $N$ rounds involve only finitely many affine constraints. We may therefore choose one sufficiently small rational $\varepsilon>0$ that preserves all strict inequalities and satisfies $r\varepsilon Y<(1-r)(1-Y)-b$. The right-hand side is positive because $Y<1-s/(1-s)$. For instance, test $\varepsilon=2^{-j}$ successively using rational comparisons. In every round, splitting the dual mass equally between $(U_v,s)$ and $(U_v,1-s)$ now guarantees at least $G/2$.
+
+For a matching primal solution, write $g=\rho(x-r_0)<(1/4-4/21)/4<0.015$, so $G-g=Y/2>3/8$. Put mass $\tau=(1-g/(G-g))/2>0.48$ on $J_v$ and the rest on $L$. The row player's gain $\tau G+(1-\tau)g$ from switching to $U_v$ and the column player's regret $(1-\tau)(G-g)$ both equal $G/2$.
+On $J_v$, row $U_v$ earns $1-\varepsilon\gamma HY$, strictly more than any other row. The perturbed off-diagonal payoffs are at most $1-\varepsilon Y$, and $r_0<x$. On $L$, only the rows $W_i$ and their copies earn more than $U_v$. Against the mixture, these rows earn only $1-\tau<0.52$, whereas $U_v$ earns
+$\tau(1-\varepsilon\gamma HY)+(1-\tau)x>0.99\tau+(1-\tau)/5>0.57$, using $x>s/(1-s)\ge4/17$. Thus $U_v$ is the unique best row, and the primal solution attains $G/2$. At both endpoints the row coefficient $1-\lambda$ is positive. Hence an optimal dual solution can put mass only on the two endpoints of $U_v$. Any other support would earn strictly less than $G/2$ against this mixture. Column $J_v$ has positive primal mass, so its constraint is tight, giving $(1-\bar\lambda)G=G/2$. The unique optimal dual solution is therefore the basic solution above, with equal mass on both endpoints, and its slope is one. The first LP fails since $G/2>s$.
+
+\paragraph{The feedback $U_v$ strictly fails both remaining tests.}
+Against $U_v$, the column player can obtain one by playing $B_v$. On $B_v$ itself, deviating to $P$ gives row regret one. Every other column has column regret at least $1-Y$. The pure-column test is therefore at least $(1-s)(1-Y)>s$ on every column.
+For the reference LP, take certificate row $P$ and weight $\eta=1-r$. Every main column has column regret at least $1-Y$, and the row payoff gain from $U_v$ to $P$ is at least $-\varepsilon Y$. Thus the dual score is at least $(1-r)(1-Y)-r\varepsilon Y>b$. At $B_v$ the score is $r$. At every other private column, and at $L$ and $O$, it is at least $1-r$. Both exceed $b$, so the reference LP also fails strictly.
+
+\paragraph{No pure strategy pair passes a preliminary check.}
+The preceding paragraph covers every pure column paired with a row $U_v$. For all other rows, since $s/(1-s)<1/4$, it suffices to exhibit a regret above $1/4$.
+On $A$, the row regret exceeds $1/4$ at the main columns and $L$, while the column regret is one elsewhere. On $P$, the row regret at $L$ is $Y$, and the column regret is one elsewhere. On each $W_i$, the row regret at $B_{i-1}$ is one and the column regret is one elsewhere. For row $I$ paired with $J_t$, the bound $z_t\le H$ shows that deviating to $U_t$ gains at least $Y(1-H)+\varepsilon YH(1-\gamma)>1/4$. With $I$ fixed, switching from any non-main column to $J_0$ gains $YH>1/2$.
+
+\paragraph{Grid rounding preserves the induction.}
+Along the proposed trajectory, the coordinates of branch $i$ on the initial and past feedback rows have the forms $(1-p_i)^v$ and $p_i(1-p_i)^l$. Take a common denominator for all such rational coordinates through update $N$. Pad the row count $m\ge N+9$ to a multiple of this denominator. Both schedules have integral $100T/\mu$, so the grid denominator $D=100mT/\mu$ is a multiple of $m$. Every update already lies on the grid and hence survives rounding exactly. Induction from $I=e_1$ now gives the claimed centers in the actual run. All three tests fail in every round and the successive feedback rows are $U_v$. There are $2N+2$ columns and finitely many rows after padding.\hfill$\square$

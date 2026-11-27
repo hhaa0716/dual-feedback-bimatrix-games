@@ -1,0 +1,80 @@
+\subsection{A five-column game realizes the first-round feedback polygon}\label{sec:static-realization}
+When the second LP fails, the same row strategies $q,q'$ must satisfy the
+separation inequalities for every column. Can this requirement shrink the
+polygon used to bound linear payoffs in Section~\ref{sec:reduction}?
+Fix $r=1/5$, a rational $0<s<r$, and $b=s(1-r)/(1-s)$. For rational
+$r\le\eta\le1-r$, write
+\[
+ P_{\eta,t}=\{(X,Y)\in[0,1]^2:(1-\eta)X+\eta Y\le1-t\}.
+\]
+
+\paragraph{Proposition (realizing the first-round feedback polygon).}
+For every rational $b<\beta<r$, there is a $3\times5$ rational bimatrix game
+with the following first round under the algorithm of Section~\ref{sec:alg}.
+The first LP has unique weight $1/2$ and unique row feedback $q=e_2$.
+Every pure-column test fails. The second LP has unique weight $\eta$, unique
+row feedback $q'=e_3$, and value $\beta$. The payoff pairs of the five pure
+columns against $q$ are exactly the five vertices of $P_{\eta,\beta}$.
+As $\beta\downarrow b$, the support functions of these first-round payoff sets
+converge to that of $P_{\eta,b}$ in every direction, with the game size fixed.
+
+\paragraph{Proof.}
+Put $d=(r-\beta)/2$. A quadruple $(X,Y,H,c)$ specifies a column with
+$R_j=(1/4,X,H)^\top$ and $C_j=(c,Y,0)^\top$. Use the following five columns.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Column & $X$ & $Y$ & $H$ & $c$\\\midrule
+$O$ & $0$ & $0$ & $0$ & $0$\\
+$I$ & $1$ & $0$ & $1-d$ & $1$\\
+$J$ & $0$ & $1$ & $1$ & $0$\\
+$A$ & $1-\beta/(1-\eta)$ & $1$ & $1$ & $0$\\
+$B$ & $1$ & $1-\beta/\eta$ & $1$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+All payoffs lie in $[0,1]$. Column $O$ forces the unique row security
+strategy $e_1$, with value $1/4$. The column security value is zero because
+the third row of $C$ vanishes. Thus the first round starts at $x=e_1$.
+Assigning probabilities $3/8,5/8$ to $O,I$, respectively, gives both players
+regret $3/8$ and makes $e_2$ the unique row best response. In the first dual
+LP, choose $e_2$ and weight $1/2$. The pairs (row payoff gain, column regret)
+are $(-1/4,1)$ at $O$ and $(3/4,0)$ at $I$, so both dual scores equal $3/8$.
+The other three columns have scores at least $(1-1/4)/2=3/8$. Hence
+$V_s(x)=3/8>s$. Every optimal dual row feedback must be a best response to
+the displayed column mixture, hence must equal $e_2$. With this row fixed,
+the scores of the two active columns are strictly monotone in the weight in
+opposite directions. Only weight $1/2$ brings both scores to $3/8$.
+
+At $q=e_2$, the column regret equals one at $O,I$, and the row regret equals
+one at $J$. The other two pure-column test values are
+$(1-s)\beta/(1-\eta)$ and $(1-s)\beta/\eta$, respectively. Both are at least
+$(1-s)\beta/(1-r)>s$. In the second LP, choose row feedback $e_3$ and
+weight $\eta$. Columns $O,I,J$ have dual scores
+$\eta,\eta-(1-\eta)d,1-\eta$, respectively, all strictly above $\beta$, while
+columns $A,B$ attain $\beta$. Conversely, for any weight $\eta'$ and any row
+feedback, $A,B$ bound the dual value from above by
+\[
+ \beta\min\left\{\frac{1-\eta'}{1-\eta},\frac{\eta'}{\eta}\right\}\le\beta .
+\]
+Equality forces $\eta'=\eta$. Since only the third row earns one at $A$,
+equality also forces $q'=e_3$. A matching primal certificate assigns masses
+$1-\eta,\eta$ to $A,B$, respectively, giving both players regret $\beta$.
+
+The five pairs $(X,Y)$ are the distinct vertices of $P_{\eta,\beta}$.
+As $\beta\downarrow b$, the two moving vertices are at distances
+$(\beta-b)/(1-\eta)$ and $(\beta-b)/\eta$ from their limiting positions.
+For all real $a,c$, the maximum of $aX+cY$ on these five columns differs
+from its maximum on $P_{\eta,b}$ by at most $\max\{|a|,|c|\}(\beta-b)/r$.
+The payoff rescaling by $\kappa$ in Section~\ref{sec:reduction} multiplies
+both the support function and its error bound by $\kappa$. Any exact
+realization of this pentagon as the convex hull of pure-column payoff pairs
+requires at least five columns.\hfill$\square$
+
+Taking $\eta=1-r$ or $\eta=r$ approaches the head point
+$(1,1-s/(1-s))$ or $(1-s/(1-s),1)$ of Section~\ref{sec:gate}, respectively.
+The tail point $(0,0)$ is already a pure column. To realize the tail point
+$(s/(1-s),0)$ as well, add a sixth column $(s/(1-s),0,1,0)$. Its first dual
+score is at least $3/8$, its column regret in the pure-column test equals one,
+and its second dual score is at least $\eta$. Thus both LPs retain the optima
+identified above. The construction specifies the payoffs of every column
+against the early feedback. The filter updates and the best-response
+condition determine which of those columns later queries actually select.

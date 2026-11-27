@@ -1,0 +1,116 @@
+\section{The three-variable upper bound and its baseline certificate}\label{sec:cubedata}
+This appendix specifies the full function and interval endpoints for the baseline target $s_\star=0.198530$. For Theorem~\ref{thm:upper}, Appendix~\ref{sec:joint-head} bounds the fast-scale payoff and variance jointly, and Appendix~\ref{sec:cross-bound} gives the cross-round slope bound and the final parameters for $\besttarget$. For Theorem~\ref{thm:forced-window}, Appendix~\ref{sec:finite-barrier-proof} gives the payoff tables and verifies optimality at every round. The remaining appendices determine the optimum of the constant-slope relaxation (Appendix~\ref{sec:gate}), examine how columns in the relaxation arise on actual trajectories (Appendices~\ref{sec:realtrajectory}--\ref{sec:trajectory-causal}), and test dual feedback as a postprocessing step for an existing solver (Appendix~\ref{sec:postprocess}).
+
+\subsection{The function checked by the certificate}\label{sec:gate-data}
+Let \(I=[1/4,4]\). The coordinates \((z,u,v)\in I^3\) are the buffer state, the head mean, and the tail mean, respectively. Write \(p(t)=\max\{t,0\}\). Every terminating decimal below denotes an exact rational number. The certificate uses the gate
+\[
+ f=f(z)=\min\{43/25,\,1+p(z-7/8)-(7/20)p(z-11/10)\}.
+\]
+To specify the discrete bound on the integral, put \(a_0=(v+fu-2f)/2,\ a_1=(v-fu)/2\) and
+\(j(t)=p((1-t)a_0+ta_1)\). Set \(N=24\) and define
+\[
+ J_N=\frac{j(0)+2\sum_{i=1}^{N-1}j(i/N)+j(1)}{16N}.
+\]
+Convexity of \(j\) gives \(J_N\ge \tfrac18\int_0^1j(t)\,dt\). Set \(d=p(v-u)\),
+\(w=d/(4v)\), and \(k=w(2-3w)/(12\gamma)\), where \(\gamma=33/200\).
+Combining the joint tail bound with the remaining head terms gives
+\begin{align*}
+ U_\gamma(u,v)&=
+ \frac{d^2\{(1+w)^2+(1-4w)(1+k)\}}
+ {64\{(1-w)^2-w^2 k\}},\\
+ F(z,u,v)&=\frac{fu-v}{8}
+ +\frac{3(v+fu)^2+p(v+fu-2f)^2-4p(v-fu)^2}{64f}\\
+ &\qquad +J_N+U_\gamma(u,v)-\frac{fu^2+v^2}{10}.
+\end{align*}
+Here \(0\le w\le 1/4\) and the denominator is strictly positive. Let
+\begin{align*}
+ \lambda_0&=\frac f{128}\min\{1,8p(z-7/8)\}\bigl(1+\min\{1,4p(v-z)\}\bigr),\\
+ \Lambda_0&=\frac f8+
+ \frac{3(v+fz)+p(v+fz-2f)+4p(v-fz)}{32}-\frac{p(v-z)}8-\frac{fz}5+\lambda_0.
+\end{align*}
+For the head variance term use the upper bound
+\[
+ E_{\rm var}=
+ \begin{cases}
+ \min\{5/1536,\,(5/162)p((u+v)/2-1/4)^3\},&z\le3/4,\ u+v\le2,\\
+ 5/1536,&z\le7/8\ \text{outside the first case},\\
+ 5f/6144,&z>7/8.
+ \end{cases}
+\]
+We give the potentials separately from the gate to make their contributions to the moments and curvature explicit.
+Write \(D_t(v)=p(v-t+1/4)^2-p(v-t-1/4)^2\). The potentials are
+\begin{align*}
+ P(z,v)&=-0.0427485(z-v)-0.0013913-0.0031323(z-1)\\
+ &\quad +0.0454358p(z-1)+0.0159892p(z-5/4)\\
+ &\quad +0.0069119p(v-1)-0.0543551p(v-5/4),\\
+ Q(v)&=0.0168372+0.0120799(v-1)-0.005266D_1(v)\\
+ &\quad -0.0013165D_{5/4}(v)-0.0070612D_{3/2}(v).
+\end{align*}
+Let \(G_{32}\) denote the head payoff improvement derived below. The three-variable function tested by the baseline certificate is
+\begin{align*}
+ \mathcal H(z,u,v)
+   &=F(z,u,v)-(\Lambda_0+P(z,v))(u-z)
+           -(1/8-v/80+Q(v))(z-v)\\
+   &\quad+\frac{E_{\rm var}}{1-5B}
+       +\frac A2(fu+v)+\frac B2(fu^2+v^2)-G_{32}(z,u,v),\\[-1pt]
+ A&=\frac{682393773789}{257615340160000},\qquad
+ B=\frac{515628573789}{322019175200000}.
+\end{align*}
+
+\subsection{Combining head intervals for a single feedback strategy}
+Fix one feedback strategy. The second LP gives a single \(\eta\in[1/5,4/5]\) such that \((1-\eta)X+\eta Y\le 1-b\) for every column against that strategy. At a head scale \(\xi\in[0,2/3]\), the row payoff has coefficient \(a(\xi)=3f(1-3\xi/2)/4\). Write \(t(\xi)\) for the unclipped column coefficient, which decreases from \(D_0=3(v+fu)/8\) to \(D_L=3(v-fu)/8\). The coefficients satisfy \(dt/da=c(\xi)\in[1/4,4]\), where \(c\) is the scale profile. Hence \(c(\xi)\,d\xi=-8\,dt/(9f)\). Put \(S=D_0-D_L=3fu/4\) and \(m=3f/4\).
+
+Divide \([D_L,D_0]\) into 32 equal intervals. For the \(i\)th interval use the fractional endpoints \(l=i/32,\ h=(i+1)/32\), \(i=0,\ldots,31\). The coefficients \(a\) and \(p(t)\) lie in \([a_i^-,a_i^+]\) and \([d_i^-,d_i^+]\), respectively, where
+\begin{align*}
+ a_i^-&=\max\{0,lS/4,m-4(1-l)S\},
+ &a_i^+&=\min\{m,4hS,m-(1-h)S/4\},\\
+ d_i^-&=p(D_L+lS),&d_i^+&=p(D_L+hS).
+\end{align*}
+The bounds on \(a\) follow from \(a(D_L)=0,\ a(D_0)=m\) and \(da/dt\in[1/4,4]\).
+Let \(e_i=p(a_i^--d_i^+)\) and \(q_i=p(d_i^--a_i^+)\). Then \(\max\{e_i,q_i\}\) bounds the absolute difference of the two coefficients from below on this interval. Integrating separately according to the side of \(1/2\) on which the common weight lies gives
+\begin{align*}
+ G_{32}&=\frac{2u}{3\cdot32}
+ \left[(1-\kappa)\sum_i\max\{e_i,q_i\}+\kappa b\min\{H_-,H_+\}\right],\\
+ H_-&=\sum_i\min\{3d_i^-/4,5e_i/4\},\qquad
+ H_+=\sum_i\min\{3a_i^-/4,5q_i/4\}.
+\end{align*}
+Here \(b=79412/400735,\ \kappa=80147/80252\).
+Each interval has weight \((8/(9f))(S/32)=2u/(3\cdot32)\).
+When \(\eta\le1/2\), the common weight gives the bound \(H_-\) across all 32 intervals. When \(\eta\ge1/2\), it gives \(H_+\). Each sum uses the same partition, and we take their minimum only after summation. The support function on the tail can only decrease as well. The certificate subtracts only the improvement quantified on the head.
+
+\subsection{Finite-horizon error and verification on the full cube}
+Set \(\mu=2^{-24},\,h_0=2^{-30},\,h_1=64^{-20},\,K=3\cdot2^{56}\).
+Let \(M_P,M_Q\) bound the absolute values of the potentials and \(L_P,L_Q\) their Lipschitz constants. Here \(L_{P,2}\) concerns only the second variable and \(L_P\) uses the \(\ell^1\) distance. The expansions above give
+\[
+ (M_P,L_P,L_{P,2},M_Q,L_Q)
+   =(0.521585,\,0.1073058,\,0.1040155,\,0.090148275,\,0.0120799).
+\]
+The endpoints of the spline intervals suffice to bound \(Q'\). Let
+\(\phi_z(t)=-(r-B)t^2-(1/4-t/40+2Q(t))(z-t)\).
+On each open spline interval, \(\phi_z''(t)\) is affine in \(t,z\), so it suffices to check the corners of each rectangle, including both one-sided values at every breakpoint. Since \(Q\) is continuously differentiable, we can integrate the curvature bounds across intervals. The exact supremum over all open intervals and one-sided limits is
+\[
+ \sup\phi_z''=-\frac{1328409315732331}{4025239690000000}<-2\gamma.
+\]
+Summing the errors from the original filter parameters, the two-moment correction, and the two potentials gives the bound
+\begin{align*}
+ E={}&6\mu+360h_0+450h_1+16600/K+600(15h_0)\\
+ &+(12A+24B)(h_0+h_1)+(16M_P+12M_Q)h_0\\
+ &+(48L_P+16L_Q)h_1+(180L_{P,2}+48M_Q)\,20/K
+ <9.083653\cdot10^{-6}.
+\end{align*}
+Here \(15h_0\) bounds \(\sqrt{(1+\log K)/K}\), as follows from \(\log 2<0.7\) and \(\log 3<1.1\).
+
+Both programs first split \(I^3\) into five closed boxes along the \(z\)-axis. Both split at \(3/4,7/8,1\). The final interior split occurs at \(15/8\) in the fixed-point version and at \(2\) in the binary64 version.
+On the shared faces at \(z=3/4,7/8\), the box to the left covers the prescribed endpoint value.
+In the first region, a box uses the smaller variance bound only if \(u+v\le2\) throughout the box. Otherwise it uses \(5/1536\) throughout. The center value and the partial derivatives use the same choice, so both bound the same continuous expression.
+
+For \(\mathcal H+G_{32}\), we take the minimum of the direct interval upper endpoint and a bound obtained by adding the products of the partial-derivative intervals and coordinate displacements to the center value. Each branch is absolutely continuous along line segments, and the derivative intervals include both slopes at a kink. Since \(G_{32}\ge0\), a box may be accepted immediately if this upper bound suffices. Otherwise we subtract the lower endpoint for \(G_{32}\). A box that fails the test is split into two closed children sharing a face. Both programs verify that the queue is empty and that the number of visited nodes is twice the number of leaves minus five. The last column below gives the largest certified leaf upper endpoint, or an upper bound on it.
+\begin{center}\small
+\begin{tabular}{lrrl}\toprule
+Interval arithmetic & Nodes visited & Leaves & Largest upper endpoint\\\midrule
+Fixed point (denominator \(2^{40}\)) & 277\,297 & 138\,651 & \(-10995223/2^{40}\)\\
+Outward-rounded binary64 & 345\,455 & 172\,730 & \(<-1.0000004\cdot10^{-5}\)\\
+\bottomrule\end{tabular}
+\end{center}
+Both computations give \(\sup_{I^3}\mathcal H\le-10^{-5}\). Adding \(E\) leaves a strict margin greater than \(9.16\cdot10^{-7}\).
+In \path{verification/br-update/tuned}, the script \path{replay.py} checks the hashes of the two source programs and their configurations, recomputes the spline curvature and finite-horizon error with rational arithmetic, and rebuilds both interval programs. The separate script \path{check_tuned.py} checks the gate, the two potentials, the two-moment parameters, and the common-weight correction in the configuration. To check transcription, \path{check_published_points.py} also evaluates the formulas independently with rationals. At 273 distinct points, covering 309 combinations of points and branches, it checks that \(\mathcal H+G_{32}\) and \(G_{32}\) fall within the respective intervals reported by both programs. The full-domain bound follows from the closed-box covers in the table.

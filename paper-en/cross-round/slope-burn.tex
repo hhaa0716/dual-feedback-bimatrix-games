@@ -1,0 +1,70 @@
+\subsection{How earlier programs bound the current dual slope}\label{sec:lag-slope}
+Let $\sigma=99/500$, $\sigma\le s\le1/5$, and fix the anchor weight $\rho=1/4$.
+Write $c_t=\lambda_t/(1-\lambda_t)$ for the unclipped slope of the first program in round $t$, and $p_i=h64^{1-i}$ for the update weight of branch $i$. Set
+\[
+ M=1/s-1-\rho,\qquad M_*=M-3/20,\qquad H=3K/16,\qquad
+ P_i=\lceil8/p_i\rceil .
+\]
+Suppose that every branch starts at $e_1$ and that all $t$ preceding rounds have executed an update. If $t\ge P_H$ and the first program in the current round fails its test, then every optimal dual solution of that program satisfies $c_t<M_*$. This conclusion already holds before the two remaining tests in the current round. The proof applies to both choices of time parameters, with $K=3\cdot2^{56}$ and $K=3\cdot2^{72}$.
+
+\textit{Proof.}
+Let $x_v$ denote the actual anchored center in round $v$ and $q_v$ the feedback from its first program.
+Fix any best response $j$ of the column player to $x_t$, and write
+$D_j(x)=\max_k x^\top Ce_k-x^\top Ce_j$. For branch $i$, consider the last
+$P_i$ rounds. Take $1\le d\le P_i$ and $v=t-d$. We use only $i\le H$, so $v\ge0$.
+After these $d$ updates, the weight on the old state of branch $k$ is $(1-p_k)^d$. Each rounding step contributes at most $\epsilon=m/(2D)$ in total variation. Each of the first $i$ branches has gained at most one unit of new mass. Across the remaining branches the new mass sums to at most $\sum_{k>i}dp_k\le(8+p_i)/63\le1/7$. Hence
+\[
+ D_j(x_v)\le2\,\mathrm{TV}(x_v,x_t)
+ \le 2(1-\rho)(i/K+\beta),\qquad
+ \beta=1/(7K)+T\epsilon,\qquad T\epsilon\le\mu/200 .
+\]
+The earlier program also tested column $j$, so
+$q_v^\top Re_j>x_v^\top Re_j+s+c_v(s-D_j(x_v))$,
+where $x_v^\top Re_j\ge\rho v_R>\rho s$. Put
+\[
+ l=\frac{\sigma}{1-\sigma},\qquad U=\frac1\sigma-1-\rho,\qquad
+ w=\frac{2(1-\rho)}{\sigma},\qquad A=1+\rho .
+\]
+The range of weights in the first program and the preliminary bound in Section~\ref{sec:feedback} give $l\le c_v\le U$.
+Divide the payoff inequality by $s$ and use $s\ge\sigma$ and the nonnegativity of the payoff to obtain $q_v^\top Re_j\ge sG(i/K+\beta)$, where
+\[
+        G(x)=\big[A+\min\{l(1-wx),U(1-wx)\}\big]_+ .
+\]
+This piecewise linear function decreases to zero. Its two descending segments meet at $1/w$, and it reaches zero at $(1+A/U)/w<3/16$. Adding the areas of the trapezoid and triangle gives
+\[
+ J=\int_0^{3/16}G(x)\,dx
+   =\frac1w\left(A+\frac l2+\frac{A^2}{2U}\right)
+   =\frac{50315133}{241402000}.
+\]
+Monotonicity bounds the difference between the integral and its right Riemann sum by $G(0)/K$. Shifting the evaluation points to the right by $\beta$ costs at most another $G(0)\beta$. In branch $i$, the last $P_i$ updates carry mass at least $1-e^{-8}>2499/2500$. Expanding the recurrence gives a rounding loss of at most $T\epsilon$. The omitted payoffs are nonnegative. Summing over $i\le H$ yields
+\[
+ \frac{x_t^\top Re_j-\rho v_R}{s}
+ \ge (1-\rho)\left[
+ \frac{2499}{2500}\big(J-G(0)(\beta+1/K)\big)
+ -\frac{3\,T\epsilon}{16\sigma}\right]>\frac{3}{20}.
+\]
+The last strict inequality already holds for the shorter horizon, where $K=3\cdot2^{56}$ and $\mu=2^{-24}$. The longer horizon has smaller $1/K$ and $\mu$. At the current center $D_j(x_t)=0$, so the first program gives $1\ge q_t^\top Re_j>x_t^\top Re_j+s(1+c_t)$. This proves $c_t<M_*$.
+\hfill$\square$
+
+\paragraph{Accounting for the initial rounds.}
+On time cell $t$, use the clipped slope
+\[
+\widehat c_t=\min\{M_*,\max(1/4,c_t)\}.
+\]
+At the endpoint $S$, use the value on the last cell. Initialize all slope filters in Section~\ref{sec:reduction} to the average of this function over the full horizon. The actual row feedback used by the algorithm remains $q_t$.
+Write $d_s=s(1/4-s/(1-s))$ and $\ell_*(z)=d_s(M_*-z)/(M_*-1/4)$.
+Each pure column satisfies
+\[
+ (q_t-x_t)^\top Re_j+\widehat c_t D_j(x_t)
+ \ge s(1+\widehat c_t)-\ell_*(\widehat c_t)
+ -(1-s)(M-M_*)\,\mathbf1_{\{t<P_H\}} .
+\]
+Raising a slope to $1/4$ costs at most $d_s=\ell_*(1/4)$, and $\ell_*\ge0$ when the slope needs no clipping. Lowering a slope to $M_*$ is necessary only in the first $P_H$ rounds, where the loss is
+$(c_t-M_*)(D_j(x_t)-s)\le(M-M_*)(1-s)$.
+We may therefore use $M_*$ to compute both coefficients in~\eqref{eq:AB}, provided we account for these initial cells.
+For each fixed source time $\tau$, the nonnegative kernel from Section~\ref{sec:reduction} satisfies $\int_\tau^S W(t,\tau)\,dt\le12$ because $\widehat c_t\le4$, $g_k(t)\le3$, and each exponential kernel has integral at most one. Reversing the order of integration bounds the extra error in the time average by
+\[
+ 12\kappa(1-s)(M-M_*)\frac{P_H}{T}
+ \le 108\,2^{-30}64^{H-K}<10^{-20}.
+\]
+Here $p_HT=S64^{1-H}\ge 2^{30}64^{K-H}$ and $p_HP_H\le9$. Thus adding $10^{-20}$ to the finite-horizon error computed with the new coefficients suffices for the entire run.

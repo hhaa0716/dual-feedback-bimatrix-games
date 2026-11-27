@@ -1,0 +1,19 @@
+\section{Forcing every round to fail in a single game}\label{sec:finite-barrier}
+The upper bound uses earlier feedback to rule out certain failure trajectories. To prove Theorem~\ref{thm:forced-window}, we construct a trajectory that a single game actually realizes.
+Fix either schedule from Section~\ref{sec:alg}, a rational accuracy $4/21\le s<s_c$, and an integer $1\le N\le T$.
+We specify both payoff matrices before the run. In each of the first $N$ rounds, the best column and the row feedback are unique, and all three exit tests fail strictly. Setting $N=T$ covers the entire prescribed horizon. The dimension of the game may grow with $N$.
+
+\paragraph{Proof idea.}
+Assign a row $U_v$ and a column $J_v$ to round $v$. Suppose inductively that the first $v$ rounds have returned
+$U_0,\ldots,U_{v-1}$ in order. Each filter branch then assigns known geometric weights to these rows.
+In column $J_t$, assign high column payoffs to the feedback rows immediately preceding $t$ and lower payoffs to older rows.
+Take a rational mixture of two consecutive lookback lengths and compensate for the mass still on the initial row. In round $v$, column $J_v$ then receives exactly the prescribed mass $2/3$. Future columns have accumulated less mass, and past columns earn zero column payoff on the feedback rows added after their own rounds. These inequalities make $J_v$ the unique best column.
+
+To continue the induction, we must also force the algorithm to return $U_v$. Introduce a calibration column $L$ shared by all rounds. The first LP has a primal optimum that mixes $J_v$ and $L$. Perturb the row payoffs on $J_v$ so that $U_v$ becomes the unique best response to this mixture, while the dual constraints for $J_v$ and $L$ remain tight. Complementary slackness then forces every optimal dual solution to return $U_v$ and to give equal weight to the two endpoints.
+Give each $U_v$ its own private column to supply a profitable column deviation. A single additional certificate row rules out every mixed column strategy in the reference LP. Finally, pad the number of rows to a multiple of a common denominator of the branch weights. Grid rounding then preserves the prescribed trajectory at every update.
+
+\paragraph{The critical accuracy.}
+Let $Y$ be the payoff amplitude that a main column assigns to recent feedback, and let $r_0>s$ be the payoff guaranteed by the security row.
+The first LP has value $(1+Y-r_0)/8$. To make this exceed $s$, we need $Y>9s-1$. To leave a strict margin of failure for the reference LP, we require $Y<1-s/(1-s)$. The construction also requires $Y>3/4$, which is compatible with this upper bound since $s<1/5$. Thus the requirements on $Y$ are compatible precisely when $2-12s+9s^2>0$. The smaller root is $s_c$. Appendix~\ref{sec:finite-barrier-proof} gives the payoff matrices and verifies the strict inequalities simultaneously for all $N$ rounds. This lower bound concerns the exit rules and horizon prescribed in Section~\ref{sec:alg}.
+
+The two main theorems bound the accuracy of the same exit rule from both sides. For the long schedule at $\besttarget$, the constraints from past feedback force the algorithm to find an approximate equilibrium within the prescribed number of rounds. For the accuracies below $s_c$ covered by Theorem~\ref{thm:forced-window}, the game above forces it to exhaust the horizon. Which accuracies between the endpoints guarantee an exit on every input remains open. Appendix~\ref{sec:full-score} quantifies how closely the failure trajectory approaches the worst-case score of the constant-slope relaxation.

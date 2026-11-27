@@ -1,0 +1,35 @@
+\paragraph{Optimizing the scale weights again.}
+The exact formula above fixes the scale weights of Theorem~\ref{thm:opt-scale}. Once all scales share a column sequence, we may optimize the weights and the anchor fraction again. For each nonnegative normalized $g$ and each $\rho\in[0,1]$, take as coefficients the integrals of $A_g,B_g$ over the cells $I_i$. Let $E_K(s)$ denote the infimum over $\rho,g$ of the supremum, over one original separating weight $\eta$ and one shared sequence $(X_d,Y_d)\in P_\eta$, of
+\[
+ \sum_{i=1}^{K}\sum_{d\ge0}\pi_i(d)
+ \int_{I_i}\bigl[A_g(u)X_d+B_g(u)Y_d\bigr]\,du-(2+\rho)s .
+\]
+The selected column can still change freely from lag to lag.
+
+\paragraph{Corollary (effect of shared columns on the variational problem).}
+For $0<s\le1/5$, $3\mid K$, and every $0<p_1<1$,
+\[
+ \lambda\Omega_K\ \le\ D_s^\star-E_K(s)\ \le\frac{23}{14K}.
+\]
+Let $s_c=(2-\sqrt2)/3$. If $s\le s_c-23/(35K)$, then $E_K(s)\ge0$, whereas $E_K(s_c)<0$. As $s$ increases, the range of separating weights and each feasible polygon shrink, and the threshold that is subtracted increases by at least $2\Delta s$. Hence $E_K(s)$ is strictly decreasing. Even after reoptimizing all scale weights, the shared-column constraint lowers the sign-change threshold of this criterion by at most $23/(35K)$.
+
+\textit{Proof.} For the left inequality, use the optimal weights and anchor fraction of Theorem~\ref{thm:opt-scale} in the preceding proposition. For the right inequality, fix $\rho,g$ and take the two-piece witness from the lower-bound proof of Theorem~\ref{thm:opt-scale}. Write $a=1-\rho$, use $(P,Q)$ on the head and $(x,0)$ on the tail, and let $h$ be the boundary. For $\rho\le1/4$, the proof of Theorem~\ref{thm:opt-scale} constructs a witness at each of the two endpoint weights and averages their payoffs. By linearity, the calculations below use their averages $P=Q=(1+\lambda)/2$, $x=0$, and $h=1/(2a)$. For $\rho\ge1/4$, write $z=\sqrt\rho$ and take $P=1$, $Q=\lambda$, $x=1-\lambda(1-z)/z$, and $h=1/(1+z)$. In both cases,
+\[
+ \tfrac12\le h\le\tfrac23,\qquad 0\le x\le P\le1,\quad 0\le Q\le1,\qquad
+ P-x=ah(P+Q-x).
+\]
+The last identity makes the coefficients of the two pieces agree at their boundary. This ensures that the estimate also applies to weights $g$ concentrated near $h$.
+
+Take $n$ to be an integer nearest to $Kh$, with $1\le n<K$, and put $D=\lceil4/p_n\rceil$. Choose the head payoff point for $d<D$ and the tail point thereafter. At scale $i$, the proportion assigned to the head by this shared sequence is $Z_i=1-(1-p_i)^D$. Extend $Z$ to a constant on each cell and put $\phi(u)=Z(u)-{\bf1}_{[0,h]}(u)$. On cell $n-j$, we have $1-Z_i\le e^{-4\cdot64^j}\le 64^{-j}/16$. On cell $n+1+j$, we have $Z_i\le Dp_i\le 5/64^{j+1}$. Moving the step from $n/K$ to $h$ changes it on an interval of length at most $1/(2K)$. It follows that
+\[
+ \int_0^1|\phi|\le K^{-1}(1/2+4/63+5/63)=9/(14K),\qquad
+ \operatorname*{ess\,sup}_{0\le u\le1}|u-h|\,|\phi(u)|\le1/(2K).
+\]
+For the second inequality use $|u-h|\le1/(2K)$ between $h$ and $n/K$. On the remaining head and tail cells, multiply the bounds on the proportion errors by $|u-h|\le(j+3/2)/K$.
+
+The Fubini identity in Theorem~\ref{thm:opt-scale} expresses the payoff as $\int_0^1 g(v)H(v)\,dv$. Replacing the head indicator by $Z$ changes the coefficient at $v$ by exactly
+\[
+ a(P+Q-x)(h-v)\phi(v)
+    +aQ\int_0^v\phi-a(P-x)\int_v^1\phi .
+\]
+Since $0\le a\le1$, $P+Q-x\le2$, and $\int g=1$, the total payoff changes by at most $1/K+9/(14K)$ in absolute value. For every $\rho,g$, the payoff of the original two-piece witness minus the threshold is at least $D_s^\star$. When the construction averages witnesses for the two endpoint weights, the supremum is at least the average of their two feasible payoffs. This proves the right inequality. Finally, $(D_s^\star)'=-9/4-1/[4(1-s)^2]\le-5/2$ and $D_{s_c}^\star=0$, giving the stated interval for the change of sign. For the algorithm's value of $K$, $23/(35K)<3.1\cdot10^{-18}$. This estimate concerns the sign-change threshold in the constant-slope model.\hfill$\square$

@@ -1,0 +1,116 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,capt-of,fancyhdr,xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182C34}
+\definecolor{teal}{HTML}{166568}
+\newcommand{\besttarget}{0.198515}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\hypersetup{unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={From 0.2 to 0.198515: A Dual-Feedback Algorithm for Approximate Nash Equilibria in General Bimatrix Games},
+  pdflang={en},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}Approximate Nash equilibria in general bimatrix games}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{5pt}
+\titlespacing*{\paragraph}{0pt}{7pt plus 1pt minus 1pt}{.6em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\newcounter{mainresult}
+\newcommand{\mainresult}[2]{\par\addvspace{.65\baselineskip}\noindent
+  \refstepcounter{mainresult}\label{#1}\textbf{Theorem~\themainresult\ (#2).}\enspace\ignorespaces}
+\newcounter{auxresult}[section]
+\renewcommand{\theauxresult}{\thesection.\arabic{auxresult}}
+\newcommand{\auxresult}[2]{\par\addvspace{.65\baselineskip}\noindent
+  \refstepcounter{auxresult}\label{#1}\textbf{Theorem~\theauxresult\ (#2).}\enspace\ignorespaces}
+\begin{document}
+\color{ink}\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries From 0.2 to 0.198515\par}
+\vspace{4pt}
+{\Large\bfseries A Dual-Feedback Algorithm for Approximate Nash Equilibria\\
+in General Bimatrix Games\par}
+\vspace{7pt}{\small Research preprint \enspace$\cdot$\enspace November 28, 2026\par}
+\end{center}
+\begin{abstract}
+We give a deterministic polynomial-time algorithm that computes a $\besttarget$-approximate Nash equilibrium in any explicitly given bimatrix game with rational payoffs in $[0,1]$. Cogentic's $1/5$-approximation algorithm tests the row strategy returned by the dual of a linear program against each pure column. When these tests fail, the strategy is passed to filters that update at different rates. We add a second linear program that pairs this same row strategy with a mixed column strategy. If the program fails its test, a single dual weight constrains the payoffs at every column. An earlier program also constrains the current best-response column, and the faster filters retain enough of the earlier feedback to lower the upper bound on the dual slope by $3/20$ in every unsuccessful round after a warm-up period. A three-variable interval certificate then rules out failure throughout the prescribed horizon. Conversely, for each rational $4/21\le s<(2-\sqrt{2})/3$, we construct a finite rational game on which all three tests fail throughout the horizon, with a unique best-response column and unique row feedback in every round. Together the results bound the accuracy that this particular filtering algorithm can guarantee.
+\end{abstract}
+\input{introduction}
+\input{algorithm}
+\input{edition-a/reduction}
+\input{cross-round/barrier-main}
+
+\paragraph{Proof and reproducibility.}
+The \href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/blob/main/optional-native/MainTheorem.lean}{Lean statement of Theorem~\ref{thm:upper}} specifies the strategies returned by the solver and bounds the gain from either player's deviation on the input matrices. The full-domain certificate uses Lean's native evaluation. The \href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/blob/main/REPRODUCING.md}{companion repository} documents the trust assumptions, the progress of a separate kernel-only replay, and two interval implementations that independently cover the numerical domain. The proof of Theorem~\ref{thm:forced-window} appears in Section~\ref{sec:finite-barrier} and its appendices.
+
+\paragraph{Research and writing.}
+The project initiator proposed the research question and direction. OpenAI Codex was used for the mathematical derivations, verification code, and manuscript preparation.
+
+\begin{thebibliography}{9}\small
+\bibitem{chen} Z. Chen, X. Deng, W. Huang, H. Li and Y. Li. \emph{On Tightness of Tsaknakis--Spirakis Descent Methods for Approximate Nash Equilibria}. \href{https://doi.org/10.1016/j.ic.2023.105046}{Information and Computation}, 2023.
+\bibitem{khachiyan} L. G. Khachiyan. \emph{A Polynomial Algorithm in Linear Programming}. Soviet Mathematics Doklady 20 (1979), 191--194.
+\bibitem{schrijver} A. Schrijver. \emph{Theory of Linear and Integer Programming}. Wiley, 1986.
+\bibitem{dfm} A. Deligkas, M. Fasoulakis and E. Markakis. \emph{A Polynomial-Time Algorithm for $1/3$-Approximate Nash Equilibria in Bimatrix Games}. \href{https://doi.org/10.4230/LIPIcs.ESA.2022.41}{ESA 2022, 41:1--41:14}.
+\bibitem{ll} D. Li and H. Li. \emph{A Simple Algorithm Breaking the $1/3$ Barrier for Approximate Nash Equilibria in Bimatrix Games}. \href{https://arxiv.org/abs/2610.05317}{arXiv:2610.05317}, 2026.
+\bibitem{gond} D. Gondauri. \emph{A Deterministic $(0.3092+\delta)$-Approximation Algorithm for Bimatrix Games: A Refined Guarantee of $0.30919+\delta$}. \href{https://doi.org/10.5281/zenodo.23311158}{Zenodo preprint}, 2026.
+\bibitem{cog} Cogentic. \emph{An Exact Polynomial-Time Algorithm for $1/5$-Approximate Nash Equilibria in Bimatrix Games}. \href{https://github.com/google-research/google-research/tree/master/cogentic_research_papers/bimatrix_nash_equilibrium}{Google Research manuscript}, 2026. We use Lemmas 2.1--2.3, Definition 2.4, and the finite-time estimates in Proposition 4.1 of \href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf}{revision 4a7bc8a}.
+\bibitem{fis} J. Fearnley, T. P. Igwe and R. Savani. \emph{An Empirical Study of Finding Approximate Equilibria in Bimatrix Games}. 2015. The four benchmark games appear in \href{https://arxiv.org/pdf/1502.04980\#page=14}{Appendix A.2}.
+\bibitem{fiscode} J. Fearnley, T. P. Igwe and R. Savani. \emph{eps-nash-algos}. \href{https://github.com/bimatrix-games/eps-nash-algos/tree/9bf494e173d7dee8214b7c943164057fe97dece6/src/ts}{C implementation of TS, commit 9bf494e}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\input{edition-a/cube}
+\subsection{A bound from the slack in the original certificate}\label{sec:slackcontrol}
+Set $s_0=29999/150000$ and retain the weight $r=1/5$ in Cogentic's original linear program. Use the threshold $b_0=s_0(1-r)/(1-s_0)$ for both the primal solution and the pure-column test at the dual feedback strategy. Use $s_0$ for the initial security-value test. By the weight comparison in Section~\ref{sec:alg}, passing either weighted test suffices to return an $s_0$-approximate equilibrium. Write
+\[
+ c=\frac{7/4}{2-s_0/(1-s_0)},\qquad
+ e=c\mu+5(r-cb_0)+(r-cs_0)/4 .
+\]
+If all tests fail, the slope from the original weight already lies in $[1/4,4]$. Failure at each pure column bounds the sum of the two payoffs by $2-s_0/(1-s_0)$. After the rescaling and increase in the anchor payoff in Section~\ref{sec:feedback}, the loss relative to the reference threshold $r(1+a)$ is at most $e$, since $1+a\le5$. Substituting into the error bound from Cogentic's Proposition~4.1 gives
+\[
+ 6e+360\cdot2^{-30}+450\cdot64^{-20}+16600/K+600\cdot2^{-25}
+ <317/10^6<1/3000 .
+\]
+Here $2^{-25}$ bounds $\sqrt{(1+\log K)/K}$. The strict separation of $1/3000$ in~\cite[Lemmas 5.2 and 5.4]{cog} gives the claim. This calculation gives one target obtainable from the original certificate. Its optimal threshold remains open.
+\subsection{Numerical comparison with the original estimates held fixed}
+\input{trajectory/target}
+\input{trajectory/fixed_point}
+\input{trajectory/head-coupling}
+\input{cross-round/certificate}
+\input{cross-round/barrier}
+\input{cross-round/full-score}
+\input{edition-a/minimax}
+\input{trajectory/main}
+\input{cross-round/group-main}
+\section{Payoff tables and proofs for the local trajectory constructions}\label{sec:local-details}
+\input{trajectory/static}
+\input{trajectory/minimum}
+\subsection{Two coexisting columns and a constant best response}\label{sec:exampletrajectory}
+\input{trajectory/constructive}
+\input{trajectory/native_switch}
+\input{trajectory/native_schedule_intro}
+\input{trajectory/native_schedule_proof}
+\subsection{Normalization by the actual observation mass at each scale}\label{sec:profile-metric}
+\input{trajectory/stable_profile}
+\section{Payoff bounds for a single column under fixed and varying slopes}\label{sec:column-details}
+\input{trajectory/selector}
+\input{trajectory/uniform}
+\input{trajectory/collision}
+\input{cross-round/groups}
+\input{trajectory/causal}
+\input{edition-a/postprocess}
+\input{cross-round/elementary}
+\end{document}

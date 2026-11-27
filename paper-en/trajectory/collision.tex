@@ -1,0 +1,37 @@
+\subsection{Loss from repeated column best responses}\label{sec:column-collision}
+At the optimal anchor fraction and scale weights of Section~\ref{sec:gate}, the head contributes $H(u)(X+Y)$ and the tail contributes $-L(u)Y$, where
+\[
+ H(u)=\tfrac34(1-\tfrac32u)\mathbf1_{[0,2/3]}(u),\qquad
+ L(u)=\bigl[\tfrac3{16}(1-3u/4)^{-2}-\tfrac34\bigr]\mathbf1_{(2/3,1]}(u).
+\]
+Both functions are nonnegative and each integrates to $1/4$. Writing $\ell=1-s/(1-s)$, the relaxation allows $X+Y=1+\ell$ on the head and $Y=0$ on the tail. On an actual trajectory, the same best-response column can occur in both groups. For fixed feedback, this column has the same payoff $Y$ at both scales.
+
+\paragraph{Theorem (constant-slope payoff bound with column labels retained).}
+Take a window of $N$ rounds in an actual run, indexed by $v=0,\ldots,N-1$. Suppose the test of every pure column at the feedback $q_v$ fails in every round. Let $J_t$ be a column best response at the center in round $t$, and put $\nu_j=N^{-1}|\{t:J_t=j\}|$. Write $X_v(j)=q_v^\top R e_j$ and $Y_v(j)=q_v^\top C e_j$. Divide $[0,1]$ into $K$ equal scale cells $I_i$, and use the discrete filter coefficients $p_i=h64^{1-i}$ and delay kernels $w_i(d)=p_i(1-p_i)^{d-1}$ for $d\ge1$. Define two probability distributions by
+\[
+ P(d)=4\sum_{i=1}^K\left(\int_{I_i} H\right)w_i(d),\qquad
+ Q(d)=4\sum_{i=1}^K\left(\int_{I_i} L\right)w_i(d).
+\]
+For a distribution $A$ and feedback payoffs $V_v(j)$, write $[A V_v]_v=\sum_{d=1}^{N-1-v} A(d)V_v(J_{v+d})$. Terms outside the window contribute zero, without renormalization. Then
+\[
+ S_N:=\frac1{4N}\sum_{v=0}^{N-1}
+   \bigl([P(X_v+Y_v)]_v-[QY_v]_v\bigr)
+ \ \le\ \frac{1+\ell}{4}-\frac{\ell}{4}\sum_j\nu_j^2+\frac{b_Q(N)}4,
+\]
+where $b_Q(N)=\mathbb E_{d\sim Q}\min\{1,d/N\}\le\min\{1,1/(Np_K),64/(7KNp_K)\}$. If $S_N$ is within $\delta$ of the relaxed upper bound $(1+\ell)/4$, the effective number of best-response columns in the window, $1/\sum_j\nu_j^2$, is at least $\ell/(4\delta+b_Q(N))$. The bound evaluates an actual trajectory at the scale weights optimal for constant slope. Different rounds may use different separating weights and different extreme points.
+
+\textit{Proof.} Extend the column labels periodically with period $N$ to estimate how often a label recurs. For fixed $v$, let $P_{vj}$ and $Q_{vj}$ be the probabilities that the two delay distributions select label $j$. Group the terms by label, then maximize separately for each label over $[0,1]^2\cap\{X+Y\le1+\ell\}$. The exact relaxed value is
+\[
+ \frac14\sum_j\max_{X,Y}\{P_{vj}(X+Y)-Q_{vj}Y\}
+ =\frac{1+\ell}{4}-\frac{\ell}{4}\sum_j\min\{P_{vj},Q_{vj}\}.
+\]
+When $P_{vj}\ge Q_{vj}$ the point $(1,\ell)$ attains the maximum, and otherwise $(1,0)$ does. This optimization allows an independent payoff assignment for each feedback and each label. Grouping by label gives two lower bounds on the overlap $\sum_j\min(P_{vj},Q_{vj})$. It is at least $\sum_d\min(P(d),Q(d))$, and it is also at least $\sum_jP_{vj}Q_{vj}$. The latter is the probability of selecting the same column with independent delays from the same $v$.
+
+Choose $v$ uniformly and draw independent delays $D_P,D_Q$. For a geometric kernel, the Fourier multiplier at any $N$th root of unity $z$ is $\mathcal L_p(z)=pz/[1-(1-p)z]$. For two rates, $\operatorname{Re}(\mathcal L_p(z)\overline{\mathcal L_q(z)})\ge0$, since the numerator is $pq$ and the real part of the denominator is
+$1+(1-p)(1-q)-(2-p-q)\operatorname{Re}z\ge pq$. Arbitrary probability mixtures of rates preserve this property. Apply Parseval's identity to the indicator sequence of each label, taking the inner product of its two smoothed sequences. The zero frequency contributes $\sum_j\nu_j^2$ after summing over the labels. The other frequencies have nonnegative total contribution. Thus $\Pr[J_{v+D_P}=J_{v+D_Q}]\ge\sum_j\nu_j^2$.
+
+Failure at every pure column gives $X_v(j)+Y_v(j)\le1+\ell$. For any columns chosen by the two delays, the head deficit $1+\ell-X_v-Y_v$ and tail cost $Y_v$ are both nonnegative. If the columns agree, their sum is $1+\ell-X_v\ge\ell$. The payoff under periodic extension is therefore at most $(1+\ell-\ell\sum_j\nu_j^2)/4$. Returning to the original window, dropping head terms outside the window can only reduce the payoff. Dropping tail terms outside it can increase the payoff by at most $b_Q(N)/4$. Finally, $4L\le9$, so $Q$ puts weight at most $9/K$ on any scale cell. Hence $\mathbb E_Q d\le (9/K)\sum_{i=1}^K p_i^{-1}\le64/(7Kp_K)$. Rearranging gives the bound on the effective number of columns.\hfill$\square$
+
+Columns with similar column-player payoffs can also be grouped together. Partition the columns into groups $B$, let $e_B$ be the $\ell^\infty$ diameter of the columns of $C$ in group $B$, and put $\nu_B=\sum_{j\in B}\nu_j$. At any feedback $q_v$, two columns in the same group differ in column payoff by at most $e_B$, so the sum of the two losses is at least $(\ell-e_B)_+$. Applying the same argument to each group indicator replaces $\ell\sum_j\nu_j^2$ in the theorem by $\sum_B(\ell-e_B)_+\nu_B^2$.
+
+For example, if at most ten distinct best-response columns occur in the window, the loss relative to the relaxed upper bound is at least $\ell/40$ up to the boundary term. The theorem controls a time average over a window. The loss can shrink as the number of input columns grows, so a stronger approximation guarantee for all inputs would require additional constraints.

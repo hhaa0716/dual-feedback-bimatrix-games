@@ -1,0 +1,19 @@
+\subsection{Averaging the score over all earlier feedback rows}\label{sec:full-score}
+We use the fixed scale weights for a constant slope to compare the score of the entire trajectory in the preceding construction with the score obtained by optimizing separately at each scale. In Theorem~\ref{thm:forced-window}, take $N=T$ and write $m_0=2K/3$, $p=p_{m_0}$, and $\lambda=1-s/(1-s)$.
+We may choose $0<\lambda-Y\le K^{-2}$ and then take $0<\varepsilon\le K^{-2}$ small enough to preserve every strict test.
+With the fixed scale weights and zero padding outside the window from Section~\ref{sec:column-collision}, the score satisfies
+\[
+  \frac{9\lambda}{512K^2}\ \le\ \frac{1+\lambda}{4}-S_T\ <\ \frac{4}{K^2}.
+\]
+Each earlier row $U_v$ observes the actual future columns $J_{v+d}$, so the full-window score averages over different feedback rows.
+The lower bound on the deficit holds for each $v$ separately. Append payoffs $(0,0)$ beyond the remaining window. The resulting sequence uses the same future column at all scales, so the upper bound on the score from Appendix~\ref{sec:selector-overlap} applies.
+
+For the upper bound on the deficit, use the translation structure of the payoff table. At every positive lag $d$ that actually occurs, the feedback row sees $(1-\varepsilon Y,Y)$ through lag $k-1$ and $(x,0)$ from lag $k+1$ onward. Its payoff pair at lag $k$ lies between these two. The coefficient of the row payoff vanishes at the tail scales. The cutoff satisfies $k-1\ge1/(2p)$ and $k\le9/p$.
+Indeed, at $d=\lfloor1/p\rfloor$ the last head scale still has at least $(1-p)^{1/p}\ge1/4$ of its mass unabsorbed, since $p\le1/2$. The total absorbed mass over the tail scales is at most $1/63$. Thus $F(d)<2/3$. At $d=\lceil8/p\rceil$ the head scales miss at most $\sum_{j\ge0}e^{-8\cdot64^j}<1/100$ in total, while the first tail scale has already absorbed at least $1-e^{-1/8}>1/10$. This gives the other bound on the cutoff.
+
+First extend the lag payoffs to infinity to estimate the error. Head scale $m_0-j$ misses the high-payoff interval with probability at most $e^{-64^j/2}\le64^{-j}$. Tail scale $m_0+1+j$ sees that interval early with probability at most $9/64^{j+1}$. Sum with the weights $h_i,\ell_i$ of Appendix~\ref{sec:selector-overlap} and add the error within the high-payoff interval itself. The resulting deficit is at most
+\[
+ \frac1{K^2}\left[\frac12+
+   \left(\frac{18}{16}+\frac{81}{64}\right)\frac{4160}{3969}\right].
+\]
+Finally, truncate the lag sequence for each $v$ to its actual remaining horizon. Removing negative tail contributions can only increase the score. Removing positive head contributions costs the full-window average at most $2\sum_{i\le m_0}h_i/(Tp_i)\le1/(2Tp)$ more. Both schedules satisfy $Tp\ge2^{30}64^{K/3}>K^2$. Combining these estimates gives the upper bound on the deficit.\hfill$\square$

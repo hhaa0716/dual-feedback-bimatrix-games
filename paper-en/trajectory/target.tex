@@ -1,0 +1,20 @@
+\paragraph{Corollary (accuracy of the fixed filter criterion).}\label{cor:target-rounding}
+For every explicit rational bimatrix game with payoffs in $[0,1]$, the algorithm of Section~\ref{sec:alg} attains
+$s_1=3536/17811=0.198528998933\ldots<0.198529$ in deterministic polynomial bit time.
+Set $s=s_1$. The first LP and the tests against pure columns use weight and threshold $s_1$.
+The second LP uses weight $r=1/5$ and threshold $s_1(1-r)/(1-s_1)$. Take
+$K=3\cdot2^{72}$, $S=2^{36}64^{K-1}$, and $\mu=2^{-30}$. The original formulas determine the remaining discretization parameters.
+Keep the gate function, both potentials, $\gamma=33/200$, and the $32$-panel bound for the common weight.
+
+Substituting into~\eqref{eq:AB} gives
+\[
+ A=\frac{29540142763}{11144346190956},\quad
+ B=\frac{22321095109}{13930432738695},\quad
+ b=\frac{14144}{71375},\quad \kappa=\frac{99925}{100056}.
+\]
+Recomputing the curvature on each piece gives $\sup\Phi_z''<-2\gamma$.
+Using $\sqrt{(1+\log K)/K}<5\cdot2^{-36}$ bounds the time error by $E_{\rm time}<5.463\times10^{-8}$.
+The integer interval computation covers the domain with $117\,697$ leaf boxes and gives a largest upper endpoint of $-1099571/2^{40}$.
+The binary64 computation, with outward rounding after every operation, uses $123\,443$ leaf boxes and gives a largest upper endpoint below $-10^{-6}$.
+Both bounds contradict the necessary condition $\sup\mathcal H\ge-E_{\rm time}$ for a failed trajectory.
+This gives the accuracy of the original three-variable criterion with the updated parameters, before imposing the trajectory constraints below.\hfill$\square$

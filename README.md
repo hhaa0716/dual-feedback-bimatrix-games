@@ -2,7 +2,9 @@
 
 *From 0.2 to 0.198515 — A Dual-Feedback Algorithm for Approximate Nash Equilibria in General Bimatrix Games*
 
-中文预印本，2026 年 11 月 28 日。[阅读全文（PDF）](paper.pdf) · [LaTeX 主文件](paper/paper.tex) · [复现指南](REPRODUCING.md) · [Lean 定理入口](formalization/THEOREMS.zh-CN.md) · [来源与归属](SOURCES.md)
+**English edition** · [Read the paper (PDF)](paper-en.pdf) · [LaTeX source](paper-en/paper.tex) · [Build instructions](REPRODUCING.md#english-edition) · [Main theorem in Lean](optional-native/MainTheorem.lean)
+
+**中文预印本**，2026 年 11 月 28 日。[阅读全文（PDF）](paper.pdf) · [LaTeX 主文件](paper/paper.tex) · [复现指南](REPRODUCING.md) · [Lean 定理入口](formalization/THEOREMS.zh-CN.md) · [来源与归属](SOURCES.md)
 
 **AI 贡献声明**　项目发起人仅提出研究问题。此后，本项目新增的方法设计、证明推导、代码编写、实验与计算复核、Lean 形式化以及论文撰写，几乎全部由 ChatGPT-6.2 Astra 完成。
 
@@ -21,11 +23,12 @@
 
 ## 复算入口
 
-在仓库根目录执行以下命令。快速复核使用 Python 3.10 或更高版本的标准库。生成 PDF 还需要 XeLaTeX、ctex、Fandol 和 TikZ。
+在仓库根目录执行以下命令。快速复核使用 Python 3.10 或更高版本的标准库。两种语言的论文都使用 XeLaTeX 和 TikZ，中文排版还需要 ctex 和 Fandol。
 
 ```sh
 python verify.py
 python scripts/build.py
+python scripts/build.py --lang en
 ```
 
 单独重放 $0.198515$ 的两套全域证书，还需要支持 C++17 的 GCC。完整复核、实验依赖和输出含义见[复现指南](REPRODUCING.md)。

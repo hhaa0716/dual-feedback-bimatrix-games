@@ -1,0 +1,27 @@
+\paragraph{Small reference weights require at least three rows.}
+At $s=19853/100000$, realizing the full range of reference weights in the
+proposition also requires at least three rows. More generally, suppose the
+active player has two rows, the first LP fails at $x$, and its optimal weight
+lies strictly inside $(s,1-s)$. For every optimal primal column strategy $y$
+of this LP, both regrets must equal $V_s(x)>s$. Otherwise only one endpoint
+weight attains the primal objective, forcing every optimal dual solution to
+use that endpoint. Exactly one of the two rows is then a best response $q$ to
+$y$, since a tie would give zero row regret. Denote the other row by $h$ and
+put $\Delta=(q-h)^\top Ry\ge f_1(x,y)>s$.
+
+Write the optimal row feedback in the second LP as $(1-p)q+ph$, with mass
+$p$ on $h$. Let $\eta$ be its optimal weight and $V_2=V_r(q)$. Evaluating
+the second dual separation inequality at $y$ gives
+$V_2\le\eta-(1-\eta)p\Delta$. At any column best response to $q$, the column
+payoff gap vanishes and the row payoff gain is at most $p$, so the same
+inequality gives $V_2\le(1-\eta)p$. Combining the two bounds, using failure
+of the second LP and the specified value of $s$, yields
+\[
+        \eta\ge(1+\Delta)V_2>(1+s)b
+               =\frac{2379441609}{10018375000}>\frac15 .
+\]
+Thus even arbitrarily many columns cannot realize an interior first weight
+and reference weight $\eta=r$ with two rows. Together with the five columns
+needed for the five vertices, this proves that $3\times5$ is minimal in both
+the number of active rows and the number of columns for realizing all weights
+in the proposition at this precision.

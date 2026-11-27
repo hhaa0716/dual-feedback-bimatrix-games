@@ -1,5 +1,6 @@
-"""Build paper.pdf from the standalone Chinese-language LaTeX sources."""
+"""Build the Chinese or English edition of the paper with XeLaTeX."""
 
+import argparse
 from pathlib import Path
 import re
 import shutil
@@ -8,12 +9,17 @@ import tempfile
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lang", choices=("zh", "en"), default="zh",
+                        help="edition to build (default: zh)")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     engine = shutil.which("xelatex")
     if engine is None:
-        raise SystemExit("XeLaTeX is missing. Install TeX Live with Chinese support and PGF/TikZ.")
+        raise SystemExit("XeLaTeX is missing. See REPRODUCING.md for the TeX requirements.")
 
-    source = root / "paper"
+    source = root / ("paper-en" if args.lang == "en" else "paper")
+    output = root / f"{source.name}.pdf"
     with tempfile.TemporaryDirectory(prefix=".paper-build-", dir=root) as tmp:
         build_dir = Path(tmp)
         command = [
@@ -46,8 +52,8 @@ def main():
         if issue:
             raise SystemExit(issue.group().decode("utf-8", errors="replace"))
 
-        (build_dir / "paper.pdf").replace(root / "paper.pdf")
-    print(f"Built paper.pdf in {number} XeLaTeX runs.")
+        (build_dir / "paper.pdf").replace(output)
+    print(f"Built {output.name} in {number} XeLaTeX runs.")
 
 
 if __name__ == "__main__":

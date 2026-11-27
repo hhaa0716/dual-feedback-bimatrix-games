@@ -1,0 +1,81 @@
+\section{An exact variational bound for the constant-slope relaxation}\label{sec:gate}
+The upper bound in the main text must accommodate every dual slope the algorithm can produce. Fixing the slope at one yields a variational problem that we can solve exactly. Suppose all scales share a separating weight, while each scale may choose its own payoff pair. Which anchor fraction and scale weights give the strongest termination criterion?
+The critical value of this problem also appears in the \hyperref[thm:forced-window]{full-horizon failure construction}.
+We start from the integral in~\cite[Proposition 4.1, Step 3]{cog}, retaining the row-payoff coefficient on the tail.
+Let $0<s\le 1/5$, let $0\le\rho\le1$ be the fraction assigned to the anchor strategy, and set $a=1-\rho$.
+For any nonnegative integrable weight $g$ with $\int_0^1g=1$, write
+\[
+ G(u)=\int_0^u g(v)\,dv,\quad
+ A_g(u)=g(u)-a\bigl(G(u)+ug(u)\bigr),\quad
+ B_g(u)=a\bigl(1-G(u)-ug(u)\bigr).
+\]
+The coefficient $A_g$ retains the convolution and diagonal deductions from the row payoff, and $B_g$ is the difference between the tail and prefix contributions to the column payoff.
+After normalization, the native threshold at slope one contributes $2s$ and the payoff guaranteed by the anchor contributes $\rho s$. The original anchor fraction is $1/4$.
+Set $P_\eta=\{(X,Y)\in[0,1]^2:(1-\eta)X+\eta Y\le1-s\}$ and define the integral slack
+\[
+ D_s(\rho,g)=
+ \sup_{s\le\eta\le1-s}\int_0^1
+ \max_{(X,Y)\in P_\eta}\bigl(A_g(u)X+B_g(u)Y\bigr)\,du
+ -(2+\rho)s .
+\]
+The supremum chooses a single $\eta$ for all scales. The maximum inside the integral chooses a point separately for each $u$.
+Negative slack means that the payoff required for failure exceeds the payoff attainable under these assumptions. We call this the \emph{native constant-slope relaxation}, since $s$ itself determines the half-plane in $P_\eta$. The algorithm's second LP uses the reference weight $r=1/5$ and threshold $b=s(1-r)/(1-s)$ (Section~\ref{sec:alg}).
+
+\auxresult{thm:opt-scale}{Optimal scale weights and anchor fraction}
+In the native constant-slope relaxation, write $D_s^\star=\inf_{\rho,g}D_s(\rho,g)$. For $0<s\le1/5$,
+\[
+ D_s^\star
+   =\frac{2-12s+9s^2}{4(1-s)}.
+\]
+The unique optimal anchor fraction is $1/4$. A scale weight attaining equality is
+\[
+ g(u)=\begin{cases}
+  3/4,&0\le u\le2/3,\\[2pt]
+  (3/16)(1-3u/4)^{-2},&2/3<u\le1 .
+ \end{cases}
+\]
+
+\paragraph{Proof.}
+Put $\lambda=1-s/(1-s)$. Any measurable choice of a payoff pair $(X(u),Y(u))$ from a fixed separating polygon gives a lower bound on the integral of the support function. By Fubini's theorem and $\int g=1$, the integral for this choice equals $\int_0^1 g(v)H(v)\,dv$, where
+\[
+ H(v)=X(v)-av(X(v)+Y(v))
+       -a\int_v^1 (X(u)+Y(u))\,du+a\int_0^1Y(u)\,du .
+\]
+In particular, take $(p,q)$ on $[0,h]$ and $(x,0)$ on $(h,1]$. On these two intervals, $H$ equals $p(1-ah)-a(1-h)x$ and $\rho x+ahq$, respectively.
+
+Suppose $\rho\le1/4$. Take $h=1/(2a)$, so $0<h\le2/3$. For the first choice use $\eta=1-s$ throughout, with $(1,\lambda)$ on the head and $(0,0)$ on the tail. For the second use $\eta=s$ throughout, with $(\lambda,1)$ on the head and again $(0,0)$ on the tail. Both head points saturate their respective half-plane constraints. The supremum is at least the arithmetic mean of the two integrals. By linearity this mean can be computed with $p=q=(1+\lambda)/2$ and $x=0$.
+Since $ah=1/2$, $H$ equals $(1+\lambda)/4$ on both intervals. It follows that
+\[
+ D_s(\rho,g)\ge \frac{1+\lambda}{4}-(2+\rho)s
+                 \ge \frac{1+\lambda}{4}-\frac94s .
+\]
+The last inequality is strict if $\rho<1/4$.
+
+Now suppose $\rho\ge1/4$. Write $z=\sqrt\rho\in[1/2,1]$ and take
+$h=1/(1+z)$ and $x=1-\lambda(1-z)/z$. Since $0\le x\le1$, the head point $(1,\lambda)$ and the tail point $(x,0)$ both belong to $P_{1-s}$.
+The identity $ah=1-z$ gives $H=z^2+\lambda(1-z)^2$ on both intervals. Subtracting the threshold yields
+\[
+ D_s(\rho,g)\ge (1+\lambda-s)z^2-2\lambda z+\lambda-2s .
+\]
+This convex quadratic has its minimum at $\lambda/(1+\lambda-s)<1/2$ because $\lambda<1-s$. It is strictly increasing on $[1/2,1]$, and at $z=1/2$ its value is $(1+\lambda)/4-9s/4$. Together the two cases give the desired lower bound.
+
+For equality, take $\rho=1/4$ and the weight $g$ in the theorem. Then $G(u)=3u/4$ on the head and $G(u)=(1/4)/(1-3u/4)$ on the tail, so $G(1)=1$.
+On the head, $A_g=B_g=(3/4)(1-3u/2)\ge0$, with integral $1/4$. On the tail, $A_g=0$ and $B_g=3/4-g\le0$, so the support function vanishes.
+For each $s\le\eta\le1-s$,
+\[
+ \max_{P_\eta}(X+Y)=2-\frac{s}{\max\{\eta,1-\eta\}} .
+\]
+To attain this value, start at $(1,1)$ and subtract $s/\max\{\eta,1-\eta\}$ from the coordinate with the larger coefficient in the half-plane normal. Every feasible point requires at least that total reduction. Thus the supremum is attained at $\eta=s$ or $1-s$, and the integral of the support function equals $(1+\lambda)/4$. Subtracting $9s/4$ proves the formula. The strict inequalities in the lower bound give uniqueness of the optimal anchor fraction.\hfill$\square$
+
+For $0<s\le1/5$, this criterion therefore attains strictly negative slack precisely when $s>(2-\sqrt2)/3\approx0.195262$. This calculation explains the critical value analytically. For rational targets $4/21\le s<(2-\sqrt2)/3$, the main text also realizes failure throughout the horizon on one pair of payoff matrices. Realizing this trajectory requires proving optimality in each LP and verifying that the selected column is indeed a best response in every round.
+
+\paragraph{Corollary (tail stability at the optimal anchor fraction).}
+Fix $\rho=1/4$ and $0<s\le1/5$. If $D_s(1/4,g)\le D_s^\star+\varepsilon$ with $\varepsilon\ge0$, then
+\[
+ \sup_{2/3\le u\le1}\bigl|(1-3u/4)G(u)-1/4\bigr|
+ \ \le\ \int_{2/3}^1 |A_g(t)|\,dt
+ \ \le\ \frac{1-s}{s}\,\varepsilon .
+\]
+In particular, every optimal scale weight equals $(3/16)(1-3u/4)^{-2}$ almost everywhere on $[2/3,1]$ and has total mass $1/2$ on $[0,2/3]$.
+
+\textit{Proof.} In the second lower-bound construction, take $z=1/2$ and $\eta=1-s$. The split is at $h=2/3$ and the tail pair is $(x,0)$ with $x=1-\lambda=s/(1-s)\le1/4$. For every admissible $g$, the integral for this construction minus the threshold is exactly $D_s^\star$. With $\eta$ fixed at this value, the pointwise maximum payoff exceeds or equals the selected payoff everywhere, and the integral of the difference is at most $D_s(1/4,g)-D_s^\star\le\varepsilon$. On the tail, $(0,0)$ and $(1,0)$ both belong to $P_{1-s}$. Hence the pointwise maximum minus $xA_g$ is at least $\max(0,A_g)-xA_g\ge x|A_g|$. This proves the right-hand inequality. The left-hand inequality follows by integrating the derivative of the absolutely continuous function $F(u)=(1-3u/4)G(u)$, since $F'=A_g$ almost everywhere and $F(1)=1/4$. Taking $\varepsilon=0$ yields $G(u)=1/[4(1-3u/4)]$ on the tail. Its derivative gives the tail weight, and $G(2/3)=1/2$ gives the head mass.\hfill$\square$

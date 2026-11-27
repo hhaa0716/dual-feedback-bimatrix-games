@@ -1,0 +1,39 @@
+\section{Implementing the guarantee with rational upper and lower bounds}\label{sec:elementary-implementation}
+
+The algorithm in Section~\ref{sec:alg} can use a general rational LP solver to implement Theorem~\ref{thm:upper}. We give an alternative deterministic implementation. For each endpoint game it asks only for two rational strategies and two bounds that can be checked directly. Set $s=39703/200000$ and take
+\[
+ p=s-2^{-48},\qquad \delta=2^{-49},\qquad b(v)=\frac{4v}{5(1-v)}.
+\]
+For a zero-sum payoff matrix $M$ and strategies $(x,y)$, compute
+\[
+ L_M=\min_j x^\top M e_j,\qquad U_M=\max_i e_i^\top M y.
+\]
+The subroutine guarantees $U_M-L_M\le\delta$. The row strategy secures at least $L_M$ against every pure column, and the column strategy holds every pure row to at most $U_M$.
+
+\paragraph{Testing for an exit on the original payoffs.}
+The first endpoint game uses weight $p$. If $U_M\le p+\delta$, its primal column strategy passes the weighted test at the outer target $s$, since $\Psi_s\le\Psi_p$ and $p+\delta\le s$. Otherwise $L_M>p$, so the dual row strategy gives the strict separation on every column required by the analysis at the inner target $p$. For this feedback $q$, choose a pure column minimizing $\Psi_p(f_1(q,e_j),f_2(q,e_j))$. If the minimum is at most $p$, apply the exit adjustment at target $s$ and return. Otherwise solve the reference game, again with weight $1/5$. If $U_M\le b(p)+\delta$, then $b(p)+\delta\le b(s)$ permits an exit at the original target. In the remaining case, $L_M>b(p)$, so every exact saddle point of the reference game at this same $q$ has value strictly greater than $b(p)$. The analysis can use any such saddle point to study the failed round.
+
+Initialization likewise requires only one pair of bounds for each of the two safety games. If both upper bounds are at most $s$, combine the minimizing strategies, using each one against the opponent whose payoff it bounds. If the row player's upper bound exceeds $s$, use that player's maximizing strategy as the security anchor. If only the column player's upper bound exceeds $s$, exchange the roles of the players before starting the filter and exchange them back upon returning. The selected player's lower bound is strictly greater than $p$.
+
+\paragraph{Slack in the cube certificate.}
+Fix the profile, gate function, and separating weight at a given time. The continuous support integral at the inner target exceeds its counterpart at $s$ by at most $10^{-10}$. Pairing the changes in the two affine loss coefficients with the actual first and second moments costs at most another $10^{-10}$. The boundary coefficient contributes at most $10^{-10}$ more. For example, in the support function of the half-plane, the minimum multiplying $b$ is at most $10$, since the positive part of the row coefficient is at most $2$ and $1-\eta\ge1/5$. Thus the change in threshold is controlled uniformly across all columns and scales. The sum of the three allowances is smaller than the margin between the uniform negative bound in Appendix~\ref{sec:final-cube-data} and the finite-horizon error. Failure throughout the run would therefore contradict the same cube certificate. The output meets target $s$ on the original payoffs.
+
+\paragraph{Computing the two bounds.}
+Consider a $d\times n$ matrix $M$ with entries in $[-1,1]$. Let $N=1/\delta$, $J=6N$, and replace $M_{ij}$ by $g_{ij}=\lfloor J(M_{ij}+1)/2\rfloor$. Give each row an integer score, initially zero. At each round, form the distribution $x$ with weights proportional to the positive parts of the scores, using the uniform distribution if their sum is zero. Choose a column $j$ minimizing $x^\top g e_j$, then add $g_{ij}-\lceil x^\top g e_j\rceil$ to the score of each row $i$. After $dJ^2$ rounds, return the average row strategy and the empirical distribution of the chosen columns.
+
+The sum of the squared positive parts of the scores increases by at most $dJ^2$ per round. On expanding the squares, the cross term is nonpositive by the choice of $x$ and the upward rounding. Write $T_0=dJ^2$ for the number of rounds. The final sum of squares is at most $dT_0J^2=T_0^2$, so every cumulative row score is at most $T_0$. Denote the strategy and chosen column at round $t$ by $x_t,j_t$, and the returned averages by $\bar x,\bar y$. The score bound and the error from rounding up at each round give
+\[
+ \max_i e_i^\top g\bar y
+ \le 2+\frac1{T_0}\sum_{t=1}^{T_0} x_t^\top g e_{j_t}
+ \le 2+\min_j \bar x^\top g e_j .
+\]
+For the second inequality, compare the minimizing column $j_t$ to the same fixed column $j$ in every round. Passing from $g$ to $J(M+1)/2$ adds an entrywise remainder in $[0,1)$, increasing the gap by at most $1$. Rescaling to the units of $M$ yields $U_M-L_M\le 2(2+1)/J=1/N$. Both strategies and both bounds can be recovered as rational numbers. The constant $N$ is fixed, and the work depends on the matrix dimensions and the input bit length. The parameter choice establishes existence. The forced trajectories in Section~\ref{sec:finite-barrier} concern the exact LPs and exit rules specified in Section~\ref{sec:alg}.
+
+Each round evaluates each of the $n$ column payoffs once and caches the scores and weights. Thus the subroutine performs $O(dnT_0)$ integer operations on a $d\times n$ matrix, followed by a scan of the original rational payoffs to compute the two bounds. At round $t$, scores have absolute value at most $tJ$. The unreduced average row strategy admits a common denominator of at most
+\[
+ T_0\,\bigl[d(1+JT_0)\bigr]^{T_0}.
+\]
+Its bit length is $O(\log T_0+T_0\log(d(1+JT_0)))$. The scan of the original table also depends on the bit lengths of the input payoffs. For fixed $N$, all these bit lengths are polynomial in the input length. The outer algorithm likewise handles rationals of polynomial bit length because the grid is reset after each update, as in Section~\ref{sec:alg}.
+
+\paragraph{The formal cost model.}
+The accompanying formalization attaches a cost counter to the same execution of this integer implementation. Given the two explicitly loaded rational tables, the counter charges additions, subtractions, and comparisons according to the largest signed bit length of their operands. Multiplication and integer division are charged according to the square of that length. The counter covers clearing input denominators, solving both safety games, executing the filter rounds actually reached, and copying the output coordinates. There is a fixed polynomial $P$ with natural-number coefficients, independent of the numbers of rows and columns, such that the counter is at most $P(L)$, where $L$ is the length of the two tables under the accompanying binary encoding. This machine-checked bound measures the specified integer operations. The host handles array addressing, memory allocation, and decoding external files. The bit-time guarantee for the exact-LP implementation in Section~\ref{sec:alg} follows separately from the standard theorem on rational linear programming.

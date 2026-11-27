@@ -1,0 +1,122 @@
+\subsection{Trajectory and error bounds for the switch near the scale boundary}\label{sec:schedule-proof}
+\paragraph{Identifying the feedback returned by the algorithm.}
+All terminating decimals in this proof denote exact rational numbers. The
+unique row security strategy is $e_1$. It guarantees $v=.201$, whereas all
+other rows earn $.18$ on column $L_H$. The fourth row gives the column player
+security value zero. Thus the first query is $e_1$. Fix the following
+tie-breaking rule among optimal basic solutions of the first LP. Favor row~2 as feedback at
+query $e_1$ and row~3 at every other query. On the
+optimal face, maximize $\sum_\ell(1-\ell)\pi_{i\ell}$ for the designated
+row $i$, where $\pi$ is the dual solution of Section~\ref{sec:alg}.
+Break remaining ties in a fixed lexicographic order, and use that order
+alone when the designated row does not exist. The rule uses only the
+current query and its LP. The tight constraints below identify basic
+solutions on the optimal face.
+
+Let $x=(1-w,z,w-z,0)$ be an anchored query with $0\le w\le .511$ and
+$0\le z<10^{-6}/K$. Throughout this range, $H,T$ outperform $B_2,B_3$,
+and each calibration column pays the column player $.82(1-w)$ less than
+its partner $H$ or $T$. Let $j$ be a best response among $H,T$ and let
+$L_j$ be its calibration column. For $q=e_2$ or $e_3$, write
+$G_k=(q-x)^\top R e_k$ and $D_k=x^\top C(e_j-e_k)$. Rows $e_2,e_3$ have
+identical row payoffs, giving
+\[
+ G_j=(1-w)(1-v),\qquad
+ G_{L_j}=(1-w)(.18-v),\qquad D_{L_j}=.82(1-w)=G_j-G_{L_j}.
+\]
+At slope $a=1$, columns $j,L_j$ therefore both attain $G_k+aD_k=G_j$.
+The other column in $\{H,T\}$ and its calibration column give the same lower
+bound, since their column regrets are at least as large. For $B_2,B_3$,
+respectively,
+\[
+ D_{B_2}\ge1-w-2z>.997(1-w),\qquad
+ D_{B_3}\ge1-1.5w>.41(1-w).
+\]
+These bounds cover the row payoff differences $G_j-G_{B_2}$ and
+$G_j-G_{B_3}$, establishing the dual lower bound at slope one. For the
+primal solution, assign masses $t,1-t$ to $j,L_j$, where
+\[
+ t=1-\frac{1-v}{2(1-.18)}>\frac12 .
+\]
+Both regrets equal $G_j/2$. Rows $2,3,4$ are all best responses to this
+mixture, and row~1 has strictly smaller payoff. It follows that
+$V_s(x)=(1-w)(1-v)/2$. Both primal probabilities are positive, and the
+three best rows have the same payoff vector $(1,.18)$ on the two columns.
+Consequently the two tight constraints force $a=1$ in every optimal dual
+solution. For either pure row $q=e_2$ or $e_3$, restrict to the two weight
+endpoints of that row. Normalization and equality of the two active scores
+uniquely determine the probabilities on the endpoints, yielding an optimal
+basic solution. The stated rule therefore returns the required feedback.
+
+If $V_s(x)>s$, every pure-column test fails at each of the two feedback
+rows. This follows column by column by substituting
+$\max_i R_{ik}-q^\top R e_k$ and $1-q^\top C e_k$ into the weighted test.
+The second LP also fails. Take $e_4$ as dual row and choose weight
+$\eta=1-r$ for $q=e_2$ and $\eta=1/2$ for $q=e_3$. All six quantities
+$(1-\eta)(e_4-q)^\top R e_k+\eta(1-q^\top C e_k)$ strictly exceed
+$b=(1-r)\delta$. At $e_2$, the two tightest groups of tests follow from
+$(1-r)(\delta+\varepsilon)>b$ and $.997r>b$. At $e_3$, all six quantities
+are at least $.205>b$. Hence the entire round fails if $w\le .501$, and
+the first LP already passes if $w\ge .510$ within the stated range.
+
+\paragraph{The switch time and termination.}
+Rounding to the simplex grid incurs at most $1/D$ error per coordinate
+and preserves zero coordinates. When the update target is $e_3$, the first
+two coordinates remain nonincreasing after rounding. Indeed, a grid coordinate
+$z_i$ contracted by $1-p$ rounds to at most
+$\lceil D(1-p)z_i\rceil/D\le z_i$. After the first update, $z$ is
+therefore nonincreasing, $w$ is nondecreasing, and
+\[
+ z\le \frac{3h}{4K}\frac{64}{63}+\frac1D <10^{-6}/K .
+\]
+The first update leaves $e_1$ because $h>1/D$ on the fastest branch. If the
+run has continued for $n$ updates, the corresponding unrounded value of $w$
+is
+\[
+ \bar w_n=\frac{3}{4K}\sum_{i=1}^{K}[1-(1-p_i)^n].
+\]
+Accumulating the coordinate errors gives $|w_n-\bar w_n|\le n/D$. Set
+$n_-=\lfloor1/(64p_m)\rfloor$, $n_+=\lceil64/p_m\rceil$. Since
+$h>\mu/41>2^{-30}$ and $D>64^{K-1}$, we have
+$n_+/D\le 2^{38}64^{m-K}<10^{-6}/K$.
+At $n_-$ the sum in brackets over all $i$ is at most $m-2+64/63$ by bounding the first $m-2$ terms by one each and the others by
+$1-(1-p)^n\le np$. At $n_+$ the first $m+1$ terms sum to at least
+$m+1-1/2-1/63$, because their omitted mass is bounded by
+$\sum_{k\ge0}\exp(-64^k)<1/2+1/63$. The sum over all terms is at most
+$m+1+65/4032$. It follows that
+\[
+ w_{n_-}<1/2,\qquad 1/2+1/(3K)<w_{n_+}<1/2+1/K\le .501 .
+\]
+The column payoff difference between $H$ and $T$ is
+$.06(1-2w)+(Y+.06)z$. It is positive at $n_-$, negative at $n_+$,
+and nonincreasing after the first update. Breaking ties in favor of $H$
+yields a single switch. The algorithm is still running at $n_+$.
+If it never exited, $Tp_K=2^{30}$ would give
+$\bar w_T\ge(3/4)(1-e^{-2^{30}})$. Since $T/D\le\mu/400$, $w$ would
+exceed $.510$. Each increment is smaller than $.001$, so the algorithm
+exits by the first query at which $w$ crosses $.510$. This induction uses
+the LP certificates only for $w\le .511$.
+
+\paragraph{From the switching window to the payoff integral.}
+In the first $n_-$ future queries, the initial feedback yields
+$X_n+Y_n=1+\lambda-\varepsilon$. Every actual query after $n_+$ has $Y_n=0$.
+The loss per head cell is at most $\varepsilon+(1+\lambda)(1-p_i)^{n_-}$,
+and the deduction per tail cell is at most $\lambda\min\{1,n_+p_i\}$.
+Since $n_-p_m\ge1/128$ and $n_+p_m\le65$,
+\[
+ (1-p_{m-k})^{n_-}\le e^{-64^k/128}\le128\,64^{-k},\qquad
+ n_+p_{m+1+k}\le (65/64)64^{-k}.
+\]
+The head-cell mass is $h_{m-k}=9(2k+1)/(16K^2)$, and the tail-cell mass
+satisfies $l_{m+1+k}\le9(2k+1)/K^2$. Using
+$\sum_{k\ge0}(2k+1)64^{-k}=4160/3969$, we obtain
+\[
+ U_*-U_{\rm run}\le\frac{\varepsilon}{4}+
+ \left(2\cdot128\cdot\frac9{16}+\frac{65\cdot9}{64}\right)
+ \frac{4160}{3969K^2}
+ <\frac{\varepsilon}{4}+\frac{200}{K^2}.
+\]
+Taking $\varepsilon\le K^{-2}$ gives the claimed constant. This integral
+measures the payoff of one fixed early feedback along the same future
+trajectory across all scales. The columns, stopping time, and dual slopes
+all come from the actual run.\hfill$\square$

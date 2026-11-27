@@ -1,0 +1,41 @@
+\section{Introduction and main results}
+
+In an $s$-approximate Nash equilibrium, neither player can gain more than $s$ by deviating alone. How small an $s$ can a deterministic polynomial-time algorithm guarantee for every explicitly given bimatrix game? Cogentic obtained $s=1/5$~\cite{cog}. Its algorithm searches for a mixed column strategy to pair with the current row strategy. If the search fails, the dual linear program supplies a new row strategy $q$. Cogentic tests $q$ against each pure column and, if all tests fail, passes $q$ to a bank of filters. What if we first search for a \emph{mixed} column strategy to pair with $q$? In the $3\times2$ game in Section~\ref{sec:mixed-example}, each pure column fails the test, yet their uniform mixture gives an exact Nash equilibrium. We add this search to the algorithm. Even when it fails, it yields a constraint shared by all columns.
+
+Let $m,n\ge1$, and let $R,C\in([0,1]\cap\mathbb Q)^{m\times n}$ be the payoff matrices of the row and column players, respectively. Write $L$ for the total binary encoding length of the input. At mixed strategies $x\in\Delta_m$ and $y\in\Delta_n$, the players' regrets are
+\[
+ f_1(x,y)=\max_i e_i^\top Ry-x^\top Ry,\qquad
+ f_2(x,y)=\max_j x^\top Ce_j-x^\top Cy .
+\]
+Write $\operatorname{Reg}(x,y)=\max\{f_1(x,y),f_2(x,y)\}$. A strategy pair with $\operatorname{Reg}(x,y)\le s$ is an additive $s$-approximate Nash equilibrium.
+
+\mainresult{thm:upper}{Approximation guarantee for every input}
+There is a deterministic algorithm that, on every input as above, outputs in $\operatorname{poly}(L)$ bit operations a pair of rational mixed strategies $(x,y)$ of encoding length $\operatorname{poly}(L)$ satisfying
+\[
+                      \operatorname{Reg}(x,y)\le \frac{39703}{200000}=\besttarget .
+\]
+
+\Needspace{12\baselineskip}
+How far can one lower the target error while keeping the same update and stopping rules? Let $T$ be the maximum number of rounds prescribed in Section~\ref{sec:alg}. The following construction applies to both choices of time parameters in that section.
+
+\mainresult{thm:forced-window}{Failure throughout the prescribed horizon}
+Let $s_c=(2-\sqrt2)/3$. Fix any rational $s$ with $4/21\le s<s_c$ and either choice of time parameters. For every integer $1\le N\le T$, there is an explicit finite rational bimatrix game whose initial security values send the algorithm into the filtering phase and in which every pure strategy pair fails the weighted test at the target. For every permitted choice of optimal solutions, the algorithm strictly fails all three tests in each of the first $N$ rounds. These are the program at the center, the test pairing the feedback with each pure column, and the reference program at the feedback strategy. In each such round, the best column at the center and the row feedback returned by the first program are both unique, and the dual slope equals one. In particular, one may take $N=T$. The dimensions of the game may grow with $N$.
+
+Fix the time parameters of Theorem~\ref{thm:upper}. Let $s_{\rm stop}$ be the infimum of the rational targets $s\in[4/21,1/5)$ for which the algorithm stops within $T$ rounds on every input under every permitted choice of optimal solutions. The two theorems give
+\[
+                   s_c\le s_{\rm stop}\le\besttarget .
+\]
+The upper bound provides a target that the algorithm guarantees. The lower bound rules out the entire interval below $s_c$ in the specified range. This conclusion requires no monotonicity of the stopping property in $s$.
+
+\paragraph{How the upper bound is proved.}
+Fix the row strategy $q$ returned by the first program and optimize over all mixed column strategies to pair with it. If the second program succeeds, the algorithm can output an approximate equilibrium. If it fails, its dual weight determines a half-plane containing the payoff pair obtained by matching $q$ with any pure column. Thus fast and slow filters in the same round must respect a common weight.
+
+Cogentic's time-integral argument already substitutes the current best column $j$ into constraints from earlier rounds~\cite[Proposition~4.1]{cog}. We use those constraints to bound the dual slope in the current round. If an earlier center is close to the current one, playing $j$ at that earlier center incurs little column regret. Failure of the earlier program therefore forces its row feedback to earn a high payoff against $j$. The faster filters retain enough of these payoffs to tighten the upper bound on the current dual slope. Section~\ref{sec:feedback} proves both the common-weight constraint and this bound across rounds. Section~\ref{sec:reduction} averages the payoffs along the trajectory together with a variance term for the slopes. Failure in every round would then imply a condition on just three real variables, which we rule out by interval arithmetic.
+
+\paragraph{How the failure construction works.}
+Section~\ref{sec:finite-barrier} constructs payoffs that force round $t$ to select a designated column $J_t$ and return a designated row $U_t$. All rounds use the same payoff matrices, so changing one entry to enforce the current round can alter constraints in earlier and later rounds. We set the payoffs of the main columns according to the time lag. A calibration column makes two constraints tight in the first program, pinning down the next feedback strategy. The remaining columns and an extra row force the other two stopping tests to fail. Induction on the sequence of feedback strategies then gives the entire run required by Theorem~\ref{thm:forced-window}.
+
+\paragraph{Relation to previous guarantees.}
+Cogentic introduced the multiscale filters, the continuous approximation to their discrete trajectory, and the corresponding integral estimates~\cite{cog}. Keeping its original weights and adjusting the stopping threshold already gives $29999/150000=0.199993\ldots$ from the slack in those estimates (Appendix~\ref{sec:slackcontrol}). To go further, we use a separating weight shared by all columns for a given feedback strategy, relate payoffs to variance along the same slope profile, and apply past program constraints to the current best column.
+
+Dual strategies have appeared in several algorithms for approximate equilibria. Deligkas, Fasoulakis, and Markakis enlarge the set of candidate strategies in a stationary-point method~\cite{dfm}. Li and Li refine the strategy-mixing step~\cite{ll}. A preprint of Gondauri uses dual information from linear programs across rounds~\cite{gond}. Chen et al.\ give a $3\times3$ game in which even the best strategy pair on the two line segments spanned by a designated stationary point and its dual strategies has regret about $0.339321$~\cite[Theorem~1]{chen}. Our construction controls every program and every choice among optima from initialization to the end of the horizon. Both of our theorems concern worst-case behavior. The time horizon that proves the upper bound is a very large constant. Appendix~\ref{sec:postprocess} separately evaluates a single round of dual postprocessing on published benchmark games.

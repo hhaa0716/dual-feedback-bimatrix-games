@@ -1,0 +1,28 @@
+\paragraph{Corollary (the full observable payoff profile).}
+At each scale, average only the columns observed through the exit query. Put $Z_i=1-(1-p_i)^N$ and define
+\[
+ (\bar X_i,\bar Y_i)
+     =Z_i^{-1}\sum_{n=1}^{N}\pi_i(n-1)(X_n,Y_n).
+\]
+For the same family of games as in Section~\ref{sec:schedule}, we have $\bar X_i=1$ for every $i$ and
+\[
+  \frac1K\sum_{i=1}^{K}
+       \left|\bar Y_i-\lambda\mathbf1_{\{i\le m\}}\right|
+       <\varepsilon+\frac4K .
+\]
+Averaged over scales, the payoff pairs therefore approach a particular optimal profile, with $(1,\lambda)$ on the head and $(1,0)$ on the tail. For any nonnegative column-payoff sequence shared by all scales over the same finite observation window, the left-hand side is at least $\lambda/(64K)$. Its optimal order is thus $K^{-1}$. The maximum absolute error over individual cells is at least $\lambda/65$.
+
+\textit{Proof.} First we show that the exit query satisfies $N>K n_+$. Let $b_0=\lceil\log_{64}K\rceil$. For $K\ge6000$, we have $b_0+2\le K/1000$. Indeed, for $j=\lfloor K/2000\rfloor\ge3$ we have $K<2000(j+1)\le64^j$. At query $K n_+$, the sum $\sum_i[1-(1-p_i)^{K n_+}]$ is at most $m+b_0+1+65/4032$. Bound the first $m+b_0+1$ terms by one each, and sum the geometric bounds $K n_+p_i$ for the remaining terms. Also,
+$K n_+/D\le2^{38}K64^{m-K}<10^{-6}/K$.
+Consequently $w$ stays below $.501$ for as long as the algorithm runs through this query. The linear programming certificates force every such round to fail.
+
+Both observed columns $H,T$ give the first feedback strategy a row payoff of one. For a head scale $i=m-k$, conditioning the geometric lag on $d<N$ can only decrease the probability that $d\ge n_-$. The column-payoff error in that cell is therefore at most $\varepsilon+\min\{1,128\,64^{-k}\}$. For a tail scale $i=m+1+k$, the inequality $(1-p_i)^{-N}\ge1+Np_i$ gives $Z_i\ge Np_i/(1+Np_i)$. Hence
+\[
+ \bar Y_i\le n_+p_i/Z_i\le n_+p_i+n_+/N
+       \le65\,64^{-(1+k)}+1/K .
+\]
+After removing the $\varepsilon$ term in each head cell, the remaining head errors sum to at most $2+128/(64\cdot63)$. The tail errors sum to at most $65/63+1/3$, so the two bounds total less than four.
+
+For the two cells on either side of the boundary, $\pi_{m+1}(d)\ge\pi_m(d)/64$ and $Z_{m+1}\le Z_m$. Nonnegativity of the column payoffs now gives $\bar Y_{m+1}\ge\bar Y_m/64$. The errors in these two cells sum to at least
+$|\bar Y_m-\lambda|+\bar Y_m/64\ge\lambda/64$.
+If the maximum cell error is $e$, then $e\ge(\lambda-e)/64$. These inequalities give the two lower bounds.\hfill$\square$

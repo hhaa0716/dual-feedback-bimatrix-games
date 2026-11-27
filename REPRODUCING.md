@@ -1,6 +1,6 @@
 # 复现指南
 
-在仓库根目录执行命令。文件之间使用相对路径，下载 GitHub 的源码 ZIP 时请先解压整个目录。论文入口为 [paper.pdf](paper.pdf)，LaTeX 入口为 [paper/paper.tex](paper/paper.tex)。
+在仓库根目录执行命令。文件之间使用相对路径，下载 GitHub 的源码 ZIP 时请先解压整个目录。[中文 PDF](paper.pdf) · [中文 LaTeX 源码](paper/paper.tex) · [English PDF](paper-en.pdf) · [English LaTeX source](paper-en/paper.tex)
 
 重新排版或重建前，在新解压的目录中核对原始发布文件的 SHA-256。脚本逐文件对照随包清单，可在 Windows、macOS 和 Linux 上运行。
 
@@ -8,7 +8,17 @@
 python scripts/check_manifest.py
 ```
 
-## 重新排版
+## English edition
+
+To rebuild the English paper, run the following command from the root of a full checkout or an extracted source archive. It requires Python 3.10 or later and a TeX installation with XeLaTeX, PGF/TikZ, and the packages listed in the preamble. The script runs XeLaTeX until cross-references stabilize and writes `paper-en.pdf` in the repository root. [English preamble and source](paper-en/paper.tex)
+
+```sh
+python scripts/build.py --lang en
+```
+
+Both editions use the same proofs and computational certificates. Run `python verify.py` for the quick checks, or inspect the statement of the all-input guarantee directly. [Lean theorem](optional-native/MainTheorem.lean)
+
+## 中文版排版
 
 ```sh
 python scripts/build.py

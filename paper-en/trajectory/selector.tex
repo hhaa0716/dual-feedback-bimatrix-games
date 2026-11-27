@@ -1,0 +1,39 @@
+\subsection{The exact loss when all scales share the future column}\label{sec:selector-overlap}
+Section~\ref{sec:gate} allows each scale to choose its own payoff pair. In an actual run, fix the feedback $q$ at an earlier time. At any later time, the selected column $j$ is the same for all scales. The scales can give this time different weights, but they all read the same pair $q^\top Re_j,q^\top Ce_j$ from the payoff matrices. We impose this single constraint and compute its effect on the optimal scale weights from Section~\ref{sec:gate}.
+
+Fix the dual slope at one, take $\rho=1/4$, and let $g$ be the weight from Theorem~\ref{thm:opt-scale}. Divide $[0,1]$ into $K$ equal cells $I_i$, where $K$ is a multiple of three, and put $m_0=2K/3$. On each head cell let $h_i=\int_{I_i} A_g=\int_{I_i} B_g$. On each tail cell let $\ell_i=-\int_{I_i} B_g$. Each group has total mass $1/4$, and the row coefficient on every tail cell is zero. Let $0<p_1<1$ and $p_i=p_1/64^{i-1}$. A single unrounded linear update contributes to the state $d+1$ steps later with coefficient
+\[
+ \pi_i(d)=p_i(1-p_i)^d,\qquad d=0,1,\ldots .
+\]
+The algorithm uses $p_i=h\alpha_i$. Suppose that all scales use the same payoff pair $(X_d,Y_d)$ at lag $d$. Define
+\[
+ H(d)=\sum_{i\le m_0}h_i\pi_i(d),\quad L(d)=\sum_{i>m_0}\ell_i\pi_i(d),
+ \qquad
+ J=\sum_{d\ge0}\{H(d)X_d+[H(d)-L(d)]Y_d\}.
+\]
+Averaging a single sequence of selected columns with the geometric kernels gives precisely this linear payoff term for the weight $g$ in Section~\ref{sec:gate}. If the sequence ends at the stopping time, extending the payoff pairs by zero gives the same upper bound for the unnormalized finite sum.
+
+\paragraph{Proposition (optimal value with a shared column sequence).}
+Let $\lambda=1-s/(1-s)$ and $0<s\le1/5$. Under the constraints of Section~\ref{sec:gate}, choose a single $\eta$, then choose $(X_d,Y_d)\in P_\eta$ freely for each lag. With $\Omega_K=\sum_{d\ge0}\min\{H(d),L(d)\}$, we have
+\[
+ \max J=\frac{1+\lambda}{4}-\lambda\Omega_K,\qquad
+ \frac{9}{512K^2}\ \le\ \Omega_K\ <\ \frac{1}{K^2}.
+\]
+There is an optimal sequence with just one switch. The maximum includes the choice of $\eta$. The closed half-planes of the reference test in Section~\ref{sec:alg} give the same maximum.
+
+\textit{Proof.} Both tests imply $0\le X,Y\le1$ and $X+Y\le1+\lambda$. The reference test uses $b=s(1-r)/(1-s)$, so $b/(1-r)=1-\lambda$. When $H\ge L$, the linear payoff equals $LX+(H-L)(X+Y)$ and is at most $H+\lambda(H-L)$. When $H<L$, it is at most $H$. These bounds are attained by $(1,\lambda)$ and $(1,0)$, respectively. Both points lie in the closed half-plane for the original weight $\eta=1-s$, and both lie in the closed half-plane for the reference weight $\eta=1-r$. Summing and using $\sum H=1/4$ gives the formula. Each $p_i$ in the head exceeds every $p_j$ in the tail, so $H(d+1)/H(d)<L(d+1)/L(d)$. Also $H(0)>L(0)$ and $H(d)/L(d)\to0$, which proves the one-switch claim. For an actual failed test the relevant inequalities are strict. The optimizer on the closed set provides an upper bound in that setting.
+
+The two cells adjacent to the boundary have $h_{m_0}=9/(16K^2)$ and $\ell_{m_0+1}\ge9/(8K^2)$. The latter follows because the tail density satisfies $g(2/3)=3/4$ and $9/4\le g'\le18$ on $[2/3,1]$, with a right derivative at the left endpoint. Since $\pi_{m_0+1}(d)\ge\pi_{m_0}(d)/64$, these two cells give simultaneous lower bounds on $H(d)$ and $L(d)$. Summation gives the stated lower bound on $\Omega_K$.
+
+For the upper bound, take the explicit switching time $D=\lceil1/p_{m_0}\rceil$. Bound $\Omega_K$ by the tail mass before $D$ plus the head mass from $D$ onward. Counting outward from the boundary, starting at $j=0$, the masses satisfy
+\[
+ h_{m_0-j}=\frac{9(2j+1)}{16K^2},\qquad
+ \ell_{m_0+1+j}\le\frac{9(2j+1)}{K^2}.
+\]
+For the head cell, the probability of $d\ge D$ is at most $e^{-64^j}\le64^{-j}$. For the tail cell, the probability of $d<D$ is at most $Dp_{m_0+1+j}\le2/64^{j+1}$. Using $\sum_{j\ge0}(2j+1)64^{-j}=(1+1/64)/(1-1/64)^2$ gives
+\[
+ K^2\Omega_K\le(9/16+18/64)\frac{1+1/64}{(1-1/64)^2}<1 .
+ \hfill\square
+\]
+
+Separate choices at each scale achieve $(1+\lambda)/4$. Requiring a shared future column costs $\lambda\Omega_K$, even if the selected column can switch arbitrarily. For $K=3\cdot2^{56}$ this loss is less than $2.2\cdot10^{-35}$. The exact formula holds at constant slope and with the optimal scale weights fixed. Appendix~\ref{sec:group-main} groups identical columns in the integral for variable slopes. The numerical proof of Theorem~\ref{thm:upper} uses the cross-round bound on the original slope from Section~\ref{sec:round-slope}.

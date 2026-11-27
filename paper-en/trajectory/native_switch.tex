@@ -1,0 +1,35 @@
+\subsection{Switching columns along a single trajectory}\label{sec:native-switch}
+A single game can contain two payoff points even when the filter never selects both of them. We now exhibit a switch under the original step size and rounding rule, with unique optimal feedback at every step of the switch. We use the tail support point $(1,0)$ for the optimal scale weight of Section~\ref{sec:gate}. The coefficient of the row payoff on the tail is zero, so every point in the polygon with column payoff zero maximizes the tail integral.
+
+\paragraph{Proposition (two future queries select different support points).}
+Use the parameters of Section~\ref{sec:alg}. Set $s=19853/100000$, $\delta=s/(1-s)$, take any rational $0<\theta\le 2^{-120}$, and put $Y=1-\delta-\theta$. With columns ordered as $H,T,B,L$, define
+\[
+ R=\begin{pmatrix}
+ 1/2&1/2&2/5&2/5\\
+ 1-\theta&1&0&\delta\\
+ 1&1-\theta&0&\delta\\
+ 1&1&1&0
+ \end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ 1-4\theta&1&0&1/10+\delta\\
+ Y&0&1&0\\
+ 0&Y&1&0\\
+ 0&0&0&0
+ \end{pmatrix}.
+\]
+The unique column best responses to the first three anchored queries are $T,H,T$, respectively. The corresponding row feedback strategies from the first LP are uniquely determined as $e_2,e_3,e_2$. All tests fail in each of the three rounds, and the dual slope in the first round is one. The two columns selected by the future queries thus give payoff pairs $(1-\theta,Y)$ and $(1,0)$, respectively, when evaluated at the same initial feedback $q_0=e_2$. As $\theta\downarrow0$, these observations converge to a head and a tail support point for the optimal scale weight.
+
+\paragraph{Proof.}
+Column $L$ forces the unique row security strategy $e_1$, with security value $2/5$, and the fourth row makes the column security value zero. Thus $e_1$ is the initial anchored query. To analyze the first LP at an anchored query $x$, let $j$ be its best column. Take $q=e_2$ if $j=T$ and $q=e_3$ if $j=H$. Write $G_k=(q-x)^\top R e_k$, $D_k=x^\top C(e_j-e_k)$, and set
+\[
+ a=\frac{G_j-G_L}{D_L},\qquad t=\frac{D_L-G_L}{D_L+G_j-G_L}.
+\]
+Suppose $x_1\ge 999/1000$ and $j$ beats the other column among $H,T$ by at least $3\theta$. Then $0.99<a<1.01$ and $0.6<t<0.65$. Indeed, $G_j$ is within $0.001$ of $1/2$, $G_L$ is within $0.001$ of $\delta-2/5$, and $D_L$ is within $0.002$ of $0.9-\delta$. The expression $G_k+aD_k$ equals $G_j$ on both $j$ and $L$. On $B$ it is at least $-0.401+0.99\cdot0.998>G_j$. For the other column among $H,T$, the loss in row payoff gain relative to $j$ is at most $1.001\theta$, whereas $aD_k>2.97\theta$.
+
+Against the primal column strategy $t e_j+(1-t)e_L$, both regrets equal $G_j/(1+a)>s$. Its unique row best response is $q$. On $j,L$, this row earns $1,\delta$, respectively. The other candidate row loses $\theta$ on $j$, the fourth row loses $\delta$ on $L$, and the first row earns at most $1/2$. Complementary slackness therefore forces every optimal dual solution to return row feedback $q$. Since $t$ and $1-t$ are both positive, equality on the two columns uniquely fixes the dual slope as well. Substitution of $x=e_1,j=T$ gives $a=1$.
+
+For either feedback, direct substitution shows that all four pure-column tests fail. For example, on the column among $H,T$ that gives the larger column payoff at $q$, the column regret is $\delta+\theta$. Its weight $1-s$ alone makes the test value exceed $s$. Dual row $e_4$ with weight $1-r$ certifies failure of the second LP. On every column, the separating expression $r(e_4-q)^\top R e_k+(1-r)(1-q^\top C e_k)$ strictly exceeds $b=(1-r)\delta$. On $B,L$ it equals $r$ and $1-r-r\delta$, respectively.
+
+It remains to verify the order of the three queries. Let $p_i=h\alpha_i$ and $c=3/(4K)$. The prescribed parameters give $\mu/41<h<\mu/40$ and $1/D<2^{-200}$. After each of the first two updates, the first coordinate of the anchored query exceeds $0.999$. In this range, both $H$ and $T$ beat $B,L$, and the column payoff of $T$ minus that of $H$ is $4\theta x_1+Y(x_3-x_2)$. Initially $T$ wins by $4\theta$. The first update uses $e_2$. The coordinatewise rounding bound gives $x_2-x_3\ge c\sum_i p_i-2/D$. Since $Y(ch-2/D)>7\theta$, column $H$ now beats $T$ by at least $3\theta$. The second update uses $e_3$. Before rounding, the mass retained in the second coordinate is $c\sum_i p_i(1-p_i)$, and the mass in the third coordinate reaches $c\sum_i p_i$. Accounting for both rounding steps gives $x_3-x_2\ge c\sum_i p_i^2-4/D>0$, so $T$ again beats $H$ by at least $3\theta$. This establishes the claimed first three rounds of the algorithm.\hfill$\square$
+
+This family realizes two observations at distinct times on an actual run. Each scale averages over many future times, so these two observations alone do not establish that the full scale integral approaches its supremum.

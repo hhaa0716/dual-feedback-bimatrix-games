@@ -1,0 +1,120 @@
+\section{From one-round payoff sets to sequences of best responses}\label{sec:realtrajectory}
+Fix an earlier row feedback $q$. At every later time, the payoff matrices determine the payoff of each column against $q$, the current center determines which columns are best responses, and the filter branches determine how much weight the selected column receives in the integral.
+The constant-slope relaxation allows each scale to choose its own payoff pair.
+To measure the effect of this relaxation, we first characterize the payoffs attainable in a single round.
+We then compute the exact loss from requiring all scales to use the same sequence of future columns. Finally, we bound the additional loss from repeated columns when averaging over many past feedbacks in a window.
+
+\subsection{Payoffs on a single game and the columns selected in a run}
+\auxresult{thm:polygon}{Exact realization of the first-round payoff set}
+Set $p=19853/100000$, $r=1/5$, and $b=(1-r)p/(1-p)$. For every rational weight $\eta\in[r,1-r]$ and rational $b<\beta<r$, there is a rational $3\times5$ game in which all tests fail strictly in the actual first round.
+The first LP returns a unique row feedback $q$ and has slope one. The second LP has unique weight $\eta$.
+The convex hull of the payoff pairs of the five pure columns against $q$ is exactly
+\[
+ P_{\eta,\beta}=\{(X,Y)\in[0,1]^2:(1-\eta)X+\eta Y\le1-\beta\}.
+\]
+As rational $\beta$ approaches $b$ from above, the games retain size $3\times5$.
+The support values of their pentagons converge simultaneously in all directions to those of the intersection of the payoff square and the half-plane in Section~\ref{sec:reduction}.
+Each pure column realizes a vertex and constrains the optima of the LPs. Five is the minimum number of columns for an exact realization (Appendix~\ref{sec:static-realization}).
+Thus the payoffs against $q$ and the common separating weight alone cannot yield a uniformly smaller payoff set.
+
+\paragraph{Which columns become best responses?}
+At the actual first-round feedback of a $3\times3$ game, the table contains both a head column with payoff pair $(1,1-\delta-\varepsilon)$ and a tail column with payoff pair $(\delta,0)$, where $\delta=p/(1-p)$.
+Letting $\varepsilon\downarrow0$ gives the two payoff pairs from Appendix~\ref{sec:gate}.
+The security strategy used as an anchor keeps at least $1/4$ of the mass on the first row at all later queries, so the column player strictly prefers the head column throughout the reachable region.
+With the optimal scale weights of Theorem~\ref{thm:opt-scale}, allowing independent choices between these two columns increases the payoff by $(1-\delta-\varepsilon)/4$ over that obtained using only the actual best column (Appendix~\ref{sec:exampletrajectory}).
+
+An actual run can also visit both endpoints in succession. In a $4\times4$ example, the unique column best responses at the first three queries are $T,H,T$. The unique row feedbacks of the first LP are $e_2,e_3,e_2$, respectively, and all three rounds fail strictly. The last two of these columns give payoffs against the initial feedback arbitrarily close to $(1,1-\delta)$ and $(1,0)$, respectively (Appendix~\ref{sec:native-switch}). These two observations fix the order of the columns. Their contribution at each scale also depends on the time of the switch.
+
+\subsection{Payoff lost by one feedback across all scales}
+Fix an earlier feedback $q$. If $j$ is the best column selected at step $d+1$ after that feedback, all scales observe the same pair $(q^\top Re_j,q^\top Ce_j)$, with different weights. Write $\pi_i(d)=p_i(1-p_i)^d$ for the weight of lag $d$ on branch $i$, where $0<p_1<1$ and $p_{i+1}=p_i/64$.
+To study the dependence on the number of scales, take $K$ to be a positive multiple of three so that the boundary at $2K/3$ falls between cells. Numerical examples below use the baseline parameters of Section~\ref{sec:alg}, with $K=3\cdot2^{56}$. For now, each lag may select any column, provided all scales use that column at that lag.
+
+\auxresult{thm:overlap}{The cost of a common column sequence}
+Fix slope one, anchor weight $1/4$, and the optimal scale weights of Theorem~\ref{thm:opt-scale}. The coefficients of the row and column payoffs are equal on the head. On the tail, the row coefficient is zero and the column coefficient is negative.
+Weight the positive head coefficients by their respective lag distributions $\pi_i$ and sum them to obtain the nonnegative sequence $H$. Applying the same operation to the absolute values of the tail column coefficients gives a sequence $L$. Both have total mass $1/4$.
+Let $\lambda=1-s/(1-s)$. Requiring a common column sequence reduces the maximum linear payoff attainable by independent choices at each scale by exactly
+\[
+       \lambda\Omega_K,\qquad
+       \Omega_K=\sum_{d\ge0}\min\{H(d),L(d)\},\qquad
+       \frac{9}{512K^2}\le\Omega_K<\frac1{K^2}.
+\]
+The head decays faster than the tail, so $H/L$ decreases strictly with the lag.
+Choosing $(1,\lambda)$ when $H(d)\ge L(d)$ and $(1,0)$ when $H(d)<L(d)$ attains the maximum. This calculation allows a free choice of the endpoints and switching time.
+An actual run must induce a change of best response near the prescribed time to approach this payoff (Appendix~\ref{sec:selector-overlap}).
+
+After imposing a common sequence, one may optimize again over all normalized nonnegative scale weights and anchor weights. Let $E_K(s)$ be the optimal margin in this problem. Appendix~\ref{sec:column-details} gives
+\[
+ \lambda\Omega_K\le D_s^\star-E_K(s)\le\frac{23}{14K}.
+\]
+Consequently, the original critical value $s_c=(2-\sqrt2)/3$ can move down by at most $23/(35K)$. With the baseline $K=3\cdot2^{56}$, this width is below $3.1\times10^{-18}$.
+Thus in the constant-slope model, requiring a common future column sequence yields little additional margin even after reoptimizing the scale weights.
+
+\auxresult{thm:local-witness}{Approximating the integral in an actual run}
+Take $s=s_\star$, $3\mid K$, and $K\ge6000$. Choose $S,T,h,D$ as functions of $K$ according to the baseline formulas of Section~\ref{sec:alg}, with $S=2^{30}64^{K-1}$ and $\mu=2^{-24}$.
+There exist a deterministic rule, fixed in advance, for selecting an optimal basic solution, and a family of rational $4\times6$ games for which the first LP has dual slope one in every round up to and including the exit round.
+Fix the first feedback $q_0$. Let $U_{\rm run}$ be its score against the future best columns, with the head and tail weights defined above and zero contributions after exit. The optimum under independent choices at each scale is $U_*=(1+\lambda)/4$, and
+\[
+       \frac{9\lambda}{512K^2}\le U_*-U_{\rm run}<\frac{201}{K^2}.
+\]
+The lower bound follows from Theorem~\ref{thm:overlap}. For the upper bound, the construction moves the fast branches toward a new row strategy while the slow branches retain the initial strategy. The best column switches near the characteristic time of the branch at the boundary between head and tail.
+Before the switch, the payoff against the first feedback stays close to $(1,\lambda)$. Afterwards it is $(1,0)$. The branches weight the switching time differently, giving an actual loss of the same order as the lower bound of Theorem~\ref{thm:overlap}. Appendix~\ref{sec:schedule} gives the matrices, tie-breaking rule, and actual exit time.
+
+\begin{center}\small
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->,color=ink] (0,0)--(10.1,0);
+\draw[very thick,color=teal] (.28,.06)--(5.05,.06);
+\draw[very thick,color=ink!60] (5.05,.06)--(9.45,.06);
+\foreach \x in {.28,5.05,9.45}{\draw (\x,-.09)--(\x,.12);}
+\node[above,color=teal] at (2.6,.14) {Best column $H$: $(1,\lambda-\varepsilon)$};
+\node[above] at (7.2,.14) {Best column $T$: $(1,0)$};
+\node[below,anchor=north west] at (0,-.12) {Fix feedback $q_0$};
+\node[below,align=center] at (5.05,-.12) {Switch near the boundary\\branch's characteristic time};
+\node[below,anchor=north east] at (9.8,-.12) {First LP exits};
+\end{tikzpicture}
+\captionof{figure}{Order of best responses in a single $4\times6$ game. The fast and slow branches assign different weights to the same history.}
+\end{center}
+
+\paragraph{Giving the third row priority in the same game.}
+In Theorem~\ref{thm:local-witness}, the initial query gives priority to feedback $e_2$ among optima and later queries give priority to $e_3$. Now give priority to $e_3$ from the first round onward, resolving all remaining ties in a fixed lexicographic order.
+The optimality certificate in Appendix~\ref{sec:schedule-proof} applies to centers $x=(1-w,0,w,0)$, $0\le w\le0.511$. Throughout this range $e_3$ yields an optimal basic solution, and the only possible best columns are $H,T$. Updating toward $e_3$ and rounding preserve the two zero coordinates.
+The same certificate gives exit at the first LP whenever $w\ge0.510$. The single-step increment in $w$ is less than $0.001$, so the range covers the entire run.
+The first feedback is now $q_0=e_3$, whose payoffs against $H,T$ are $(1,0.50)$ and $(1,0.56)$, respectively. The total head weight is $1/4$, so at most this much has been used at exit. The column payoffs subtracted on the tail are nonnegative. It follows that
+\[
+ U_*-U_{\rm run}\ \ge\ (1+\lambda)/4-1.56/4
+        =(\lambda-0.56)/4>0.048073 .
+\]
+Thus another admissible tie-breaking rule gives a gap bounded away from zero for the initial feedback. The $O(K^{-2})$ approximation of Theorem~\ref{thm:local-witness} depends on its specified rule.
+
+We can also compare the two payoff coordinates directly. On each branch, renormalize the geometric weights of the columns observed before exit to obtain $(\widehat X_i,\widehat Y_i)$.
+The target profile equals $(1,\lambda)$ on the first $2K/3$ cells and $(1,0)$ on the remaining cells. For the preceding construction of Theorem~\ref{thm:local-witness}, the $\ell^1$ error averaged over scales is at most $\varepsilon+4/K$, with $0<\varepsilon\le K^{-2}$. For every trajectory with a common sequence of future columns, this average error is at least $\lambda/(64K)$ and the largest single-cell error is at least $\lambda/65$.
+The mean error can therefore vanish even though the two cells adjacent to the boundary cannot both have arbitrarily small errors. Appendix~\ref{sec:profile-metric} gives the calculation without padding the trajectory with zeros.
+
+\subsection{Loss from repeated best columns in a window}
+The preceding approximation fixes the first feedback $q_0$. Consider $N$ consecutive rounds of an actual run. Score the feedback from each time against the later selected columns and average over these starting times.
+Let $J_t$ be the selected best column at round $t$ and let $\nu_j$ denote the frequency of column $j$ in the window. If a fast and a slow lag read the same column $j$, they receive the same payoff pair $(X,Y)$ from that feedback. The fast branch seeks $X+Y=1+\lambda$, and the slow branch seeks $Y=0$.
+Their two shortfalls sum to $1+\lambda-X\ge\lambda$. A lower bound on the probability of both lags reading the same column therefore bounds the mean score from above.
+
+\auxresult{thm:reuse}{The cost of reusing a best column}
+Suppose that in every round of the window the feedback fails the test against each pure column. Use the actual payoffs in the constant-slope linear expression of Theorem~\ref{thm:overlap}, and average over starting times in the window. Let $S_N$ denote the result, with terms outside the window set to zero. Then
+\[
+ S_N\le\frac{1+\lambda}{4}-\frac{\lambda}{4}\sum_j\nu_j^2
+       +\frac14\min\!\left\{1,\frac{64}{7KNp_K}\right\}.
+\]
+The proof uses a property of geometric lags. Extend the column labels periodically from the window, choose a starting time uniformly, and sample the fast and slow lags independently from that same time.
+The probability that they read the same label is at least $\sum_j\nu_j^2$. In the discrete Fourier expansion of each label indicator, the zero frequencies give this sum, and the real contribution of each remaining frequency is nonnegative. Accounting for lags outside the actual window gives the bound above.
+Appendix~\ref{sec:column-collision} proves this result and a variant that groups columns with similar payoffs.
+
+For a numerical consequence, take $K=3\cdot2^{56}$ and $s=s_\star$. If a failed window satisfies the preceding hypotheses with $Np_K\ge1000$ and $S_N\ge(1+\lambda)/4-10^{-3}$, it must include at least
+\[
+ \left\lceil\frac{\lambda}{4\cdot10^{-3}+64/(7K\cdot1000)}\right\rceil=189
+\]
+distinct best columns, since $\sum_j\nu_j^2\ge1/|\{j:\nu_j>0\}|$. This count applies to either head endpoint and to alternation between them. It controls the average payoff $S_N$. A run may exit before the window is long enough to meet the hypothesis.
+
+\paragraph{Windows with slope close to one.}
+Section~\ref{sec:round-slope} uses earlier LPs to bound the current slope. The same constraints apply directly to the row payoff.
+Let $j_t$ be a best column at the query $x_t$. For $v<t$, the first LP at $v$ gives a separating inequality for $j_t$, and the column regret of $j_t$ at $x_v$ is at most $2\,\mathrm{TV}(x_t,x_v)$. We bound this distance using the update rates of the branches and sum with their lag weights.
+
+In a window of $N$ consecutive rounds before exit in the baseline algorithm, let $c_v$ be the original dual slope and $i_0=2K/3$ the last head branch.
+If $Np_{i_0}\ge1000$ and $N^{-1}\sum_v|c_v-1|\le10^{-3}$, the head cannot stay at the low-row-payoff endpoint $(\lambda,1)$ throughout the window.
+At $s=p$, fix each past feedback in turn. For each branch take the lag-weighted average of the row payoff against future best columns, then take its absolute deviation from the target. The resulting head deviation, normalized by the window length and by the total number $K$ of branches, still exceeds $0.00096$.
+Appendix~\ref{sec:trajectory-causal} gives the precise definition and proof, including rounding and window endpoints. The bound allows cancellations among future columns in each weighted average and places no restrictions on the tail.

@@ -1,0 +1,73 @@
+\section{Variance and separation for a common head profile}\label{sec:joint-head}
+We apply the bounds of Section~\ref{sec:reduction} and Appendix~\ref{sec:cubedata} at
+$s=4963/25000=0.198520$. We use the baseline algorithm, its two LPs, grid, and filter horizon from Section~\ref{sec:alg}, with $s$ setting the weight of the first LP and all exit thresholds. The constant-slope variational problem in Appendix~\ref{sec:gate} has its own threshold.
+
+\paragraph{Coupling the coefficients through the profile.}
+Fix a feedback time. Write $L=2/3$, $H=9f/8$, and $m=3f/4$. Let $c$ be the slope profile on the head scales and set
+$u=L^{-1}\int_0^L c$ and $I=\int_0^L(c-u)^2$. The two coefficients in the support function satisfy
+\[
+ a(\xi)=m-H\xi,\qquad t(\xi)=D_0-H\int_0^\xi c,\qquad
+ D_0=3(v+fu)/8,\quad D_L=3(v-fu)/8 .
+\]
+Since $1/4\le c\le4$, the function $t$ is strictly decreasing. Using $\int_0^L(c-u)=0$ and applying Cauchy--Schwarz to $c-u$ and $\mathbf1_{[0,\xi]}-\xi/L$ gives
+\begin{equation}\label{eq:headcoupled}
+ \left|a(\xi)-\frac{t(\xi)-D_L}{u}\right|
+ \le\frac{H}{u}\sqrt{\xi(1-\xi/L) I}
+ \le\frac{H}{u}\sqrt{I/6}.
+\end{equation}
+We also need the integrated discrepancy $N=\int_0^L c\,|a-t_+|$. Substituting $dt=-Hc\,d\xi$ gives
+$\int c\,t_+=[D_0^2-(D_L)_+^2]/(2H)$, and $\int c\,a=fu/4-H\int(c-u)(\xi-L/2)$.
+Thus
+\begin{equation}\label{eq:headmass}
+ N\ge\left(Z-f\sqrt{I/32}\right)_+,\qquad
+ Z=\left|\frac{4}{9f}\bigl[D_0^2-(D_L)_+^2\bigr]-\frac{fu}{4}\right|.
+\end{equation}
+Here $H^2\int_0^L(\xi-L/2)^2\,d\xi=f^2/32$.
+Equation~\eqref{eq:headcoupled} constrains the relative position of the coefficients at each scale. Equation~\eqref{eq:headmass} bounds their integrated absolute discrepancy after taking the positive part of $t$.
+
+\paragraph{Binning the variance.}
+Partition the range of $I$ into six closed intervals with endpoints $0,1/256,1/128,1/64,1/32,1/16,+\infty$.
+Since $(c-1/4)(4-c)\ge0$, we have $I\le L(u-1/4)(4-u)$. Intersect each bin with $[0,L(u-1/4)(4-u)]$ and discard any empty intersections. Write $[d,e]$ for a surviving interval.
+Set $P_{\rm h}=3f(r-B)/4$ and $\theta=\min\{1/2,4(z-3/4)_+\}$.
+In the variance estimate of Section~\ref{sec:reduction}, retain
+$E_0=5f(1-\theta)^2/1536$. When $z\le3/4$ and $u+v\le2$, we may take the smaller of this expression and
+$\tfrac5{162}((u+v)/2-1/4)_+^3$. This follows from
+$|(g_H-\theta(1/3-\xi))'|\le1-\theta$ and the existing estimate on the lower interval.
+Set $E_{\rm h}=E_0/(1-5B)$. Given $I\ge d$, completing the square on the head gives
+\[
+ (9f/32)\sqrt{IW_2}-P_{\rm h} I
+ \le E_{\rm h}-C_d,\qquad
+ C_d=\left(\sqrt{P_{\rm h}d}-\sqrt{E_{\rm h}}\right)_+^2 .
+\]
+Indeed, the left-hand side is at most $2\sqrt{E_{\rm h}P_{\rm h}I}-P_{\rm h}I$.
+
+For panel $i$ of Appendix~\ref{sec:cubedata}, write $l=i/32$ and $h=(i+1)/32$.
+By~\eqref{eq:headcoupled}, we may intersect the panel's interval $[a_i^-,a_i^+]$ with
+\[
+ [\,ml-H\sqrt{e/6}/u,\;mh+H\sqrt{e/6}/u\,].
+\]
+Recompute $e_i,q_i,H_-,H_+$ from the original formulas on the resulting intervals. Let
+$N_e=(2u/96)\sum_i\max(e_i,q_i)$ and $J_e=(2u/96)\min(H_-,H_+)$.
+The panel measure in the $t$ coordinate is $c\,d\xi=-dt/H$, which gives $N_e\le N$.
+For this bin one may therefore subtract
+\[
+ C_d+(1-\kappa)\max\{N_e,(Z-f\sqrt{e/32})_+\}+\kappa b J_e
+\]
+from the three-variable upper envelope. Take the minimum over the nonempty bins. The three contributions in a bin come from a single profile whose head variance satisfies $d\le I\le e$. The interval computation can skip binning whenever the direct box bound or the original panel correction already certifies the box.
+
+\paragraph{Parameters and verification.}
+Keep all nonconstant terms of $f$, $P$, and $Q$. Change the constant term of $Q$ from $0.0168372$ to $0.0166372$ and use $\gamma=0.16499$ for strong concavity on the tail. The other changes follow from the target $s$. In particular,
+\[
+ A=\frac{526022324571}{197245171360000},\qquad
+ B=\frac{397480624571}{246556464200000}.
+\]
+The new curvature supremum is $-1017039693588701/3081955802500000<-2\gamma$.
+The rational upper bound on the finite-horizon error is below $9.083651\cdot10^{-6}$.
+The fixed-point computation covers $[1/4,4]^3$ with $81\,765$ closed leaf boxes. The largest upper endpoint is $-10995483/2^{40}$.
+The binary64 computation gives a largest upper endpoint below $-1.0000682\cdot10^{-5}$ on its $69\,934$ closed leaf boxes.
+Both certify the target upper bound $-10^{-5}$.
+The fixed-point code verifies square-root endpoints by integer comparisons of squares. The binary64 code rounds square roots and the four arithmetic operations outward.
+In~\eqref{eq:failure-criterion} we have $E_{\rm init}=0$. The strict margin rules out a failed trajectory for every input, so the baseline horizon suffices to guarantee $0.198520$.
+Appendix~\ref{sec:cross-bound} adds the cross-round slope bound on the longer horizon and gives a new cover for the target of Theorem~\ref{thm:upper}.
+
+At $(z,u,v)=(1.51,1.53,1.38)$, keep the parameters and horizon of this appendix. Using the separate head estimates of Appendix~\ref{sec:cubedata} gives approximately $+5.74908\cdot10^{-5}$ for the criterion function plus the time error. Using the joint estimate above brings the same quantity below $-0.0015724$. Rational arithmetic verifies both signs.

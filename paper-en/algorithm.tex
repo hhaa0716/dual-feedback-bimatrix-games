@@ -1,0 +1,108 @@
+\section{A filter algorithm with two linear programs}\label{sec:alg}
+Given a row strategy $x$, we seek a column strategy that can be paired with it. A single linear program either finds such a strategy or yields a row strategy that will guide subsequent updates.
+
+\subsection{A weighted test at a fixed row strategy}
+For $0<p\le1/2$, define
+\[
+ \Psi_p(a,b)=(1-p)\max(a,b)+p\min(a,b),\qquad
+ V_p(x)=\min_{y\in\Delta_n}\Psi_p(f_1(x,y),f_2(x,y)).
+\]
+Fix $x$ and write $d_{ij}=(e_i-x)^\top R e_j$ and $c_j=\max_\ell x^\top C e_\ell-x^\top C e_j$. Form a zero-sum game with rows indexed by $(i,\lambda)$, columns indexed by $j$, and entries
+\[
+ B_{i\lambda,j}=(1-\lambda)d_{ij}+\lambda c_j,\qquad \lambda\in\{p,1-p\}.
+\]
+Against any $y$, the maximum payoff over the rows is exactly $\Psi_p(f_1,f_2)$. The value of the game is therefore $V_p(x)$, and an optimal column strategy gives a primal solution to the test. From any optimal dual solution $\pi$, define
+\[
+ \bar\lambda=\sum_{i,\lambda}\lambda\pi_{i\lambda},\qquad
+ q_i=\frac{\sum_\lambda(1-\lambda)\pi_{i\lambda}}{1-\bar\lambda}.
+\]
+Dual feasibility gives $(1-\bar\lambda)(q-x)^\top R e_j+\bar\lambda c_j\ge V_p(x)$ simultaneously for all $j$. Thus a single program yields a feedback strategy $q$ and a weight $\bar\lambda$ that apply to every column.
+
+If $\Psi_s(f_1,f_2)\le s$, we can construct an $s$-approximate equilibrium. For example, if $f_1>s$, then $f_2<f_1$ and $(1-s)f_1+s f_2\le s$. Mix the row strategy with a best response, assigning the best response probability $1-s/f_1$. Row regret falls to $s$, and the new column regret is at most $(s/f_1)f_2+1-s/f_1\le s$. The symmetric construction applies when column regret exceeds $s$~\cite[Lemma 2.3(a)]{cog}.
+
+\subsection{Initialization, stopping tests, and updates}
+The algorithm takes a target accuracy $4/21\le s<1/5$. To test the feedback, we also use the reference weight $r=1/5$ with threshold $b=s(1-r)/(1-s)$. Since $\Psi_s\le(1-s)\Psi_r/(1-r)$, a reference test with value at most $b$ also yields an $s$-approximate equilibrium.
+\begin{enumerate}
+\item \emph{Initialize.} Solve the zero-sum games $R$ and $C^\top$ to obtain the two players' security values. If both values are at most $s$, return the pair of minimizing strategies, each of which bounds the opponent's payoff. Otherwise designate the player with the larger security value as the row player. Denote that value by $v_R$ and a corresponding security strategy by $x_{\rm mm}$. If necessary, replace $(R,C)$ with $(C^\top,R^\top)$ and swap the output strategies back at the end. Start all $K$ filter branches at $x_k=e_1$.
+\item \emph{Test the center and pair the feedback with pure columns.} At the current center $\widetilde x=x_{\rm mm}/4+(3/4K)\sum_k x_k$, compute $V_s(\widetilde x)$. If its value is at most $s$, stop. Otherwise take the mixed row feedback $q$ from an optimal dual solution. Stop if some pair $(q,e_j)$ satisfies $\Psi_s\le s$.
+\item \emph{Pair the feedback with a mixed column strategy.} Fix $q$ and compute $V_r(q)$. If its value is at most $b$, stop. Otherwise, on each branch, round $(1-h\alpha_k)x_k+h\alpha_k q$ to the simplex grid of denominator $D$ and proceed to the next round. Choose an optimal basic solution of each program by a fixed rule executable in polynomial bit time, and apply the rounding rule of~\cite[Lemma 2.1]{cog}.
+\end{enumerate}
+Branch $k$ has decay rate $\alpha_k=64^{1-k}$. Theorem~\ref{thm:upper} and the comparison results use the following two sets of time parameters.
+\[
+ \begin{array}{lccc}
+   &K&S&\mu\\
+  \text{Theorem~\ref{thm:upper}}&3\cdot2^{72}&2^{36}64^{K-1}&2^{-30}\\
+  \text{Baseline}&3\cdot2^{56}&2^{30}64^{K-1}&2^{-24}
+ \end{array}
+\]
+In both cases set $T=\lceil40S/\mu\rceil+1$, $h=S/T$, and $D=\lceil100mT/\mu\rceil$. We use the baseline horizon to verify the intermediate guarantees $s_\star=0.198530$ and $0.198520$, and the $4\times6$ construction in the appendix.
+
+\paragraph{Bit complexity and termination.}
+Let $L$ be the total bit length of the input. Initialization solves two zero-sum games. Each round solves at most two further $2m\times n$ games, one row for each action and each endpoint weight. When the players switch roles, $m$ and $n$ switch as well.
+Rational linear programs admit deterministic polynomial-bit-time algorithms~\cite{khachiyan,schrijver}. Once the optimal face is fixed, successively minimizing its coordinates selects a vertex. Each fixed coordinate occurs at some vertex of the original optimal face, so the same determinant bound that applies to the original program controls the bit lengths of the added equalities.
+After each update, every branch coordinate has the form $j/D$ with $0\le j\le D$. Thus the encoding length of the next center depends only on the security strategy, the fixed number $K$ of branches, and the grid. Products of denominators from earlier rounds do not accumulate.
+Rational operations on this center and the input payoffs give the coefficients of the first program. After clearing denominators, subdeterminants bound the numerators and denominators of a basic solution, and their bit lengths are polynomial in $L$. Forming $q$ from this solution and solving the reference program composes only a fixed number of polynomial bit-length bounds. Mixing with a pure best response at termination also uses only rational arithmetic.
+The algorithm can therefore be simulated up to the stated horizon in bit time polynomial in $L$. Both $K$ and $T$ are large absolute constants. It remains to prove that some test succeeds within this horizon for every input and every admissible choice among optima. Appendix~\ref{sec:elementary-implementation} gives an alternative implementation using verifiable rational upper and lower bounds for each program. It attains the same regret bound on the original payoff matrices.
+
+\input{edition-a/mixed-example}
+
+\section{Constraints from failed tests within and across rounds}\label{sec:feedback}
+\subsection{All columns in a round share a separating weight}
+Take $4/21\le s<1/5$. Suppose all tests fail in a round with anchored center $\widetilde x$. The optimal dual conditions for the first program~\cite[Lemma 2.3(b)]{cog} give a weight $\lambda\in[s,1-s]$ and a strategy $q\in\Delta_m$ such that every pure column satisfies
+\[
+ Q_j+aD_j>s(1+a),\quad
+ Q_j=(q-\widetilde x)^\top Re_j,\quad
+ D_j=\max_k\widetilde x^\top Ce_k-\widetilde x^\top Ce_j,\quad
+ a=\frac{\lambda}{1-\lambda}.
+\]
+Here $Q_j$ is the row player's payoff gain from replacing the center with the feedback, and $D_j$ is the column player's regret from playing $j$ against the center. For a column best response to $\widetilde x$, we have $D_j=0$, and the security strategy guarantees $\widetilde x^\top Re_j\ge v_R/4>s/4$. Hence
+\[
+             s/(1-s)\le a<M:=1/s-5/4\le4 .
+\]
+Write $X_j=q^\top Re_j$ and $Y_j=q^\top Ce_j$. Failure of the pure-column tests, together with $f_1(q,e_j)\le1-X_j$ and $f_2(q,e_j)\le1-Y_j$, gives $X_j+Y_j<2-s/(1-s)$. If the second program fails, there is a single $\eta\in[r,1-r]$ and a dual row strategy $q'$ for which every column satisfies
+\[
+ (1-\eta)(q'-q)^\top Re_j+
+ \eta\bigl(\max_k q^\top Ce_k-q^\top Ce_j\bigr)>b .
+\]
+The two benchmark payoffs are at most one, so
+\begin{equation}\label{eq:shared}
+ (1-\eta)X_j+\eta Y_j\le1-b\qquad(1\le j\le n).
+\end{equation}
+The weight $\eta$ can vary across rounds, but within a round the same weight must work for all columns.
+Strict failure of the reference program gives $b<(1-\eta)(1-X_j)+\eta(1-Y_j)\le (1-r)(2-X_j-Y_j)$. Thus on this branch the reference program alone also implies $X_j+Y_j<2-s/(1-s)$. Running the pure-column tests first allows an earlier exit when a pure column suffices.
+Let $\delta=b/(1-r)$. The closed constraint on the payoff sum admits both $(1,1-\delta)$ and $(1-\delta,1)$. In~\eqref{eq:shared}, the first point requires $\eta\ge1-r$, while the second requires $\eta\le r$. No single weight admits both endpoints (Figure~\ref{fig:shared-columns}).
+\input{edition-a/columns-figure}
+
+\subsection{Earlier feedback bounds the current slope}\label{sec:round-slope}
+\paragraph{Proposition (cross-round slope bound).}
+Fix $0.198\le s<1/5$ and either set of time parameters in Section~\ref{sec:alg}. Initialize $x_k=e_1$ and number the discrete rounds $v=0,1,\ldots$. Put $p_i=h64^{1-i}$, $F=3K/16$, and $t_0=\lceil8/p_F\rceil$. If no earlier round has stopped and the first program fails in round $v$, then the unmodified slope $c_v=\lambda_v/(1-\lambda_v)$ of every optimal dual solution satisfies
+\[
+ v\ge t_0\qquad\Longrightarrow\qquad c_v<M_*:=M-3/20 .
+\]
+The bound holds for any numbers of rows and columns and every admissible choice among earlier optima.
+
+To see why the upper bound on the slope falls, take any column $j$ that is a best response to the anchored center $x_v=\widetilde x_v$ in round $v$. At an earlier center $x_u$ close to $x_v$, playing $j$ incurs little column regret. The first program in round $u$ tested this column, so its separating inequality forces the feedback $q_u$ to earn a high row payoff against $j$. The faster branches retain enough of these recent payoffs. For each $i\le F$, look back over the last $\lceil8/p_i\rceil$ steps. Summing the resulting row payoffs with their branch weights gives
+\[
+ x_v^\top R e_j>v_R/4+3s/20 .
+\]
+Column regret is zero at the current center, giving $1\ge q_v^\top R e_j>x_v^\top R e_j+s(1+c_v)$. Since $v_R>s$, the proposition follows. Appendix~\ref{sec:cross-bound} gives the branchwise lower bounds, the sum, and the rounding error. In the remainder of the proof, only the first $t_0$ rounds incur a separate cost for truncating the slope.
+
+\subsection{Slope adjustment and rescaling for discrete feedback}
+We now put the slope in the reference interval and bound the resulting loss. The adjustment changes only the coefficient of column regret in the proof. The algorithm updates every branch using the actual feedback $q$.
+Raise the lower endpoint to that of $I=[1/4,4]$ by setting $a'=\max(a,1/4)$ and $d=s(1/4-s/(1-s))$. For every column we still have
+\[
+ Q_j+a'D_j>s(1+a')-\ell(a'),\qquad
+ \ell(a')=d\,\frac{M-a'}{M-1/4}.
+\]
+For $a<1/4$, the left-hand side can only increase and the threshold on the right rises by at most $d$. For $a\ge1/4$ the loss $\ell(a')$ is nonnegative.
+
+To apply the continuous reduction with reference weight $r$, multiply all payoffs by $\kappa=(7/4)/(2-s/(1-s))$. For column $j$ set the row anchor payoff of the continuous system to $\max\{r,\kappa x_{\rm mm}^\top R e_j\}$. Since $v_R>s$, raising the anchor costs at most $\Delta=r-\kappa s$ in each column. The anchor has weight $1/4$, so this reduces the row contribution to the separating inequality by at most $\Delta/4$. The rescaling and anchor adjustment apply to the continuous inequalities of~\cite[Definition 2.4]{cog}. The algorithm works with the original payoff matrices. After rescaling, the two feedback payoffs sum to at most $7/4$.
+
+Extend each round's feedback as a constant over its time step. The continuous branches replace the discrete updates by exponential kernels. By~\cite[Eq.~(2.5)]{cog}, the $\ell^1$ error in the unanchored query is less than $11\mu/100$. The separating inequality contains one row payoff and two column payoffs, each $1$-Lipschitz. The error is thus at most $(1+2a')(3/4)(11\mu/100)<\mu$. For the rescaled, interpolated and anchored payoffs, the loss from the reference threshold $r(1+a')$ at any instant is at most $\mu+A+Ba'$, where
+\begin{equation}\label{eq:AB}
+ A=\frac54\Delta+\frac{\kappa d M}{M-1/4},\qquad
+ B=\Delta-\frac{\kappa d}{M-1/4}.
+\end{equation}
+These are the constant and linear coefficients in $\Delta(1+a')+\Delta/4+\kappa\ell(a')$. At $s=s_\star$, we have $0<A<1/4$ and $0<B<r$.
+
+For Theorem~\ref{thm:upper} we use $M_*$ as the upper endpoint in this calculation and account separately for truncation during the first $t_0$ rounds. The next section tracks the per-round loss $A+Ba'$ in the average over the entire trajectory.

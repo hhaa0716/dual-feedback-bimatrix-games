@@ -1,0 +1,11 @@
+\subsection{A game that requires the second program}\label{sec:mixed-example}
+Add to matching pennies a row that gives both players zero payoff. The payoff matrices are
+\[
+ R=\begin{pmatrix}0&0\\1&0\\0&1\end{pmatrix},\qquad
+ C=\begin{pmatrix}0&0\\0&1\\1&0\end{pmatrix}.
+\]
+The row player has security value $1/2$ and unique security strategy $(0,1/2,1/2)$. The column security value is zero, so the algorithm starts with the row player and uses $x=(3/4,1/8,1/8)$ at its first center. For $y=(t,1-t)$ we have $f_2(x,y)=0$ and $f_1(x,y)=\max(t,1-t)-1/8$. Hence $V_s(x)=3(1-s)/8>s$.
+
+Of the two dual constraints in the first program, one for each column, the smaller left-hand side is $(1-\bar\lambda)(\min(q_2,q_3)-1/8)$. Maximizing this quantity requires $q_2=q_3=1/2$, so the feedback $q=(0,1/2,1/2)$ is unique. Both pure columns paired with $q$ give the weighted test value $(1-s)/2>s$. Pairing the same $q$ with the uniform column strategy makes both regrets zero. Thus the second program has value $V_r(q)=0$ and the algorithm stops in the first round. These calculations hold for every $0<s\le1/5$.
+
+Enumerating pure rows and optimizing the column strategy separately for each row would also miss this solution. With the first row fixed, row regret is at least $1/2$. With the second row fixed, the maximum regret is $\max(1-2t,t)$, whose minimum is $1/3$. Symmetry gives the same value for the third row. The first program finds the required mixed row strategy and the second finds its matching mixed column strategy.
