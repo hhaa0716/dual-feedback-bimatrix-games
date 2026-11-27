@@ -14,7 +14,7 @@ python scripts/check_manifest.py
 python scripts/build.py
 ```
 
-需要 Python 3.10+ 和可在终端调用的 XeLaTeX。TeX 发行版须提供 `ctexart`、Fandol 中文字体、TikZ 和正文引用的常规 LaTeX 宏包。构建脚本重复排版直至引用稳定，并在仓库根目录生成 `paper.pdf`。不同 TeX 版本和 PDF 元数据可导致文件字节不同。本版从发布 ZIP 解压后独立排版，三次 XeLaTeX 后交叉引用稳定；重建 PDF 与随包 PDF 共 41 页，按页提取的全文一致。
+需要 Python 3.10+ 和可在终端调用的 XeLaTeX。TeX 发行版须提供 `ctexart`、Fandol 中文字体、TikZ 和正文引用的常规 LaTeX 宏包。构建脚本重复排版直至引用稳定，并在仓库根目录生成 `paper.pdf`。不同 TeX 版本和 PDF 元数据可导致文件字节不同。本版从发布 ZIP 解压后独立排版，三次 XeLaTeX 后交叉引用稳定；重建 PDF 与随包 PDF 共 42 页，按页提取的全文一致。
 
 ## 核对主定理
 

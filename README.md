@@ -1,6 +1,6 @@
-# 利用对偶反馈改进双矩阵博弈的近似均衡保证
+# 从 0.2 到 0.198515——用对偶反馈改进一般双矩阵博弈的近似纳什均衡保证
 
-*Improving Approximate Nash Equilibrium Guarantees in Bimatrix Games via Dual Feedback*
+*From 0.2 to 0.198515 — A Dual-Feedback Algorithm for Approximate Nash Equilibria in General Bimatrix Games*
 
 中文预印本，2026 年 11 月 28 日。[阅读全文（PDF）](paper.pdf) · [LaTeX 主文件](paper/paper.tex) · [复现指南](REPRODUCING.md) · [Lean 定理入口](formalization/THEOREMS.zh-CN.md) · [来源与归属](SOURCES.md)
 
@@ -8,7 +8,7 @@
 
 **AI contribution disclosure.** The human initiator’s contribution was limited to posing the research question. ChatGPT-6.2 Astra carried out nearly all subsequent work on this project, including developing the methods and proofs, writing the code, running experiments and computational checks, formalizing the results in Lean, and writing the manuscript.
 
-给定两张有理收益矩阵，能否在多项式时间内找到一对混合策略，使任意一方通过单独改变策略，至多增收 $0.198515$？本文对收益已归一化到 $[0,1]$ 的一般双矩阵博弈给出肯定答案，并构造了能使同一算法在更低目标精度下持续失败的博弈。
+对于收益在 $[0,1]$ 内、以有理数显式给出的一般双矩阵博弈，Cogentic 的确定性多项式时间算法保证最大单方遗憾至多为 $1/5=0.2$。本文利用对偶反馈把这一最坏情形上界降至 $39703/200000=0.198515$，绝对降低 $0.001485$。我们还构造了一族博弈，说明把目标精度进一步调低时，本文算法的每一轮退出检验都可能失败。
 
 希望先核对形式化命题的读者，可以直接查看求解器返回的概率以及任意单方混合偏离的收益差。[Lean 主定理原文](optional-native/MainTheorem.lean)
 
