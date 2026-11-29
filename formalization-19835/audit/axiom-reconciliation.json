@@ -1,0 +1,65 @@
+{
+  "complete": true,
+  "expected_pieces": 902,
+  "owner_sha256": "9d13a55dd9f3b7ec4d79be310064f91ff26c315bf7076f7a2fbb3eef82334334",
+  "declarations": {
+    "Feedback.New35.all_games": {
+      "theorem": "Feedback.New35.all_games",
+      "expected_piece_count": 902,
+      "found_piece_count": 902,
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected": [],
+      "missing": [],
+      "multiple_native_axioms_for_single_piece": {},
+      "complete": true
+    },
+    "Feedback.Cube.New35.restricted_cube_upper": {
+      "theorem": "Feedback.Cube.New35.restricted_cube_upper",
+      "expected_piece_count": 902,
+      "found_piece_count": 902,
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected": [],
+      "missing": [],
+      "multiple_native_axioms_for_single_piece": {},
+      "complete": true
+    },
+    "Feedback.Update35.unrestricted_nonpositivity_impossible": {
+      "theorem": "Feedback.Update35.unrestricted_nonpositivity_impossible",
+      "expected_piece_count": 0,
+      "found_piece_count": 0,
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected": [],
+      "missing": [],
+      "multiple_native_axioms_for_single_piece": {},
+      "complete": true
+    }
+  },
+  "extra_declarations": {
+    "Feedback.Update35.full_input": {
+      "theorem": "Feedback.Update35.full_input",
+      "expected_piece_count": 902,
+      "found_piece_count": 902,
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unexpected": [],
+      "missing": [],
+      "multiple_native_axioms_for_single_piece": {},
+      "complete": true
+    }
+  }
+}

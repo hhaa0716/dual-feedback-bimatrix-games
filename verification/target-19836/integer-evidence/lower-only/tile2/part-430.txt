@@ -1,0 +1,1 @@
+N=24 processed=8011 certified_leaves=4006 monotone=0 maxdepth=16 remaining=0 max_certified_bound=-89646/1099511627776 target_floor=-87961 time=5.30827

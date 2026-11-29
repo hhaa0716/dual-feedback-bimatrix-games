@@ -9,10 +9,11 @@
 \usepackage{hyperref}
 \definecolor{ink}{HTML}{182C34}
 \definecolor{teal}{HTML}{166568}
-\newcommand{\besttarget}{0.198515}
+\newcommand{\besttarget}{0.19835}
+\newcommand{\formaltarget}{0.198515}
 \newcommand{\pos}[1]{\left(#1\right)_{+}}
 \hypersetup{unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
-  pdftitle={From 0.2 to 0.198515: A Dual-Feedback Algorithm for Approximate Nash Equilibria in General Bimatrix Games},
+  pdftitle={From 0.2 to 0.19835: A Dual-Feedback Algorithm for Approximate Nash Equilibria in General Bimatrix Games},
   pdflang={en},pdfauthor={}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{teal}Approximate Nash equilibria in general bimatrix games}
@@ -38,22 +39,26 @@
 \begin{document}
 \color{ink}\thispagestyle{opening}
 \begin{center}
-{\LARGE\bfseries From 0.2 to 0.198515\par}
+{\LARGE\bfseries From 0.2 to 0.19835\par}
 \vspace{4pt}
 {\Large\bfseries A Dual-Feedback Algorithm for Approximate Nash Equilibria\\
 in General Bimatrix Games\par}
-\vspace{7pt}{\small Research preprint \enspace$\cdot$\enspace November 28, 2026\par}
+\vspace{7pt}{\small Research preprint \enspace$\cdot$\enspace November 29, 2026\par}
 \end{center}
 \begin{abstract}
-We give a deterministic polynomial-time algorithm that computes a $\besttarget$-approximate Nash equilibrium in any explicitly given bimatrix game with rational payoffs in $[0,1]$. Cogentic's $1/5$-approximation algorithm tests the row strategy returned by the dual of a linear program against each pure column. When these tests fail, the strategy is passed to filters that update at different rates. We add a second linear program that pairs this same row strategy with a mixed column strategy. If the program fails its test, a single dual weight constrains the payoffs at every column. An earlier program also constrains the current best-response column, and the faster filters retain enough of the earlier feedback to lower the upper bound on the dual slope by $3/20$ in every unsuccessful round after a warm-up period. A three-variable interval certificate then rules out failure throughout the prescribed horizon. Conversely, for each rational $4/21\le s<(2-\sqrt{2})/3$, we construct a finite rational game on which all three tests fail throughout the horizon, with a unique best-response column and unique row feedback in every round. Together the results bound the accuracy that this particular filtering algorithm can guarantee.
+We give a deterministic polynomial-time algorithm that computes a $0.19835$-approximate Nash equilibrium in any explicitly given bimatrix game with rational payoffs in $[0,1]$. We extend Cogentic's $1/5$-approximation algorithm by searching for a mixed column strategy to pair with the row strategy returned by its first dual program. If this search fails, one dual weight constrains the payoff pairs at all columns. The key restriction across rounds comes from playing the same game throughout. Testing earlier failed programs against a later best-response column shows that, after a warm-up period, the mean dual slope of the slow filters stays above $0.26639$. This excludes a corner that obstructed the earlier analysis. A rational interval certificate on the remaining domain rules out failure throughout the run. Conversely, for every rational $4/21\le s<(2-\sqrt2)/3$, we construct a finite rational game on which all three tests fail throughout the prescribed horizon, with a unique best-response column and unique row feedback in each round.
+
 \end{abstract}
 \input{introduction}
 \input{algorithm}
 \input{edition-a/reduction}
+\input{cross-round/localized35}
 \input{cross-round/barrier-main}
 
 \paragraph{Proof and reproducibility.}
-The \href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/blob/main/optional-native/MainTheorem.lean}{Lean statement of Theorem~\ref{thm:upper}} specifies the strategies returned by the solver and bounds the gain from either player's deviation on the input matrices. The full-domain certificate uses Lean's native evaluation. The \href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/blob/main/REPRODUCING.md}{companion repository} documents the trust assumptions, the progress of a separate kernel-only replay, and two interval implementations that independently cover the numerical domain. The proof of Theorem~\ref{thm:forced-window} appears in Section~\ref{sec:finite-barrier} and its appendices.
+Section~\ref{sec:localized35} verifies two interval certificates on the region $v\ge53/200$. A separate end-to-end Lean proof characterizes the output of the exact rational LP algorithm. For any positive dimensions and rational payoff matrices with entries in $[0,1]$, \href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/blob/main/formalization-19835/src/New35/AllGames.lean}{\texttt{Feedback.New35.all\_games}} proves that \texttt{paperOutput}, with its fixed choice of optima, returns two rational probability vectors. On the input matrices, every real mixed deviation by either player gains at most $3967/20000$. The Lean selector fixes rational optima by classical choice. Section~\ref{sec:alg} specifies a basic optimum to obtain a polynomial bit-time implementation. The inexact LP implementation of Appendix~\ref{sec:elementary-implementation} attains $\formaltarget$.
+
+The Lean proof traces $32$ levels of feedback to show that $v(t)\ge17/64$ after warm-up. It lowers the upper slope cutoff by $3/20$ and uses the curvature parameter $\gamma=0.114999$. The finite-horizon error is less than $5.464\cdot10^{-8}$, and the objective is at most $100$ on the initial interval. Its cover contains $619\,425$ initial leaf boxes, each subject to further subdivision. The checks comprise $902$ Boolean computations in $131$ groups. The theorem depends transitively on three standard axioms and $902$ assertions evaluated by the Lean compiler. The sharper bound $v(t)>0.26639$ in Theorem~\ref{thm:local-tail35} follows from the $64$-level analytic argument of Appendix~\ref{sec:localized35-proof}. The $0.19836$ whole-cube result for asymmetric rescaling has its own analytic proof and interval certificate in Appendix~\ref{sec:asymmetric36}. These two additional claims lie outside the scope of the Lean theorem.
 
 \paragraph{Research and writing.}
 The project initiator proposed the research question and direction. OpenAI Codex was used for the mathematical derivations, verification code, and manuscript preparation.
@@ -113,4 +118,6 @@ Here $2^{-25}$ bounds $\sqrt{(1+\log K)/K}$. The strict separation of $1/3000$ i
 \input{trajectory/causal}
 \input{edition-a/postprocess}
 \input{cross-round/elementary}
+\input{cross-round/localized35-proof}
+\input{cross-round/asymmetric36}
 \end{document}

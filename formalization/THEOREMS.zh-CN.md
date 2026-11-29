@@ -1,4 +1,6 @@
-# 定理 1 的输入、返回值与证明入口
+# 前版 $0.198515$ 的输入、返回值与证明入口
+
+这里的“定理 1”指 $0.198515$ 版的全输入定理。下面列出的精确 LP、近似 LP 和带费用计数器的整数算法均保留该精度。新版 $0.19835$ 的证明范围与入口见[仓库首页](../README.md)。
 
 **先读一个定理即可核对输出保证。** `Feedback.MainTheorem.solve_mixed_deviations` 的结论直接写出了求解器返回值、两组概率的非负性与归一化，以及在原始收益矩阵上的两个期望收益差。它允许对手一方保持原策略时，另一方改用任意实概率混合策略。所有收益差都用有限求和表示。要检查证明，请在构建过的 `optional-native` 目录执行 `lake env lean -DwarningAsError=true MainTheorem.lean`。[完整定理](../optional-native/MainTheorem.lean)
 

@@ -10,6 +10,11 @@ import time
 
 
 QUICK = (
+    ('verification/target-19835/check_frozen.py',),
+    ('verification/target-19835/occupancy/ledger.py',),
+    ('verification/target-19835/occupancy/check_faces.py',),
+    ('verification/target-19835/official35.py',),
+    ('verification/target-19836/time_ledger.py',),
     ("verification/check_two_moment_constants.py",),
     ("verification/cert-19874/verify_transfer.py", "transfer_19874.json"),
     ("verification/br-update/tuned/check_tuned.py",),
@@ -25,6 +30,15 @@ QUICK = (
 )
 
 FULL = (
+    ('verification/target-19835/check_frozen.py',),
+    ('verification/target-19835/occupancy/ledger.py',),
+    ('verification/target-19835/occupancy/check_faces.py',),
+    ('verification/target-19835/official35.py',),
+    ('verification/target-19836/time_ledger.py',),
+    ('verification/target-19835/cross29_tune/cover.py', '../candidate.json', '--vmin', '53/200', '--cut', '.1591', '--mode', 'binary'),
+    ('verification/target-19835/cross29_tune/cover.py', '../candidate.json', '--vmin', '53/200', '--cut', '.1591', '--mode', 'cube', '--shards', '12'),
+    ('verification/target-19836/replay_frozen.py', 'integer', '--jobs', '4'),
+    ('verification/target-19836/replay_frozen.py', 'binary', '--jobs', '4'),
     ("verification/check_two_moment_constants.py",),
     ("verification/check_explicit_kernel.py",),
     ("verification/check_feedback_oscillation.py",),

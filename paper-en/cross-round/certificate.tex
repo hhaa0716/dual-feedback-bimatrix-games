@@ -1,8 +1,8 @@
 \section{Proof and global certificate for the termination criterion}\label{sec:cross-bound}
-Section~\ref{sec:reduction} reduces Theorem~\ref{thm:upper} to~\eqref{eq:failure-criterion}. We first sharpen the slope bound after an initial sequence of updates, recompute the resulting error, and certify the bound on the full three-dimensional domain. We then derive the integral and variance estimates that connect the per-round separation inequalities to the criterion.
+Section~\ref{sec:reduction} derives the necessary condition~\eqref{eq:failure-criterion} for failure throughout the run. We first sharpen the slope bound after an initial sequence of updates, recompute the resulting error, and certify the bound on the full three-dimensional domain. We then derive the integral and variance estimates that connect the per-round separation inequalities to the criterion.
 \input{cross-round/slope-burn}
 
-\subsection{A global certificate for Theorem~\ref{thm:upper}}\label{sec:final-cube-data}
+\subsection{A full-cube certificate at $\formaltarget$}\label{sec:final-cube-data}
 Take $s=39703/200000$, $K=3\cdot2^{72}$, $S=2^{36}64^{K-1}$, and $\mu=2^{-30}$.
 The threshold for the reference program is $b=158812/801485$, and the payoff scaling factor is $\kappa=1122079/1123564$. Set the constant term of the potential $Q$ to $0.0166372$ and keep the remaining coefficients from the expansion in Appendix~\ref{sec:gate-data}.
 We use the gate function, head potential, six variance intervals, and strong concavity parameter $\gamma=16499/100000$ of Appendix~\ref{sec:joint-head}. Replacing $M$ in~\eqref{eq:AB} by the bound $M_*=722079/198515$ on the unclipped slope from Appendix~\ref{sec:lag-slope} gives the affine loss coefficients
@@ -21,13 +21,13 @@ The fixed-point integer computation covers the whole cube with $96\,236$ closed 
   \sup_{[1/4,4]^3}\mathcal H\le-10^{-6}
      <-\bigl(E_{\rm time}+E_{\rm init}\bigr).
 \]
-Equation~\eqref{eq:failure-criterion} rules out failure throughout the horizon. Every successful branch gives an $s$-approximate equilibrium for the original payoffs. The bit-complexity analysis of Section~\ref{sec:alg} applies, completing the proof of Theorem~\ref{thm:upper} at the stated parameters.
+Equation~\eqref{eq:failure-criterion} rules out failure throughout the horizon. Every successful branch gives an $s$-approximate equilibrium for the original payoffs. The bit-complexity analysis of Section~\ref{sec:alg} applies, giving the all-input guarantee at $s=\formaltarget$.
 
 \paragraph{Verification in Lean.}
 The theorem \texttt{game\_guarantee\_of\_cube} connects this argument to the strategies returned by the algorithm. It quantifies over every pair of finite rational payoff matrices of positive dimensions with entries in $[0,1]$. Its only additional mathematical hypothesis is the uniform upper bound $-10^{-6}$ on the explicit three-variable function over the cube. The derivation of the rational output from this hypothesis includes the exchange of player roles at initialization, the first successful round, and the two regret bounds for the returned strategies on the original matrices.
 For any real point in the cube, the partition supplies a leaf box containing it. The integer interval checker, whose soundness is proved in Lean, recomputes the upper bound on that box. All $96\,236$ leaves of the five trees are grouped into $131$ subtrees and checked by Lean's \texttt{native\_decide}. Substituting the global bound in the preceding theorem yields \texttt{game\_guarantee}. Its input conditions involve only the matrix dimensions and payoff range, and its conclusion bounds the regrets of the two rational strategies that the algorithm returns. The executable version in Appendix~\ref{sec:elementary-implementation} uses the same global bound.
 
-The analytic reduction and the soundness proof for the integer checker use only Lean's three standard axioms. The final theorem also trusts the Lean compiler's evaluation of the $131$ finite computations. The accompanying source lists each computational assertion and its subtree. This theorem verifies the output guarantee in Theorem~\ref{thm:upper}. Section~\ref{sec:alg} gives the bit-time analysis using rational linear programs, and Appendix~\ref{sec:finite-barrier-proof} gives the construction for Theorem~\ref{thm:forced-window}.
+The analytic reduction and the soundness proof for the integer checker use only Lean's three standard axioms. The final theorem also trusts the Lean compiler's evaluation of the $131$ finite computations. The accompanying source lists each computational assertion and its subtree. This Lean theorem verifies the output guarantee on all inputs at $s=\formaltarget$. Section~\ref{sec:alg} gives the bit-time analysis using rational linear programs, and Appendix~\ref{sec:finite-barrier-proof} gives the construction for Theorem~\ref{thm:forced-window}.
 
 \paragraph{Contribution of the cross-round bound at fixed parameters.}
 Keep $s$, the gate, the potentials, the variance intervals, and the longer horizon fixed. Vary only the upper bound on the slope in~\eqref{eq:AB}. At the rational point $(z,u,v)=(1.1286,1.1241,0.9118)$, the certificate function before adding the finite-horizon error satisfies
@@ -122,7 +122,7 @@ The piecewise bound $E_{\rm var}$ on $135fW_2/1024$ in the original proof uses $
 
 Introduce the auxiliary functions $P(z,v)$ and $Q(v)$, with rational coefficients given in Appendix~\ref{sec:cubedata}. Subtract $P(z,v)(u-z)+Q(v)(z-v)$ from the three-variable function. Retaining only the tail scales $k\ge2K/3+2\ell$ and renormalizing their weights gives a mean $v_{\rm buf}$ with $|v-v_{\rm buf}|\le48\ell/K$. Since $|u-z|\le15/4$, substituting $v_{\rm buf}$ for $v$ in $P(z,v)(u-z)$ costs at most $180L_{P,2}\ell/K$. Applying~\cite[Proposition 4.1, Step 2(a)]{cog} to the remaining head scales costs $16M_PH_0+48L_PH_1$. For the second term, subtract $2wQ(c_t)(z-c_t)$ inside the tail integral. The $w$-mass of the far tail is at most $1/2$, so Step~2(b) gives $12M_QH_0+16L_QH_1$. For the remaining at most $2\ell-1$ scales, $w\le3$ and $|z-c_t|\le15/4$ bound the cost by $45M_Q\ell/K$. We use the slightly larger allowance $48M_Q\ell/K$ in the total error.
 
-Let $\chi(v)=1/4-v/40+2Q(v)$. The piecewise curvature check in the appendix gives $\Phi_z''\le-2\gamma$ for $\Phi_z(t)=-(r-B)t^2-\chi(t)(z-t)$. The baseline parameters use $\gamma=33/200$. Theorem~\ref{thm:upper} uses $\gamma=16499/100000$, as verified above.
+Let $\chi(v)=1/4-v/40+2Q(v)$. The piecewise curvature check in the appendix gives $\Phi_z''\le-2\gamma$ for $\Phi_z(t)=-(r-B)t^2-\chi(t)(z-t)$. The baseline parameters use $\gamma=33/200$. The $\formaltarget$ certificate in this appendix uses $\gamma=16499/100000$, as verified above.
 Since $Q\in C^1$, the same strong concavity bound holds across the joins. Applying Jensen's inequality with the strong concavity correction to the tail probability measure $2w(\xi)d\xi$ gives, in addition to the value at the mean $v$, a term
 $-(\gamma/2)\int(c_t-v)^2\,2w\,d\xi$. This penalty acts on the same profile as the positive tail payoff.
 

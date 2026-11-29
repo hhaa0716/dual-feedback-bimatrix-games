@@ -1,0 +1,52 @@
+\section{A whole-cube certificate by rescaling column payoffs}\label{sec:asymmetric36}
+A second proof retains the entire cube $I^3$ and gives an all-input guarantee of
+$s=4959/25000=0.19836$ on the long horizon. The algorithm solves and tests both linear
+programs in the original game. We change the representation of a failed trajectory
+in the continuous reduction of Section~\ref{sec:reduction}.
+Set $r=1/5$, $\ell=s/(1-s)$ and $k=4\ell$. Keep the row payoffs, multiply the
+column payoffs by $k$, and set $a=c/k$, where $c$ is the actual dual slope of the
+first program. The left side of $Q_j+cD_j>s(1+c)$ now reads $Q_j+a(kD_j)$.
+The best-response columns are preserved. Since $\ell\le c<1/s-5/4<4k$,
+we have $a\in I$ from the first round. Raising the anchor's row payoff to at
+least $r$ costs at most $(r-s)/4$. The affine loss relative to $r(1+a)$ is therefore
+\[
+              A+Ba,\qquad A=5(r-s)/4,\qquad B=r-ks .
+\]
+
+If a column gives the feedback strategy payoffs $(X,Y)$ in the original game,
+failure gives $X+Y\le2-\ell$, so $X+kY\le1+k(1-\ell)\le7/4$.
+Write $p=U_+$ and $t=V_+$ for the positive parts of the payoff coefficients
+and put $b=4\ell/5$. Equation~\eqref{eq:shared} supplies one weight
+$\eta\in[1/5,4/5]$ for every column in the round. The support value of the scaled
+payoff square intersected with its separating half-plane, in direction $(U,V)$, is
+\[
+       p+kt-b\min\{p/(1-\eta),kt/\eta\}.
+\]
+We split the range of $\eta$ into eight equal intervals, sum over the head scales
+within each interval, and then take the worst of the eight bounds. On the tail
+the row coefficient is nonpositive. The positive column payoff bound acquires
+a factor $k$, and the original variance penalty still applies.
+
+The corner $z=u=v=1/4$ shows how rescaling removes the old obstruction.
+Here the gate equals one, and both potential differences and the variance vanish.
+The old corner score is $7(4s^2-26s+5)/[256(2-3s)]$, which vanishes at
+$s=(13-\sqrt{149})/4$. In the scaled problem $t=p/4$ on the head, and
+$\eta=4/5$ attains the support value at every head scale simultaneously.
+The integral of the weighted positive column coefficient is $1/64$.
+The new corner score is
+\[
+  -\frac1{1280}+\frac A4+\frac B{16}
+    -\frac{3/4-k(1-\ell)}{64}
+   =\frac{1-6s+5s^2-s^3}{16(1-s)^2}<0 .
+\]
+
+The whole-cube certificate uses the head and tail potential bases with two
+additional piecewise bilinear hat functions in the head potential, and
+$\gamma=23/200$. The accompanying $0.19836$ certificate gives the exact
+coefficients in \texttt{candidate.json} (SHA-256 prefix \texttt{eedcb8090b}).
+Outward-rounded floating-point arithmetic covers $242\,730$ closed leaf boxes
+and gives an upper bound of $-10^{-7}$. An independent fixed-point cover uses
+$344\,791$ closed leaf boxes and gives $-1375/2^{34}$. The finite-horizon error
+is less than $5.464\times10^{-8}$, so~\eqref{eq:failure-criterion} rules out
+failure throughout the run. A successful exit gives the stated guarantee on the
+original payoffs.

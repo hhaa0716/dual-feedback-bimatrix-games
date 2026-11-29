@@ -4,10 +4,11 @@
 \usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,hyperref}
 \usepackage{tikz}
 \usepackage{capt-of}
-\newcommand{\besttarget}{0.198515}
+\newcommand{\besttarget}{0.19835}
+\newcommand{\formaltarget}{0.198515}
 \definecolor{ink}{HTML}{182C34}\definecolor{teal}{HTML}{166568}
-\hypersetup{unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={从 0.2 到 0.198515——用对偶反馈改进一般双矩阵博弈的近似纳什均衡保证},pdflang={zh-CN}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}从 0.2 到 0.198515\quad 双矩阵博弈的近似纳什均衡}
+\hypersetup{unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={从 0.2 到 0.19835——用对偶反馈改进一般双矩阵博弈的近似纳什均衡保证},pdflang={zh-CN}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{teal}从 0.2 到 0.19835\quad 双矩阵博弈的近似纳什均衡}
 \fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
 \fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
 \ctexset{section={format=\Large\bfseries\color{ink},beforeskip=14pt,afterskip=6pt},
@@ -26,12 +27,13 @@ paragraph={format=\normalsize\bfseries\color{ink},beforeskip=5pt,afterskip=.6em}
 
 \begin{document}\color{ink}\thispagestyle{opening}
 \begin{center}
-{\LARGE\bfseries 从 0.2 到 0.198515\par}
+{\LARGE\bfseries 从 0.2 到 0.19835\par}
 \vspace{2pt}{\Large\bfseries 用对偶反馈改进一般双矩阵博弈的近似纳什均衡保证\par}
-\vspace{4pt}{\small 研究预印本\quad 2026 年 11 月 28 日\par}
+\vspace{4pt}{\small 研究预印本\quad 2026 年 11 月 29 日\par}
 \end{center}
 \begin{quote}\small
-\textbf{摘要}\quad 对显式给出的、收益在 $[0,1]$ 内的有理双矩阵博弈，我们给出一个确定性多项式时间算法，计算最大单方遗憾至多为 $\besttarget$ 的混合策略对。Cogentic 的 $1/5$ 算法在每轮线性规划失败后，将其对偶行策略送入多个更新速度不同的滤波器。我们在同一行策略上再优化一次混合列策略。若这一步仍失败，一个共同的对偶权重便同时约束所有列的收益。进一步，过去各轮的规划都检验过当前最佳列，而更新较快的滤波器仍保留近期反馈在该列上的收益。由此可将预热后每个失败轮次的对偶斜率上界降低 $3/20$，并用三变量区间证书排除全程失败。反过来，对每个有理数 $4/21\le s<(2-\sqrt2)/3$，我们构造有限有理博弈，使同一算法在规定时域内的每一轮都失败，且每轮的最佳列与行反馈均唯一。两个结果从上、下两侧限制了这套滤波算法能保证的精度。
+\textbf{摘要}\quad 对收益在 $[0,1]$ 内的显式有理双矩阵博弈，我们给出一个确定性多项式时间算法，使双方的最大单方遗憾至多为 $0.19835$。算法沿用 Cogentic 的 $1/5$ 近似算法，在首次线性规划返回的对偶行策略上，再搜索一次混合列策略。若搜索失败，同一个对偶权重便约束所有列的收益。证明的关键在于，实际各轮面对同一对收益矩阵。把当前的最佳回应列代回过去各轮失败的规划，可以证明，预热后慢尺度的平均对偶斜率始终大于 $0.26639$。据此排除旧分析中阻碍改进的角点，再用有理区间证书排除全程失败。反过来，对每个有理数 $4/21\le s<(2-\sqrt2)/3$，我们构造有限有理博弈，使同一算法三项检查在规定时域内逐轮失败，且每轮的最佳列与行反馈均唯一。
+
 \end{quote}
 
 \section{问题与主要结果}
@@ -47,7 +49,7 @@ paragraph={format=\normalsize\bfseries\color{ink},beforeskip=5pt,afterskip=.6em}
 \mainresult{thm:upper}{全输入近似保证}
 存在确定性算法，对任意上述输入在 $\operatorname{poly}(L)$ 位时间内输出编码长度为 $\operatorname{poly}(L)$ 的有理混合策略对 $(x,y)$，满足
 \[
-                      \operatorname{Reg}(x,y)\le \frac{39703}{200000}=\besttarget .
+                      \operatorname{Reg}(x,y)\le \frac{3967}{20000}=\besttarget .
 \]
 
 把目标误差调低而保持更新与退出规则时，算法还能否保证成功？令 $T$ 为第~\ref{sec:alg}~节规定的轮数上限。下面的反例同时适用于该节的两组时间参数。
@@ -59,11 +61,12 @@ paragraph={format=\normalsize\bfseries\color{ink},beforeskip=5pt,afterskip=.6em}
 \[
                    s_c\le s_{\rm stop}\le\besttarget .
 \]
-上界给出一个可保证的精度，下界排除 $s_c$ 以下整个区间。推论无须假定退出性质随 $s$ 单调。
+这里 $s_c\simeq0.195262$ 来自实际博弈，约束这套算法对所有输入的保证。另一数值 $(13-\sqrt{149})/4\simeq0.198361096$ 来自旧证明允许的一个剖面：若独立放宽快、慢尺度，并沿用原收益缩放，则角点已使相应证书在此处取零。定理~\ref{thm:upper} 越过了这一证书门槛。上面的区间结论无须假定退出性质随 $s$ 单调。
 
 \paragraph{上界的证明思路}
-我们将首次规划返回的行策略 $q$ 固定，再从全部混合列策略中寻找可与它配对的解。若找到，算法即可输出近似均衡。否则，第二次规划的对偶权重确定一个半平面，$q$ 在所有列上的收益对都必须落在其中。因此，同一轮里的快、慢尺度必须共用这一个权重。
-Cogentic 在时间积分中已将本轮最佳列 $j$ 代回过去各轮的约束~\cite[命题 4.1]{cog}。这里进一步问，这些约束对本轮失败的对偶斜率有何影响。当过去的中心与当前中心接近时，当时选 $j$ 的列遗憾很小。过去的规划仍然失败，就迫使其行反馈在 $j$ 上有较高收益。更新较快的支路把这些收益带到本轮，因此本轮的对偶斜率受到更强的上界。第~\ref{sec:feedback} 节证明这两条约束。第~\ref{sec:reduction} 节对沿途的收益与斜率方差一起取平均，将全程失败归结为一个只含三个实变量的必要条件，再用区间算术证明该条件不成立。
+一次失败提供两类信息。首先，在反馈行策略 $q$ 上优化混合列仍失败时，第二次规划的一个对偶解给出包含所有列收益对的半平面。快、慢滤波器虽以不同速度读取反馈，却必须共用这一个分离权重。第~\ref{sec:reduction} 节保留这一权重及同一斜率剖面的方差，把全程失败化为一个三变量函数的时间平均必须足够大。
+
+其次，并非三变量的每个取值都能出现在实际博弈中。Cogentic 已在时间积分中把本轮最佳列代回过去的约束~\cite[命题 4.1]{cog}。我们在每个观察时刻单独应用这种比较：过去的中心若接近这一时刻的中心，当时选取这条列的损失就很小；过去的规划仍失败，就迫使其反馈在这条列上取得较高行收益。按慢滤波器所赋予的权重回溯，并与纯列检查失败带来的上界比较，可得慢尺度平均斜率 $v(t)>0.26639$。因此只需在 $v\ge0.265$ 的区域上界定三变量函数，对短暂的预热段另行付费。第~\ref{sec:localized35} 节完成这一步；附录~\ref{sec:asymmetric36} 给出另一条较弱的 $0.19836$ 证明，只改变证明中列收益的缩放即可覆盖整个立方体。
 
 \paragraph{反例的证明思路}
 第~\ref{sec:finite-barrier} 节反向设计一张收益表，让第 $t$ 轮选中指定的列 $J_t$，并恰好返回指定的行 $U_t$。由于所有轮次共享同一张表，调整某一格来控制本轮，也会影响算法在过去和未来所见的约束。构造按时间差安排主列的收益，再用一条校准列使首次规划有两个取等约束，从而固定下一份反馈。其余列和一条额外的行保证另外两项退出检查也失败。对反馈序列作归纳，就得到定理~\ref{thm:forced-window} 要求的整段运行。
@@ -119,7 +122,7 @@ $\widetilde x=x_{\rm mm}/4+(3/4K)\sum_k x_k$ 求 $V_s(\widetilde x)$。若其值
 每次更新后，支路坐标都是 $j/D$，其中 $0\le j\le D$。因此下一轮中心的编码只取决于安全策略、固定的 $K$ 和网格，不会累积前几轮规划分母的乘积。
 首个规划的系数由这个中心和原始收益作有理运算得到；清除分母后，基本解的分子、分母由子式控制，位长为 $L$ 的多项式。
 用该解形成 $q$ 后再求一次参考规划，仍只复合固定次数的多项式位长界。退出时向纯最佳回应混合也只需有理运算。
-故在给定时域内模拟的位时间为 $L$ 的多项式。$K,T$ 是很大的绝对常数。下面要证明的是，无论输入和合法择优如何，在这段时域中一定有一次检查通过。附录~\ref{sec:elementary-implementation} 给出另一种实现：用可验算的有理上下界替代精确规划，仍在原始收益表上满足同一个遗憾界。
+故在给定时域内模拟的位时间为 $L$ 的多项式。$K,T$ 是很大的绝对常数。下面要证明的是，无论输入和合法择优如何，在这段时域中一定有一次检查通过。本定理采用精确有理线性规划。附录~\ref{sec:elementary-implementation} 另以可验算的上下界替代规划最优解，证明这种实现达到 $\formaltarget$。
 
 \input{edition-a/mixed-example}
 
@@ -187,11 +190,17 @@ $\kappa=(7/4)/(2-s/(1-s))$。对第 $j$ 列，将连续系统的行锚数据取�
 \end{equation}
 这是 $\Delta(1+a')+\Delta/4+\kappa\ell(a')$ 的常数项和斜率项。在 $s=s_\star$ 时 $0<A<1/4$、$0<B<r$。
 
-定理~\ref{thm:upper} 在上式中用 $M_*$ 作为斜率上端，同时单独支付前 $t_0$ 轮的截断误差。下一节说明逐轮损失 $A+Ba'$ 怎样进入整段轨迹的平均值。
+精度 $\formaltarget$ 的全立方体证书在上式中用 $M_*$ 作为斜率上端，同时单独支付前 $t_0$ 轮的截断误差。第~\ref{sec:localized35} 节为精度 $\besttarget$ 进一步收紧这一截断值。下一节说明逐轮损失 $A+Ba'$ 怎样进入整段轨迹的平均值。
 
 
 \input{edition-a/reduction}
+\input{cross-round/localized35}
 \input{cross-round/barrier-main}
+
+\paragraph{证明与复现}
+第~\ref{sec:localized35} 节在慢尺度均值 $v\ge53/200$ 的区域上验证两份区间证书。另一条端到端 Lean 证明直接刻画精确有理线性规划算法的输出。对任意正维数的矩形博弈及任意 $[0,1]$ 内的有理收益，\href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/blob/main/formalization-19835/src/New35/AllGames.lean}{\texttt{Feedback.New35.all\_games}} 证明，固定择优规则的 \texttt{paperOutput} 返回一对有理概率向量；在原始矩阵上，任一方改用任意实混合策略的收益增量均至多为 $3967/20000$。Lean 中的选取器用经典选择固定有理最优解。第~\ref{sec:alg} 节规定选取最优基本解以获得多项式位时间界。附录~\ref{sec:elementary-implementation} 的近似规划实现保证 $\formaltarget$。
+
+Lean 证明回溯 $32$ 层历史，推出预热后 $v(t)\ge17/64$，取斜率上端扣减 $3/20$、曲率参数 $\gamma=0.114999$。有限时域误差小于 $5.464\cdot10^{-8}$，预热区间内的目标函数至多为 $100$。其覆盖树有 $619\,425$ 个初始叶盒，各叶允许进一步细分。检查分为 $131$ 组，共 $902$ 个布尔计算片段。总定理的传递公理包括三个标准公理以及 $902$ 项依赖 Lean 编译器原生计算的断言。定理~\ref{thm:local-tail35} 中较强的 $v(t)>0.26639$ 由附录~\ref{sec:localized35-proof} 的 $64$ 层纸面推导给出。附录~\ref{sec:asymmetric36} 以不对称缩放证明的 $0.19836$ 全立方体结果亦有单独的纸面推导和区间证书。这两个较细结论均在本次 Lean 定理的验证范围之外。
 
 \paragraph{研究与写作说明}
 研究问题与方向由项目发起人提出。\mbox{OpenAI Codex} 用于数学推导、复核程序的编写与文稿撰写。
@@ -252,4 +261,6 @@ $\kappa=(7/4)/(2-s/(1-s))$。对第 $j$ 列，将连续系统的行锚数据取�
 \input{trajectory/causal}
 \input{edition-a/postprocess}
 \input{cross-round/elementary}
+\input{cross-round/localized35-proof}
+\input{cross-round/asymmetric36}
 \end{document}

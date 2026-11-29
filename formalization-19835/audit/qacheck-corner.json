@@ -1,0 +1,17 @@
+{
+  "theorem": "Feedback.Update35.unrestricted_nonpositivity_impossible",
+  "native_count": 0,
+  "matched_all_expected_owners": true,
+  "standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unknown_axioms": [],
+  "missing_owners": [],
+  "duplicate_owners": [],
+  "source_manifest_sha256": "ca454b92c26de282dc06116c19e94a58e3cf2f9e1dfbdb76630f916dfe1ab3a8",
+  "theorems_sha256": "ee2eac16a00de46e347f7612de7904cddb924737f7800f59b9899a639ae6b99c",
+  "extra_owners": [],
+  "exact_axiom_count": 3
+}

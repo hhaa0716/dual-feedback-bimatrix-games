@@ -5,14 +5,16 @@ Cogentic's Proposition~4.1 gives the time-averaging reduction for these inequali
 
 The final criterion uses the slope $z$ at a buffer scale, the mean slope $u$ over the fast scales, and the weighted mean slope $v$ over the slow scales at each time. All three lie in $I=[1/4,4]$. Write $\mathcal H(z,u,v)$ for the upper bound on the payoff expression obtained by fixing these numbers. The term $E_{\rm time}$ accounts for the discrete step size, finite horizon, and finite number of scales. The term $E_{\rm init}$ accounts for the initial rounds before the cross-round slope bound applies. We will show that
 \begin{equation}\label{eq:failure-criterion}
- \text{all tests fail throughout the run}\quad\Longrightarrow\quad
- \sup_{(z,u,v)\in I^3}\mathcal H(z,u,v)\ \ge\ -E_{\rm time}-E_{\rm init}.
+ \text{all tests fail}\quad\Longrightarrow\quad
+ -E_{\rm time}-E_{\rm init}\ \le\
+ \big\langle\mathcal H(z(t),u(t),v(t))\big\rangle
+ \ \le\ \sup_{I^3}\mathcal H .
 \end{equation}
-A strict upper bound below the right-hand side on the entire cube therefore rules out such a run on every input. The dimension of the cube is independent of the numbers of actions and rounds.
+Here $\langle\cdot\rangle$ denotes the time average on $[0,S]$. A uniform upper bound on the cube suffices for the earlier guarantee. At $\besttarget$ we bound the average more closely by identifying where an actual trajectory can spend time. The dimension of the cube is independent of the numbers of actions and rounds.
 
 \subsection{Why two moments control the separation error}
 Extend the slopes used in the analysis to a piecewise constant function $a(t)$ on $[0,S]$.
-For Theorem~\ref{thm:upper}, take $a(t)=\min\{M_*,\max(1/4,c_v)\}$ on the time interval corresponding to discrete round $v$. By Section~\ref{sec:round-slope}, substituting $M_*$ for $M$ in~\eqref{eq:AB} gives coefficients $A,B$ that bound the affine loss in every round after the first $t_0$. We charge the first $t_0$ rounds separately. For each past time, the integral of its nonnegative kernel weights over all future times is at most $12$. Thus we may take
+For the full-cube analysis at $s=\formaltarget$, take $a(t)=\min\{M_*,\max(1/4,c_v)\}$ on the time interval corresponding to discrete round $v$. By Section~\ref{sec:round-slope}, substituting $M_*$ for $M$ in~\eqref{eq:AB} gives coefficients $A,B$ that bound the affine loss in every round after the first $t_0$. We charge the first $t_0$ rounds separately. For each past time, the integral of its nonnegative kernel weights over all future times is at most $12$. Thus we may take
 \[
  E_{\rm init}=12\kappa(1-s)(M-M_*)\,t_0/T<10^{-20}.
 \]
@@ -48,9 +50,9 @@ Every scale at the same feedback time $\tau$ shares $\eta$. We may therefore sum
 For fixed $z$, abbreviate $f=f(z)$. Fixing the two profile means $u,v$ determines the first moment $L_1=(fu+v)/2$. In the second moment the squared means contribute $(fu^2+v^2)/2$, and the remaining terms are the weighted variances of the fast and slow parts. The reference reduction already contains $-rL_2$, leaving $-(r-B)L_2$ after we add $BL_2$. Any increase in the payoff obtained by relaxing the profile constraints must therefore be assessed together with the variance penalty. On the slow scales we express the positive payoff and the variance penalty from strong concavity as functions of the same profile, then bound their sum to obtain~\eqref{eq:joint}. On the fast scales let $I_2=\int_0^{2/3}(c_t-u)^2$. Appendix~\ref{sec:joint-head} partitions the range of $I_2$ into six intervals. Each interval bounds the attainable payoff and specifies how much the negative quadratic term subtracts. We take the worst bound over these intervals. Two potentials adjust the coefficients of $u-z$ and $z-v$. The boundary errors from their time averages enter $E_{\rm time}$ (Appendix~\ref{sec:variance-ledger}). Together these estimates give the upper bound $\mathcal H$ for every profile.
 
 To see where we take the final supremum, let $F(t)$ be the support-function payoff along the original trajectory at time $t$, plus the first- and second-moment terms and minus the potential corrections. If all tests fail, the separation inequalities give $0\le\langle F\rangle+E_{\rm time}+E_{\rm init}$. The scale estimates give the pointwise bound $F(t)\le\mathcal H(z(t),u(t),v(t))$. A uniform bound on the cube therefore bounds the mean score along the actual trajectory and proves~\eqref{eq:failure-criterion}. At each time we may use the separating weight and variance interval associated with that time's feedback.
-For $s=\besttarget$, the two interval programs in Appendix~\ref{sec:cross-bound} each cover the entire cube and yield
+For $s=\formaltarget$, the two interval programs in Appendix~\ref{sec:cross-bound} each cover the entire cube and yield
 \[
  \sup_{I^3}\mathcal H\le-10^{-6},\qquad
  E_{\rm time}+E_{\rm init}<5.5\cdot10^{-8}.
 \]
-These bounds contradict the necessary condition for failure throughout the run. By Section~\ref{sec:alg}, the rational strategy pair returned on exit meets the target for the original payoff matrices, and both the bit running time and the output length are polynomial in the input bit length. This proves Theorem~\ref{thm:upper}.
+These bounds contradict the necessary condition for failure throughout the run. By Section~\ref{sec:alg}, the rational strategy pair returned on exit meets the target for the original payoff matrices, and both the bit running time and the output length are polynomial in the input bit length. This proves the all-input guarantee at $\formaltarget$. Section~\ref{sec:localized35} obtains Theorem~\ref{thm:upper} by restricting the attainable slow-scale mean $v(t)$ in the pointwise bound $F(t)\le\mathcal H(z(t),u(t),v(t))$.

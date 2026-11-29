@@ -1,0 +1,408 @@
+{
+  "complete": true,
+  "programs": 40,
+  "representations": 2,
+  "overall_sha256": "5db94c9035c25811d633843585fbe7ad047040d9b6440c468ce67f50fd73f897",
+  "slots": {
+    "A/accelerated": {
+      "instructions": 25,
+      "result_register": 24,
+      "sha256": "dd814065582945ac5dc73dda5f18ed75881165cac313fd13723b313b350d1a41"
+    },
+    "A/canonical": {
+      "instructions": 25,
+      "result_register": 24,
+      "sha256": "cf333563e13c7c2cc57cc69ece2083c2485bd5e887c0c562c77da4dc03d06aaf"
+    },
+    "B/accelerated": {
+      "instructions": 22,
+      "result_register": 21,
+      "sha256": "551420bd891086ea8952dbd2ef75555ff202e3176ff6182b4e144f50498887b9"
+    },
+    "B/canonical": {
+      "instructions": 22,
+      "result_register": 21,
+      "sha256": "a9c415806ed887f0af7f4bed8ac760c50baa0775812ae7ec405d437cf6f74eb4"
+    },
+    "base.0.0/accelerated": {
+      "instructions": 384,
+      "result_register": 383,
+      "sha256": "85710eb330cdd748f1a1f089f2ec5d5f841901a39d30afc42abaaff2e5a843a3"
+    },
+    "base.0.0/canonical": {
+      "instructions": 384,
+      "result_register": 383,
+      "sha256": "39df85aadf7adc352ad83ea362533c8419ade216e9b892c7a382d5fb14ce8b3a"
+    },
+    "base.0.1/accelerated": {
+      "instructions": 218,
+      "result_register": 217,
+      "sha256": "61a17d6a891f698f5de4f6cae74157546d89a26e16bbf9b20c05b5813d8cc4e1"
+    },
+    "base.0.1/canonical": {
+      "instructions": 218,
+      "result_register": 217,
+      "sha256": "3f0f4aecc55354635a74c40d78d8085d2835b1c7bd8b454c26946c26ed0846f7"
+    },
+    "base.0.2/accelerated": {
+      "instructions": 213,
+      "result_register": 212,
+      "sha256": "2c4c48508170df7d1ee7f19af65aabd0d6f257662df00b9ef8797295c08cd397"
+    },
+    "base.0.2/canonical": {
+      "instructions": 213,
+      "result_register": 212,
+      "sha256": "c9a946a309a587913ceb9dc015fc2c9ee0c1a553062f16db92ef52d283f8735f"
+    },
+    "base.1.0/accelerated": {
+      "instructions": 393,
+      "result_register": 392,
+      "sha256": "bc52568223426bac365d64c8f458e82111225264b4861feaef8b356547480fa2"
+    },
+    "base.1.0/canonical": {
+      "instructions": 393,
+      "result_register": 392,
+      "sha256": "46615e137b723be3656b618901df2d3a93c436e4196d061361b1832adfe8d091"
+    },
+    "base.1.1/accelerated": {
+      "instructions": 227,
+      "result_register": 226,
+      "sha256": "9816bfc009128f8db5a74b43c56a0087ffbfa81abd9e8fdcd2df28a983509277"
+    },
+    "base.1.1/canonical": {
+      "instructions": 227,
+      "result_register": 226,
+      "sha256": "50923d4413cd445513d7cc20f41dd6f06506bcea4f0fccf2bdc88cd3d1289e1a"
+    },
+    "base.1.2/accelerated": {
+      "instructions": 222,
+      "result_register": 221,
+      "sha256": "0d30e6a6b2210803a061a96a32141542d6beb34ed5274058042dcdc50317a59f"
+    },
+    "base.1.2/canonical": {
+      "instructions": 222,
+      "result_register": 221,
+      "sha256": "086d584e393cc68e66c83710db9abb704e0d3d5429ddee75f6b02a6d659e663b"
+    },
+    "base.2.0/accelerated": {
+      "instructions": 392,
+      "result_register": 391,
+      "sha256": "0a2add3bfa7c75d80f3955c9f8bff929357e1035f3d5305851b63ecf3954154b"
+    },
+    "base.2.0/canonical": {
+      "instructions": 392,
+      "result_register": 391,
+      "sha256": "4f389693e3a9cb79c297ceddf5810debcf4297af958920f94ca56483034219f8"
+    },
+    "base.2.1/accelerated": {
+      "instructions": 226,
+      "result_register": 225,
+      "sha256": "96b32d49e697948294939a15b71c114ee746f883b2fad215364c156f25d8c88c"
+    },
+    "base.2.1/canonical": {
+      "instructions": 226,
+      "result_register": 225,
+      "sha256": "70521841c6c3c5ede28c656fe712d47df9edcc7b47235c5dc660a4bdbc48c1d0"
+    },
+    "base.2.2/accelerated": {
+      "instructions": 222,
+      "result_register": 221,
+      "sha256": "a4fbb8bd7bb55329d44f4dcc31735cc0eec29f6fac7e42e1f939abeb3dd78823"
+    },
+    "base.2.2/canonical": {
+      "instructions": 222,
+      "result_register": 221,
+      "sha256": "6acf32fc47a50809f3a03067a5f615f6bc97b180175439a15c704b18b228282f"
+    },
+    "base.3.0/accelerated": {
+      "instructions": 385,
+      "result_register": 384,
+      "sha256": "7fc6fd66986357591da55db32c30851206aa13359475b7064988e9b6f18e81bb"
+    },
+    "base.3.0/canonical": {
+      "instructions": 385,
+      "result_register": 384,
+      "sha256": "64c7bc9667f3ac7d4c6d73b4c828c0b5ee426459853b94ef6d995684bea50941"
+    },
+    "base.3.1/accelerated": {
+      "instructions": 219,
+      "result_register": 218,
+      "sha256": "dbfe83b125c9ae83d38765adde20c022222605455cc2b9218552e9094b397bfe"
+    },
+    "base.3.1/canonical": {
+      "instructions": 219,
+      "result_register": 218,
+      "sha256": "bbee34d4bc437b63401997a236fb8011152c0b580f0d62eb3730bfcee3c534e4"
+    },
+    "base.3.2/accelerated": {
+      "instructions": 214,
+      "result_register": 213,
+      "sha256": "caa9a92e77e86b8da7be5e7f4cd1d5c892ac80c74443bb8b45a656587849b77b"
+    },
+    "base.3.2/canonical": {
+      "instructions": 214,
+      "result_register": 213,
+      "sha256": "ecf3c075218297b7db26b66cc7b150ef539058e7cc3dff440fafb03001611623"
+    },
+    "cap/accelerated": {
+      "instructions": 10,
+      "result_register": 9,
+      "sha256": "7e500ecdf1c09f98a59bd98d7660f8984759a5fa5bf23e4637ba315e07cf504b"
+    },
+    "cap/canonical": {
+      "instructions": 10,
+      "result_register": 9,
+      "sha256": "e9a4d43b039f60e1f49ccdb3eed7767925a3a8e6db14ffae82c09e003d96cbed"
+    },
+    "fallback/accelerated": {
+      "instructions": 1068,
+      "result_register": 1067,
+      "sha256": "8f04b300865f81036c03272a3886256952fc28efc5efd1353484ffdba485b71a"
+    },
+    "fallback/canonical": {
+      "instructions": 1068,
+      "result_register": 1067,
+      "sha256": "5f956a3ab79548d1d89bd3670104662bbfea2f12164889afd4174e13f744dda0"
+    },
+    "gain.0.0/accelerated": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "e9a1e025334d90c8e749906308ab859bd22b5d8da688095a4321d90a4878126b"
+    },
+    "gain.0.0/canonical": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "a789ea8a033954fdcc638d8b3ddcc0244e8dbcc6500ba72e47659d76b943fadc"
+    },
+    "gain.0.1/accelerated": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "36431cbd6239e29397c854cb14c8468516bdf32b88bdd71cc26856debd2f47f0"
+    },
+    "gain.0.1/canonical": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "10c6103e1d06d01b0c3ae6df4897301fec44eb2ae2a7749813dea860392c2ac5"
+    },
+    "gain.0.2/accelerated": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "8f7c135275f8c390c852f97f3621cc50f5f3e671f68c06a3d3b53dbe698a126b"
+    },
+    "gain.0.2/canonical": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "04fe18e5ca457f957c5ee80fc248242418c3ecb5f442ef95f56f57343b81810e"
+    },
+    "gain.0.3/accelerated": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "2b08cdfdb601af314fc315b85597c8e10974a5c5349d3b53ae2f07700a2fabaf"
+    },
+    "gain.0.3/canonical": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "9604171d473a008883643fafd87a7fa01831aaf9d73240af8960868dde5df8fc"
+    },
+    "gain.0.4/accelerated": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "b085e694ed895b5161285dcb2ae3debf6657ab58f5745c7df46e3f836c8d1087"
+    },
+    "gain.0.4/canonical": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "af2652faa227a19b7550ae7e672392ce04cf624956eee3e3be2f5e8373204f1e"
+    },
+    "gain.0.5/accelerated": {
+      "instructions": 1281,
+      "result_register": 1280,
+      "sha256": "d3acecb38197e30cdb8d46a88733e7668220ab7ee28bf213205f78f3cd3858e1"
+    },
+    "gain.0.5/canonical": {
+      "instructions": 1281,
+      "result_register": 1280,
+      "sha256": "d8c3275cbe0bd658e7978d3fa072e3b6451f155502800d128ae08cc439f5ed9b"
+    },
+    "gain.1.0/accelerated": {
+      "instructions": 1292,
+      "result_register": 1291,
+      "sha256": "90a6ee7b43b3abc284514467f12dc1c4c97219c086097b8e5e9ff4a50659f362"
+    },
+    "gain.1.0/canonical": {
+      "instructions": 1292,
+      "result_register": 1291,
+      "sha256": "3217bc3c34958a2ab4a106138bd0cbb06168fe53b60c66db283639b85b7ee22b"
+    },
+    "gain.1.1/accelerated": {
+      "instructions": 1293,
+      "result_register": 1292,
+      "sha256": "80d1679204cacb9decc0e47b2461bd53073d261a38765f34b2b77f150fa8aba1"
+    },
+    "gain.1.1/canonical": {
+      "instructions": 1293,
+      "result_register": 1292,
+      "sha256": "3716d42157319ba87c2a42e4cc2082ae76d6038ca217221edb6ca057da1bc51d"
+    },
+    "gain.1.2/accelerated": {
+      "instructions": 1293,
+      "result_register": 1292,
+      "sha256": "5c9dfaf96f430731736616ae7b4decb2f399e1e47032122f0925573b486fb4bc"
+    },
+    "gain.1.2/canonical": {
+      "instructions": 1293,
+      "result_register": 1292,
+      "sha256": "b0c962b6418202b85da074adb04abdf374528a946aaf53e681e8f05b15635cd7"
+    },
+    "gain.1.3/accelerated": {
+      "instructions": 1292,
+      "result_register": 1291,
+      "sha256": "a0a98432a3214f6e10dfe3795da4e2d84f446e65e90cb9c11beb51f710d1e797"
+    },
+    "gain.1.3/canonical": {
+      "instructions": 1292,
+      "result_register": 1291,
+      "sha256": "d7a4e8063ae05e85d2aeeab100ba0e562006428d546882948532d4ff21911b4c"
+    },
+    "gain.1.4/accelerated": {
+      "instructions": 1292,
+      "result_register": 1291,
+      "sha256": "5b6b11d348fc3c88129806f402fdb6673f658b678f97cf356541f3a979bdb2a7"
+    },
+    "gain.1.4/canonical": {
+      "instructions": 1292,
+      "result_register": 1291,
+      "sha256": "203618ede4cc0e038d421a1966faaaad9e722a5f074a18be18034eb94050de8a"
+    },
+    "gain.1.5/accelerated": {
+      "instructions": 1291,
+      "result_register": 1290,
+      "sha256": "b2a5340dc90f11ff9050ecdb56a96a9413c7a55a1d3623aa7b23a4e291899af8"
+    },
+    "gain.1.5/canonical": {
+      "instructions": 1291,
+      "result_register": 1290,
+      "sha256": "aebee5ab208463574b30baf3e00795e768f7dddf1c2f602435c82b38da5f5099"
+    },
+    "gain.2.0/accelerated": {
+      "instructions": 1290,
+      "result_register": 1289,
+      "sha256": "a44c785242f45fb76e7ba5b8befdc4058c442e2fc77246609928582d3489ea94"
+    },
+    "gain.2.0/canonical": {
+      "instructions": 1290,
+      "result_register": 1289,
+      "sha256": "241a83b8f426bf78f5c8f46c7c7a8395150ec898c1d48c00ed095e3a0e939bce"
+    },
+    "gain.2.1/accelerated": {
+      "instructions": 1291,
+      "result_register": 1290,
+      "sha256": "92332150d39686717f2004659a0edfe6a438ab69cce6308e06e7a8b81642aaee"
+    },
+    "gain.2.1/canonical": {
+      "instructions": 1291,
+      "result_register": 1290,
+      "sha256": "b9d65974c532c030f70b832f5977057fbbc2f1fdf58a93844320dda1309a0fcc"
+    },
+    "gain.2.2/accelerated": {
+      "instructions": 1291,
+      "result_register": 1290,
+      "sha256": "0d150e969fbe119ded22778b8ae8a69fa3bb6b32fdbce2fbb1d023f30575f824"
+    },
+    "gain.2.2/canonical": {
+      "instructions": 1291,
+      "result_register": 1290,
+      "sha256": "5fcd31386c2b0a315a27c67827679ed87a7e1c1d9b624e8b4b7b04a6abc47cfa"
+    },
+    "gain.2.3/accelerated": {
+      "instructions": 1290,
+      "result_register": 1289,
+      "sha256": "074b657e4509857f59cd74f4042aeb883211b3ad5d489a6519b6150dda2e8207"
+    },
+    "gain.2.3/canonical": {
+      "instructions": 1290,
+      "result_register": 1289,
+      "sha256": "5225b6f63997f3d97024395f50f6a682409f53b043ec6207431b7f4c005218f7"
+    },
+    "gain.2.4/accelerated": {
+      "instructions": 1290,
+      "result_register": 1289,
+      "sha256": "04537b3a6be3999c7448b2cae616113cc665383f88b629d01dcd63ccaf6eb29f"
+    },
+    "gain.2.4/canonical": {
+      "instructions": 1290,
+      "result_register": 1289,
+      "sha256": "6b45aa3d8a2d38d5ebc9519bae271685b28e853cf6ea805fc2701353e259e609"
+    },
+    "gain.2.5/accelerated": {
+      "instructions": 1289,
+      "result_register": 1288,
+      "sha256": "72859e8f86341d66a02e9acfeade277b2540bb2d4e9bda6fda0f3c7dc8c470e7"
+    },
+    "gain.2.5/canonical": {
+      "instructions": 1289,
+      "result_register": 1288,
+      "sha256": "3420d0004ec5a8b96b88d1504aad28ce996dd1bf7b0e488502991be23ee39b20"
+    },
+    "gain.3.0/accelerated": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "ee624e88fcc52178b49242646f8d0c7ef188e37d1d510c9beaa139057f4ffc87"
+    },
+    "gain.3.0/canonical": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "3422bd5091ad69f1e92ec47d94ed84d6dee51b7579d3f1ca7f7591899242b3ac"
+    },
+    "gain.3.1/accelerated": {
+      "instructions": 1284,
+      "result_register": 1283,
+      "sha256": "ef1eba802955a00e229961f02ec54e19d1a9d92014492ad3a0deb1b5500740d4"
+    },
+    "gain.3.1/canonical": {
+      "instructions": 1284,
+      "result_register": 1283,
+      "sha256": "7c6a4c84c3045b0c7eab1199b845d2e13e48b6eba734ec0f008248ce9f5186e3"
+    },
+    "gain.3.2/accelerated": {
+      "instructions": 1284,
+      "result_register": 1283,
+      "sha256": "1bbffc1932fe30b0e9f2a69c4a93916c1d493f6e91b2e2968f3e66fe90cb4314"
+    },
+    "gain.3.2/canonical": {
+      "instructions": 1284,
+      "result_register": 1283,
+      "sha256": "a419d5154768376f39823eca015d5390bfafe32e897946cb90acc1ffd69b6725"
+    },
+    "gain.3.3/accelerated": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "1abb5fbec6e76dc0be0369780d03017c2b3ee256a9fc6a01ba31e12625e35b8f"
+    },
+    "gain.3.3/canonical": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "650216c2a9f61dc0e3b170892aa6980c5978c62f5407a8b6ce4c398cfa64c5e9"
+    },
+    "gain.3.4/accelerated": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "a9e9a63ce275612fbd67c3e49546457d03017fccd54ce782c5cabbd5d8245cf5"
+    },
+    "gain.3.4/canonical": {
+      "instructions": 1283,
+      "result_register": 1282,
+      "sha256": "2f01a5b492235a24cc79148acd9559fd27966a21a4d41eddbcccb9b87fd46b18"
+    },
+    "gain.3.5/accelerated": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "1060b75a67afe7119c784a14830e67e4f6bcde74358084dd772936434c33ec6f"
+    },
+    "gain.3.5/canonical": {
+      "instructions": 1282,
+      "result_register": 1281,
+      "sha256": "561ae368138bab3bda1edfe9ccf015d26298492e13073fcb2e33092b5261bfe2"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "03A/exact-LP/all-input/3967-20000",
+  "precision": "3967/20000",
+  "reviewed_solver": "PaperAlgorithm.paperOutput",
+  "evidence_kind": "checkpoint-entry",
+  "reviewer": "Independent Codex reviewer for 03A, distinct from the proof implementation agents",
+  "module": "New35.AllGames",
+  "theorem": "Feedback.New35.all_games",
+  "signature": "∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n] (R C : Fin m → Fin n → ℚ), (∀ (i : Fin m) (j : Fin n), 0 ≤ R i j ∧ R i j ≤ 1) → (∀ (i : Fin m) (j : Fin n), 0 ≤ C i j ∧ C i j ≤ 1) → Feedback.New35.Result R C",
+  "accepted_native_count": 902,
+  "accepted_borrowed_count": 83,
+  "accepted_integrated_count": 142,
+  "isolated_fresh_count": 4,
+  "closure_sha256": "ca454b92c26de282dc06116c19e94a58e3cf2f9e1dfbdb76630f916dfe1ab3a8",
+  "receipts_sha256": "cfdb34b1c28854e5d83a171cf9bb399cde6d7fe8f8b737cfd07caf8d8e9343d7",
+  "input_receipts_sha256": "7536638fcbe28fa22c9c2e859aa671658f9640a67096fab41bceeada12ece336",
+  "report_sha256": "4d5ea76938b3100d64440beaf2bd10b6a06db0b669f121628d2dbef0173780e4",
+  "theorems_sha256": "ee2eac16a00de46e347f7612de7904cddb924737f7800f59b9899a639ae6b99c",
+  "root_source_sha256": "bf6c2fac6c518c4dfc10901b3f8d10d0f192e4311c91e02c351c17c801cf2d15",
+  "reconciliation_sha256": {
+    "qacheck-all-games.json": "aa15900df739208b2e290b7a2edc211e24cfa729b75a6b26720648650db2eb04",
+    "qacheck-cube.json": "b8a9dab6adbe249e8186a2e407c23df5440ba88bf6b3e3f571f1e05870425988",
+    "qacheck-corner.json": "70a8d371b4179cb08f6723348b4a4fbff538b6bd863c5e82dc03caf59bdf19b6"
+  },
+  "reviewed_standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "approved": true,
+  "semantic_review": "I inspected the unconditioned theorem and expanded Result and accuracy printed by Lean 4.33.1. For every pair of positive dimensions and explicit rational [0,1] payoff matrices, the exact rational LP paperOutput on Clock.long returns two rational probability vectors. Gains against all unilateral real mixed deviations are at most 3967/20000. The security minimizer comes from the same initialized saddle. The frozen argument uses cut 3/20, gamma 114999/1000000 and floor 17/64. I independently matched all 902 named compiler-evaluated obligations to both the all-games and restricted-cube outputs; the separate quarter-corner theorem has none. Each theorem uses the three standard logical axioms. All 409 source and transitive source fingerprints, all selected object hashes, all recorded final command exits and the four isolated kernel replay lines matched. This is a two-stage check, drawing on 83 source-matched public objects. The forest kernel replay covered 2714 declarations from 137 modules. Native evaluation trusts the Lean runtime and compiler, with the native accelerator also relying on its C toolchain. Polynomial bit complexity and the independent parameter choices used in the paper are identified separately; the inexact executable's verified tolerance remains 0.198515."
+}

@@ -1,0 +1,18 @@
+03A 的慢滤波分支证明，普通加性遗憾 0.19835
+
+证明使用既有 03A 的解析归约。occupancy/README.md 推出持续失败在预热后
+必有 v > 0.26639。早期区间的占比小于 2×10^-52，取全域上界 100，
+换用分段上界的代价小于 2.1×10^-50。局部覆盖仅要求 v 至少达到 53/200。
+参数以 candidate.json 为准。两种算术共用这一数学推导。
+
+需要标准 Python 3 和支持 GNU __int128 的 C++17 g++。在解压后的根目录运行
+  python -B occupancy/ledger.py
+  python -B occupancy/check_faces.py
+  python -B cross29_tune/cover.py candidate.json --vmin 53/200 --cut .1591
+所有标量计算和两套覆盖都会重新运行。仅为便于在独立目录重放，最后一个脚本
+读取随包附带的底稿。原稿出处在 base-03A/README.txt，原文件哈希由程序核实。
+completed.log 记录本机完整运行。本次尚未作端到端 Lean 形式化。
+
+本次整数证书同时分片核对。复现相同的分片划分请运行
+  python -B cross29_tune/cover.py candidate.json --vmin 53/200 --cut .1591 --mode cube --shards 12
+结果见 completed-shards.log。上面的默认命令采用串行划分，叶区间数可有差异。

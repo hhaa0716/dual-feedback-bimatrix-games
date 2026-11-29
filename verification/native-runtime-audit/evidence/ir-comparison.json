@@ -1,0 +1,859 @@
+{
+  "complete_piece_inventory": true,
+  "ir_equality_for_reachable_project_symbols": false,
+  "group_count": 131,
+  "piece_count": 902,
+  "predicate_counts": {
+    "fastPass": 894,
+    "pass": 8
+  },
+  "module_symbol_count": {
+    "FastCubeMachine": 65,
+    "FastCubeTrace": 5,
+    "FastCubeValues": 6,
+    "Feedback.Cube.CenterCheck": 11,
+    "Feedback.Cube.Cover": 19,
+    "Feedback.Cube.DAG": 46,
+    "Feedback.Cube.DAGProgramSpecs": 9,
+    "Feedback.Cube.Interval": 25,
+    "Feedback.Cube.JetExpr": 5,
+    "Feedback.Cube.Radical": 7,
+    "Feedback.Cube.Secant": 37,
+    "Feedback35.Cube.DAGBase0": 1520,
+    "Feedback35.Cube.DAGBase1": 1571,
+    "Feedback35.Cube.DAGBase2": 1566,
+    "Feedback35.Cube.DAGBase3": 1526,
+    "Feedback35.Cube.DAGBin0": 2855,
+    "Feedback35.Cube.DAGBin1": 2858,
+    "Feedback35.Cube.DAGBin2": 2858,
+    "Feedback35.Cube.DAGBin3": 2855,
+    "Feedback35.Cube.DAGBin4": 2854,
+    "Feedback35.Cube.DAGBin5": 2852,
+    "Feedback35.Cube.DAGEndpoints": 108,
+    "Feedback35.Cube.DAGLeaf": 6,
+    "Feedback35.Cube.DAGLeafCore": 26,
+    "Feedback35.Cube.DAGPrograms": 4,
+    "Feedback35.Cube.DAGStaticFallback": 2291,
+    "Feedback35.Cube.FiniteGains": 8,
+    "Feedback35.Cube.ForestInterface": 9,
+    "Feedback35.Cube.RefineCheck": 4,
+    "Leaf35FastCore": 27,
+    "Leaf35FastLeaf": 4,
+    "Leaf35FastPass": 9,
+    "NativeForest.Shape": 6
+  },
+  "project_symbols_read": 31086,
+  "reachable_symbols": 26052,
+  "project_runtime_differences": {
+    "Feedback.Cube.DAG.Programs.u._closed_0": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "absent",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.cap",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_21",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_20",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_19",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v1",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v1._closed_0",
+        "Feedback.Cube.DAG.Programs.u._closed_0"
+      ]
+    },
+    "Feedback.Cube.DAG.Programs.v._closed_0": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "absent",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.A",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_57",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_56",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v2",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v2._closed_0",
+        "Feedback.Cube.DAG.Programs.v._closed_0"
+      ]
+    },
+    "Feedback.Cube.DAG.Programs.z._closed_0": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "absent",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.A",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_57",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_56",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_55",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_54",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_53",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_52",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v0",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v0._closed_0",
+        "Feedback.Cube.DAG.Programs.z._closed_0"
+      ]
+    },
+    "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v0": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "changed",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.A",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_57",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_56",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_55",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_54",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_53",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_52",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v0"
+      ]
+    },
+    "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v0._closed_0": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "changed",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.A",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_57",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_56",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_55",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_54",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_53",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_52",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v0",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v0._closed_0"
+      ]
+    },
+    "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v1": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "changed",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.cap",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_21",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_20",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_19",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v1"
+      ]
+    },
+    "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v1._closed_0": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "changed",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.cap",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_21",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_20",
+        "Feedback.Cube.New35.DAG.Programs.cap._closed_19",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v1",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v1._closed_0"
+      ]
+    },
+    "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v2": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "changed",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.A",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_57",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_56",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v2"
+      ]
+    },
+    "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v2._closed_0": {
+      "owner": "Feedback.Cube.DAGProgramSpecs",
+      "state": "changed",
+      "chain": [
+        "<concrete axiom type>",
+        "Feedback.Cube.New35.pass",
+        "Feedback.Cube.New35.pass._redArg",
+        "Feedback.Cube.New35.pass._redArg._closed_0",
+        "Feedback.Cube.New35.pass._redArg._lam_0._boxed",
+        "Feedback.Cube.New35.pass._redArg._lam_0",
+        "Feedback.Cube.New35.checkObjectiveDAG",
+        "Feedback.Cube.New35.verifiedLibrary",
+        "Feedback.Cube.New35.verifiedLibrary._closed_2",
+        "Feedback.Cube.New35.DAG.Programs.A",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_57",
+        "Feedback.Cube.New35.DAG.Programs.A._closed_56",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v2",
+        "_private.Feedback.Cube.DAGProgramSpecs.0.Feedback.Cube.DAG.v2._closed_0"
+      ]
+    }
+  },
+  "reachable_ir_externs": [],
+  "all_module_symbol_states": {
+    "FastCubeBridge": {},
+    "FastCubeMachine": {
+      "equal": 278
+    },
+    "FastCubeTrace": {
+      "equal": 29
+    },
+    "FastCubeValues": {
+      "equal": 6
+    },
+    "Feedback.Clocks": {
+      "absent": 38
+    },
+    "Feedback.Cube.BranchExpr": {
+      "absent": 78
+    },
+    "Feedback.Cube.CenterCheck": {
+      "equal": 16
+    },
+    "Feedback.Cube.Cover": {
+      "equal": 190
+    },
+    "Feedback.Cube.DAG": {
+      "equal": 223
+    },
+    "Feedback.Cube.DAGProgramSpecs": {
+      "equal": 133,
+      "absent": 28,
+      "changed": 7
+    },
+    "Feedback.Cube.DAGStatic": {
+      "equal": 11
+    },
+    "Feedback.Cube.ElementaryExpr": {
+      "absent": 204
+    },
+    "Feedback.Cube.Expr": {
+      "equal": 43
+    },
+    "Feedback.Cube.GainExpr": {
+      "absent": 225
+    },
+    "Feedback.Cube.HeadAndTailExpr": {
+      "absent": 193
+    },
+    "Feedback.Cube.Interval": {
+      "equal": 51
+    },
+    "Feedback.Cube.JetExpr": {
+      "equal": 15
+    },
+    "Feedback.Cube.Objective": {
+      "absent": 12
+    },
+    "Feedback.Cube.Radical": {
+      "equal": 7
+    },
+    "Feedback.Cube.Secant": {
+      "equal": 42
+    },
+    "Feedback.Drift": {},
+    "Feedback.ErrorLedger": {
+      "absent": 4
+    },
+    "Feedback.Failure": {},
+    "Feedback.Tail": {},
+    "Feedback.TailFunctional": {},
+    "Feedback.TailIntegrals": {},
+    "Feedback.TailPrefix": {},
+    "Feedback35.Cube.BranchExpr": {
+      "equal": 78
+    },
+    "Feedback35.Cube.DAGBase0": {
+      "equal": 1520
+    },
+    "Feedback35.Cube.DAGBase1": {
+      "equal": 1571
+    },
+    "Feedback35.Cube.DAGBase2": {
+      "equal": 1566
+    },
+    "Feedback35.Cube.DAGBase3": {
+      "equal": 1526
+    },
+    "Feedback35.Cube.DAGBin0": {
+      "equal": 2859
+    },
+    "Feedback35.Cube.DAGBin1": {
+      "equal": 2862
+    },
+    "Feedback35.Cube.DAGBin2": {
+      "equal": 2862
+    },
+    "Feedback35.Cube.DAGBin3": {
+      "equal": 2859
+    },
+    "Feedback35.Cube.DAGBin4": {
+      "equal": 2858
+    },
+    "Feedback35.Cube.DAGBin5": {
+      "equal": 2856
+    },
+    "Feedback35.Cube.DAGEndpoints": {
+      "equal": 108
+    },
+    "Feedback35.Cube.DAGFallback": {},
+    "Feedback35.Cube.DAGLeaf": {
+      "equal": 6
+    },
+    "Feedback35.Cube.DAGLeafCore": {
+      "equal": 55
+    },
+    "Feedback35.Cube.DAGProgramSpecs": {
+      "equal": 28
+    },
+    "Feedback35.Cube.DAGPrograms": {
+      "equal": 4
+    },
+    "Feedback35.Cube.DAGStaticFallback": {
+      "equal": 2291
+    },
+    "Feedback35.Cube.ElementaryExpr": {
+      "equal": 215
+    },
+    "Feedback35.Cube.FiniteGains": {
+      "equal": 16
+    },
+    "Feedback35.Cube.Forest.Group00_000": {
+      "equal": 27
+    },
+    "Feedback35.Cube.Forest.Group01_000": {
+      "equal": 14
+    },
+    "Feedback35.Cube.Forest.Group02_000": {
+      "equal": 20
+    },
+    "Feedback35.Cube.Forest.Group03_000": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group04_000": {
+      "equal": 36
+    },
+    "Feedback35.Cube.Forest.Group04_001": {
+      "equal": 9
+    },
+    "Feedback35.Cube.Forest.Group05_000": {
+      "equal": 16
+    },
+    "Feedback35.Cube.Forest.Group06_000": {
+      "equal": 22
+    },
+    "Feedback35.Cube.Forest.Group07_000": {
+      "equal": 14
+    },
+    "Feedback35.Cube.Forest.Group08_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group09_000": {
+      "equal": 14
+    },
+    "Feedback35.Cube.Forest.Group10_000": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group11_000": {
+      "equal": 14
+    },
+    "Feedback35.Cube.Forest.Group12_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group13_000": {
+      "equal": 14
+    },
+    "Feedback35.Cube.Forest.Group14_000": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group15_000": {
+      "equal": 14
+    },
+    "Feedback35.Cube.Forest.Group16_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group17_000": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group18_000": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group19_000": {
+      "equal": 16
+    },
+    "Feedback35.Cube.Forest.Group20_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group21_000": {
+      "equal": 22
+    },
+    "Feedback35.Cube.Forest.Group22_000": {
+      "equal": 20
+    },
+    "Feedback35.Cube.Forest.Group23_000": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group24_000": {
+      "equal": 30
+    },
+    "Feedback35.Cube.Forest.Group24_001": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group24_002": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group24_003": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group24_004": {
+      "equal": 33
+    },
+    "Feedback35.Cube.Forest.Group24_005": {
+      "equal": 33
+    },
+    "Feedback35.Cube.Forest.Group24_006": {
+      "equal": 27
+    },
+    "Feedback35.Cube.Forest.Group24_007": {
+      "equal": 27
+    },
+    "Feedback35.Cube.Forest.Group24_008": {
+      "equal": 39
+    },
+    "Feedback35.Cube.Forest.Group24_009": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group24_010": {
+      "equal": 39
+    },
+    "Feedback35.Cube.Forest.Group24_011": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group24_012": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group24_013": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group24_014": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group24_015": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group24_016": {
+      "equal": 30
+    },
+    "Feedback35.Cube.Forest.Group24_017": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group24_018": {
+      "equal": 29
+    },
+    "Feedback35.Cube.Forest.Group24_019": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group24_020": {
+      "equal": 42
+    },
+    "Feedback35.Cube.Forest.Group24_021": {
+      "equal": 36
+    },
+    "Feedback35.Cube.Forest.Group24_022": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group24_023": {
+      "equal": 6
+    },
+    "Feedback35.Cube.Forest.Group25_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group26_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group27_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group28_000": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_001": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_002": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group28_003": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group28_004": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_005": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_006": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_007": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_008": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_009": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_010": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_011": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_012": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_013": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_014": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_015": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_016": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_017": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_018": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_019": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_020": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_021": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_022": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_023": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_024": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_025": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_026": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_027": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_028": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_029": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_030": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_031": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_032": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_033": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_034": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_035": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_036": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_037": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_038": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_039": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_040": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_041": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_042": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_043": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_044": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_045": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_046": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_047": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_048": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_049": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_050": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_051": {
+      "equal": 15
+    },
+    "Feedback35.Cube.Forest.Group28_052": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_053": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_054": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_055": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_056": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group28_057": {
+      "equal": 12
+    },
+    "Feedback35.Cube.Forest.Group28_058": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_059": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_060": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_061": {
+      "equal": 21
+    },
+    "Feedback35.Cube.Forest.Group28_062": {
+      "equal": 18
+    },
+    "Feedback35.Cube.Forest.Group28_063": {
+      "equal": 27
+    },
+    "Feedback35.Cube.Forest.Group28_064": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group28_065": {
+      "equal": 30
+    },
+    "Feedback35.Cube.Forest.Group28_066": {
+      "equal": 9
+    },
+    "Feedback35.Cube.Forest.Group29_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group30_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group31_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group32_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group33_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group34_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group35_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group36_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group37_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group38_000": {
+      "equal": 24
+    },
+    "Feedback35.Cube.Forest.Group39_000": {
+      "equal": 75
+    },
+    "Feedback35.Cube.Forest.Group39_001": {
+      "equal": 12
+    },
+    "Feedback35.Cube.ForestInterface": {
+      "equal": 13
+    },
+    "Feedback35.Cube.GainCheck": {
+      "equal": 17
+    },
+    "Feedback35.Cube.GainExpr": {
+      "equal": 228
+    },
+    "Feedback35.Cube.Geometry": {
+      "equal": 9
+    },
+    "Feedback35.Cube.HeadAndTailExpr": {
+      "equal": 196
+    },
+    "Feedback35.Cube.LeafCheck": {
+      "equal": 2
+    },
+    "Feedback35.Cube.Objective": {
+      "equal": 12
+    },
+    "Feedback35.Cube.RefineCheck": {
+      "equal": 4
+    },
+    "Feedback35.Cube.SoundAssembly": {},
+    "Leaf35FastCore": {
+      "equal": 41
+    },
+    "Leaf35FastLeaf": {
+      "equal": 4
+    },
+    "Leaf35FastPass": {
+      "equal": 9
+    },
+    "NativeForest.Shape": {
+      "equal": 6
+    }
+  },
+  "external_or_nonexecutable_root_names": [
+    "Array.getInternal",
+    "Array.getInternalBorrowed",
+    "Array.mkEmpty",
+    "Array.ofFn._redArg",
+    "Array.push",
+    "Array.size",
+    "Bool",
+    "Bool.true",
+    "Decidable.decide",
+    "Eq",
+    "Feedback.CubeCover.Box.mk",
+    "Feedback.CubeCover.Branch.b0",
+    "Feedback.CubeCover.Branch.b1",
+    "Feedback.CubeCover.Branch.b2",
+    "Feedback.CubeCover.Branch.b3",
+    "Feedback.CubeCover.Branch.b4",
+    "Feedback.CubeCover.Interval.mk",
+    "Int",
+    "Int.add",
+    "Int.decEq",
+    "Int.decLe",
+    "Int.decLt",
+    "Int.ediv",
+    "Int.mul",
+    "Int.neg",
+    "Int.negSucc",
+    "Int.ofNat",
+    "Int.pow",
+    "Int.shiftRight",
+    "Int.sub",
+    "Int.toNat",
+    "List.appendTR._redArg",
+    "List.head?._redArg",
+    "List.reverse._redArg",
+    "Nat.decEq",
+    "Nat.decLt",
+    "Nat.decidableForallFin._redArg",
+    "Nat.mod",
+    "Nat.sqrt",
+    "Nat.sub",
+    "OfNat.ofNat",
+    "String.toList",
+    "UInt32.decEq",
+    "Unit",
+    "instDecidableEqBool",
+    "instOfNat"
+  ],
+  "outside_root_slices": {
+    "equal": 4254,
+    "absent": 779,
+    "changed": 1
+  },
+  "input_ir_sha256": "91e74dd31ba9b81f8d3423488ababa48fbd54286351b673743a180852c1997b4",
+  "flat_ir_equal_symbol_count": 26043
+}

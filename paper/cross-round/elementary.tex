@@ -1,6 +1,6 @@
-\section{用有理上下界实现同一近似保证}\label{sec:elementary-implementation}
+\section{用有理上下界实现 0.198515 保证}\label{sec:elementary-implementation}
 
-定理~\ref{thm:upper} 的精确规划实现可以按第~\ref{sec:alg} 节调用通用有理线性规划。这里给出另一种确定性实现。它只向每个端点博弈索取一对有理策略及两个可直接验算的数。设 $s=39703/200000$，取
+定理~\ref{thm:upper} 的精确规划实现可以按第~\ref{sec:alg} 节调用通用有理线性规划。本附录针对较宽的精度 $\formaltarget$ 给出另一种确定性实现。它只向每个端点博弈索取一对有理策略及两个可直接验算的数。设 $s=39703/200000$，取
 \[
   p=s-2^{-48},\qquad \delta=2^{-49},\qquad b(v)=\frac{4v}{5(1-v)}.
 \]

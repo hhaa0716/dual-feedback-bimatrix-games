@@ -1,46 +1,40 @@
-# 从 0.2 到 0.198515——用对偶反馈改进一般双矩阵博弈的近似纳什均衡保证
+# 从 0.2 到 0.19835——用对偶反馈改进一般双矩阵博弈的近似纳什均衡保证
 
-*From 0.2 to 0.198515 — A Dual-Feedback Algorithm for Approximate Nash Equilibria in General Bimatrix Games*
+*From 0.2 to 0.19835 — A Dual-Feedback Algorithm for Approximate Nash Equilibria in General Bimatrix Games*
 
-**English edition** · [Read the paper (PDF)](paper-en.pdf) · [LaTeX source](paper-en/paper.tex) · [Build instructions](REPRODUCING.md#english-edition) · [Main theorem in Lean](optional-native/MainTheorem.lean)
+**中文预印本** · [论文 PDF](paper.pdf) · [LaTeX 源码](paper/paper.tex) · [复现指南](REPRODUCING.md) · [来源与归属](SOURCES.md)
 
-**中文预印本**，2026 年 11 月 28 日。[阅读全文（PDF）](paper.pdf) · [LaTeX 主文件](paper/paper.tex) · [复现指南](REPRODUCING.md) · [Lean 定理入口](formalization/THEOREMS.zh-CN.md) · [来源与归属](SOURCES.md)
+**English edition** · [Paper (PDF)](paper-en.pdf) · [LaTeX source](paper-en/paper.tex) · [Build instructions](REPRODUCING.md#english-edition)
 
-**AI 贡献声明**　项目发起人仅提出研究问题。此后，本项目新增的方法设计、证明推导、代码编写、实验与计算复核、Lean 形式化以及论文撰写，几乎全部由 ChatGPT-6.2 Astra 完成。
+对于任意两张显式给出的非空有理收益矩阵，若所有收益均在 $[0,1]$ 内，本文的确定性多项式时间算法返回一对有理混合策略，使任何一方单独改用其他混合策略时，预期收益至多增加 $3967/20000=0.19835$。相对于 Cogentic 的 $1/5$ 保证，最坏情形的加性遗憾上界降低了 $0.00165$。时间界按有理输入的二进制编码长度计算，使用固定的长时域和经典有理线性规划算法。
 
-**AI contribution disclosure.** The human initiator’s contribution was limited to posing the research question. ChatGPT-6.2 Astra carried out nearly all subsequent work on this project, including developing the methods and proofs, writing the code, running experiments and computational checks, formalizing the results in Lean, and writing the manuscript.
+## 为什么能跨过旧证书的端点
 
-对于收益在 $[0,1]$ 内、以有理数显式给出的一般双矩阵博弈，Cogentic 的确定性多项式时间算法保证最大单方遗憾至多为 $1/5=0.2$。本文利用对偶反馈把这一最坏情形上界降至 $39703/200000=0.198515$，绝对降低 $0.001485$。我们还构造了一族博弈，说明把目标精度进一步调低时，本文算法的每一轮退出检验都可能失败。
+Cogentic 的算法把一次线性规划给出的对偶行策略与各个纯列配对。我们再解一个线性规划，寻找能与同一行策略配对的混合列。如果仍然失败，就有一个共同的对偶权重约束所有列。这一步与历史规划对当前最佳列的约束合用，此前已给出 $0.198515$ 的全输入保证。
 
-希望先核对形式化命题的读者，可以直接查看求解器返回的概率以及任意单方混合偏离的收益差。[Lean 主定理原文](optional-native/MainTheorem.lean)
+此前的数值证书还需控制一个三个坐标都等于 $1/4$ 的点。若要求在整个立方体逐点证明特定判据为负，该点给出约 $0.198361096$ 的障碍。新版利用所有轮次来自同一对收益矩阵这一事实。假设全程失败，固定行玩家的一个安全对手，并把当前最佳列代回较早的失败规划。这样可以证明预热后慢支路的平均斜率始终大于 $0.26639$。将预热期单独计费后，只须在慢支路坐标至少为 $0.265$ 的区域上作区间核验。[轨迹不等式及误差账本](verification/target-19835/occupancy/README.md) · [有限区间证书](REPRODUCING.md#interval-certificates)
 
-## 两项主要结果
+本文还给出该算法自身的限制。对每个有理数 $4/21\le s<(2-\sqrt{2})/3$，在本文两组时间参数中的任一组下，都有有限有理博弈使三项退出检验在给定时域的每一轮都失败。每轮选中的最佳列和反馈行均唯一。这个下界针对本文的更新与退出规则。
 
-1. **全输入保证。** 对任意尺寸的显式有理双矩阵博弈，算法在输入编码长度的确定性多项式位时间内，返回最大单方遗憾至多为 $39703/200000=0.198515$ 的有理混合策略对。算法在首次规划返回的对偶行策略上重新优化混合列策略。若检验仍失败，所有列便受到同一个对偶权重的约束。再将当前最佳列代入过去各轮的规划，可把预热后失败轮次的对偶斜率上界降低 $3/20$。
-2. **指定算法的失败构造。** 对每个有理精度 $4/21\le s<(2-\sqrt{2})/3$，在文中任一组时间参数下，都有有限有理博弈使三项退出检查在规定的整个时域内失败。各轮最佳列和行反馈均唯一。对固定长时域，在文中参数区间内能够保证对所有输入退出的精度下确界落在 $[(2-\sqrt{2})/3,\ 0.198515]$ 内。下端约束本文指定的更新与退出规则。
+## Abstract
 
-第 2 节有一个可手算的 $3\times 2$ 例子。同一行反馈与两个纯列分别配对时都失败，与均匀混合列配对时却给出精确均衡。第 3–4 节证明全输入保证，第 5 节解释如何用同一张收益表迫使每轮失败。附录 C 和 D 分别给出主定理的全域证书和反例收益表，附录 J 检验单轮后处理在已发表算例上的效果。
+For every pair of explicitly given rational payoff matrices with nonempty finite action sets and entries in $[0,1]$, our deterministic polynomial-time algorithm returns a rational strategy profile in which neither player can gain more than $3967/20000=0.19835$ by deviating. The algorithm pairs the row strategy returned by a first linear program with a mixed column strategy. If the second program also fails, one dual weight constrains all columns. Testing earlier programs against a later best-response column gives a further restriction on the average slope of the slow filters. This excludes a corner of the three-variable relaxation after a short initial interval and yields the claimed improvement over $1/5$. Conversely, for each rational $4/21\le s<(2-\sqrt{2})/3$, a finite rational game makes all three exit tests of this algorithm fail throughout its prescribed horizon.
 
-## 复算入口
-
-在仓库根目录执行以下命令。快速复核使用 Python 3.10 或更高版本的标准库。两种语言的论文都使用 XeLaTeX 和 TikZ，中文排版还需要 ctex 和 Fandol。
+## 复现与形式化范围 · Reproduction and formalization
 
 ```sh
+python scripts/check_manifest.py
 python verify.py
 python scripts/build.py
 python scripts/build.py --lang en
 ```
 
-单独重放 $0.198515$ 的两套全域证书，还需要支持 C++17 的 GCC。完整复核、实验依赖和输出含义见[复现指南](REPRODUCING.md)。
+**$0.19835$**。解析证明使用显式有理输入、精确线性规划和长时域。慢支路界接到三变量判据后，分别用向外舍入的 binary64 区间和定点整数区间覆盖连续区域。冻结运行分别有 367,062 和 629,560 个叶盒。快速命令核对有理数账本和存档，全覆盖可重新编译运行。[复现指南](REPRODUCING.md#interval-certificates)
 
-## Abstract
+**端到端 Lean 验证 / End-to-end Lean verification.** 对上述任意两张收益矩阵，`Feedback.New35.all_games` 证明长时域精确 LP 算法的实际输出满足 $3967/20000=0.19835$ 的遗憾界，允许两位玩家分别使用任意实概率混合偏离。这一定理的传递公理含 902 条由 Lean 编译器执行的原生数值断言。前版对有理近似 LP 实现及其计费模型给出的验证精度为 $0.198515$。[新版 Lean 定理](formalization-19835/src/New35/AllGames.lean) · [签名及传递公理](formalization-19835/audit/theorems.txt) · [前版算法与定理](formalization/THEOREMS.zh-CN.md)
 
-For arbitrary explicit bimatrix games with rational payoffs in $[0,1]$, we give a deterministic polynomial-time algorithm that returns a rational mixed-strategy profile with maximum unilateral regret at most $0.198515$. The algorithm optimizes a mixed column strategy against the row feedback returned by a first linear program. If the additional test fails, one dual weight constrains the payoff pairs of all columns. Earlier programs also constrain the current best-response column. Combining these inequalities with the recent payoffs retained by the faster filters yields a uniform improvement in the dual slope bound after an initial period. Two interval computations certify the final bound. In the other direction, for each rational $4/21\le s<(2-\sqrt{2})/3$, we construct finite rational games on which every exit test of this algorithm fails throughout its prescribed horizon, with a unique best-response column and row feedback in each round.
+The Lean theorem `Feedback.New35.all_games` covers the actual output of the exact-LP algorithm on every admissible input, with regret at most $0.19835$ against any real mixed deviation. Its proof uses 902 native numerical assertions. The formal result for the earlier approximate-LP implementation is $0.198515$. [Proof sources and replay instructions](formalization-19835/REPLAY.md)
 
-## 形式化验证与独立审读
+**AI 贡献声明**　项目发起人仅提出研究问题。此后，本项目新增的方法设计、证明推导、代码编写、实验与计算复核、Lean 形式化以及论文撰写，几乎全部由 ChatGPT-6.2 Astra 完成。
 
-对两张非空的有理收益矩阵，Lean 已把定理 1 的遗憾保证证明到算法的实际返回值。精确规划和有理近似规划各有一个全输入定理，两者使用同一个三变量全域界。该界的原生证书分 17 组重算了 131 个子树，共 96,236 个叶盒。除三个标准公理外，这条证明链使用 131 条依赖 Lean 编译器执行的 `native_decide` 断言。独立的纯内核逐叶重放已提供源码和部分进度。[两个全输入定理](formalization/THEOREMS.zh-CN.md) · [数值与信任范围](formalization/NUMERICS.zh-CN.md)
-
-论文的确定性多项式位时间结论使用经典有理线性规划复杂度界。指定算法的反例族另由第 5 节和附录 D 证明。[复现命令](REPRODUCING.md) · [独立审读记录](reviews/independent-review.md)
-
-附录 K 给出一个只用整数算术与有理上下界的可执行版本。它处理同一类输入，并在原收益上达到同一精度。精确 LP 的调用记录，以及整数版本在指定费用模型下的多项式界，可分别复核。[复杂度复核入口](REPRODUCING.md#怎样复核复杂度)
+**AI contribution disclosure.** The human initiator’s contribution was limited to posing the research question. ChatGPT-6.2 Astra carried out nearly all subsequent work on this project, including developing the methods and proofs, writing the code, running experiments and computational checks, formalizing the results in Lean, and writing the manuscript.

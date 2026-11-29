@@ -1,9 +1,9 @@
 \section{终止判据的证明与全域证书}\label{sec:cross-bound}
-第~\ref{sec:reduction}~节已将定理~\ref{thm:upper} 归结为式~\eqref{eq:failure-criterion}。
+第~\ref{sec:reduction}~节给出了全程失败的必要条件~\eqref{eq:failure-criterion}。
 本附录先证明预热后斜率上界的改进，再用新上界重算误差并检验整个三变量区域。
 最后补全归约中的积分与方差估计，以便从各轮的分离式逐项核对判据。
 \input{cross-round/slope-burn}
-\subsection{定理~\ref{thm:upper} 的全域证书}\label{sec:final-cube-data}
+\subsection{精度 $\formaltarget$ 的全域证书}\label{sec:final-cube-data}
 取 $s=39703/200000$、$K=3\cdot2^{72}$、$S=2^{36}64^{K-1}$、$\mu=2^{-30}$。
 这给出参考规划阈值 $b=158812/801485$ 和收益缩放系数
 $\kappa=1122079/1123564$。势函数 $Q$ 的常数项取 $0.0166372$，
@@ -34,7 +34,7 @@ $-1099537/2^{40}$。向外舍入的 binary64 程序独立得到 $78\,793$ 个闭
      <-\bigl(E_{\rm time}+E_{\rm init}\bigr).
 \]
 式~\eqref{eq:failure-criterion} 排除全程失败。任一成功分支都在原收益上给出
-$s$-近似均衡，第~\ref{sec:alg}~节的位复杂度分析适用。这就给出了定理~\ref{thm:upper} 在最终参数下所需的严格余量。
+$s$-近似均衡，第~\ref{sec:alg}~节的位复杂度分析适用。上述余量证明 $s=\formaltarget$ 时算法必定退出。
 
 \paragraph{如何在证明源码中复核这一步}
 随稿 Lean 工程中，定理 \texttt{game\_guarantee\_of\_cube}
@@ -43,7 +43,7 @@ $s$-近似均衡，第~\ref{sec:alg}~节的位复杂度分析适用。这就给�
 从该前提到有理输出的证明包含初始化时的角色互换、首次通过检查的轮次，以及返回后在原矩阵上计算的两项遗憾。
 对任一实点，闭盒划分给出一个包含它的叶盒；已证可靠的整数区间检查器在该盒上重新计算函数上界。五棵树的 $96\,236$ 个叶盒分成 $131$ 个子树，全部通过 Lean 的 \texttt{native\_decide} 求值。将全域界代入上述引理，得到总定理 \texttt{game\_guarantee}。其输入条件只涉及矩阵的尺寸和收益范围，结论直接约束算法返回的两份有理策略。附录~\ref{sec:elementary-implementation} 的可执行版本使用相同的全域界。
 
-解析归约及整数检查器的可靠性证明只用 Lean 的三个标准公理；总定理额外信任 Lean 编译器对这 $131$ 个有限计算的求值。随稿工程列出每个计算断言及其所检查的子树。这个定理验证的是定理~\ref{thm:upper} 的输出保证。位时间由第~\ref{sec:alg}~节的有理规划分析给出，定理~\ref{thm:forced-window} 的构造见附录~\ref{sec:finite-barrier-proof}。
+解析归约及整数检查器的可靠性证明只用 Lean 的三个标准公理；总定理额外信任 Lean 编译器对这 $131$ 个有限计算的求值。随稿工程列出每个计算断言及其所检查的子树。该 Lean 定理验证 $s=\formaltarget$ 时所有输入的输出保证。位时间由第~\ref{sec:alg}~节的有理规划分析给出，定理~\ref{thm:forced-window} 的构造见附录~\ref{sec:finite-barrier-proof}。
 
 \paragraph{固定参数下跨轮约束的作用}
 固定同一个 $s$、门函数、势函数、方差分箱以及长时域，只改变式~\eqref{eq:AB}
@@ -155,7 +155,7 @@ $(9f/32)\sqrt{I_2 W_2}$。于是
 在三变量函数中减去 $P(z,v)(u-z)+Q(v)(z-v)$。只保留 $k\ge2K/3+2\ell$ 的尾部尺度并将权重归一化，所得均值 $v_{\rm buf}$ 满足 $|v-v_{\rm buf}|\le48\ell/K$。因 $|u-z|\le15/4$，在 $P(z,v)(u-z)$ 中替换 $v$ 至多花费 $180L_{P,2}\ell/K$。对其余头部尺度应用~\cite[命题 4.1，步骤 2(a)]{cog}，代价为 $16M_PH_0+48L_PH_1$。对于第二项，在尾积分中减去 $2wQ(c_t)(z-c_t)$。远尾的 $w$ 质量至多为 $1/2$，参考证明步骤 2(b) 给出 $12M_QH_0+16L_QH_1$。剩余至多 $2\ell-1$ 个尺度，由 $w\le3$、$|z-c_t|\le15/4$ 得其代价至多为 $45M_Q\ell/K$。误差总界采用略宽的 $48M_Q\ell/K$。
 
 设 $\chi(v)=1/4-v/40+2Q(v)$。附录给出的分段曲率检查保证
-$\Phi_z(t)=-(r-B)t^2-\chi(t)(z-t)$ 满足 $\Phi_z''\le-2\gamma$，基准参数取 $\gamma=33/200$，定理~\ref{thm:upper} 使用上文核验的 $\gamma=16499/100000$。
+$\Phi_z(t)=-(r-B)t^2-\chi(t)(z-t)$ 满足 $\Phi_z''\le-2\gamma$，基准参数取 $\gamma=33/200$，本附录的 $\formaltarget$ 证书使用上文核验的 $\gamma=16499/100000$。
 因为 $Q\in C^1$，此界跨越分段端点仍给出同一强凹系数。
 对尾部概率测度 $2w(\xi)d\xi$ 使用强凹 Jensen 不等式，在均值 $v$ 之外得到
 $-(\gamma/2)\int(c_t-v)^2\,2w\,d\xi$。这项代价与尾部正收益作用于同一条剖面。

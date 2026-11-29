@@ -1,6 +1,6 @@
-\section{Implementing the guarantee with rational upper and lower bounds}\label{sec:elementary-implementation}
+\section{A rational-bounds implementation at 0.198515}\label{sec:elementary-implementation}
 
-The algorithm in Section~\ref{sec:alg} can use a general rational LP solver to implement Theorem~\ref{thm:upper}. We give an alternative deterministic implementation. For each endpoint game it asks only for two rational strategies and two bounds that can be checked directly. Set $s=39703/200000$ and take
+The algorithm in Section~\ref{sec:alg} can use a general rational LP solver to implement Theorem~\ref{thm:upper}. We give an alternative deterministic implementation for the weaker target $\formaltarget$. For each endpoint game it asks only for two rational strategies and two bounds that can be checked directly. Set $s=39703/200000$ and take
 \[
  p=s-2^{-48},\qquad \delta=2^{-49},\qquad b(v)=\frac{4v}{5(1-v)}.
 \]

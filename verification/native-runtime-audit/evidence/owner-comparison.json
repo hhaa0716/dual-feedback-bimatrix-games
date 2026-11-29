@@ -1,0 +1,101 @@
+{
+  "complete": true,
+  "owner_for": {
+    "Array.getInternal": "Init.Prelude",
+    "Array.getInternalBorrowed": "Init.Prelude",
+    "Array.mkEmpty": "Init.Prelude",
+    "Array.ofFn._redArg": "Init.Data.Array.Basic",
+    "Array.push": "Init.Prelude",
+    "Array.size": "Init.Prelude",
+    "Bool": "Init.Prelude",
+    "Bool.true": "Init.Prelude",
+    "Decidable.decide": "Init.Prelude",
+    "Eq": "Init.Prelude",
+    "Feedback.CubeCover.Box.mk": "Feedback.Cube.Cover",
+    "Feedback.CubeCover.Branch.b0": "Feedback.Cube.Cover",
+    "Feedback.CubeCover.Branch.b1": "Feedback.Cube.Cover",
+    "Feedback.CubeCover.Branch.b2": "Feedback.Cube.Cover",
+    "Feedback.CubeCover.Branch.b3": "Feedback.Cube.Cover",
+    "Feedback.CubeCover.Branch.b4": "Feedback.Cube.Cover",
+    "Feedback.CubeCover.Interval.mk": "Feedback.Cube.Cover",
+    "Int": "Init.Data.Int.Basic",
+    "Int.add": "Init.Data.Int.Basic",
+    "Int.decEq": "Init.Data.Int.Basic",
+    "Int.decLe": "Init.Data.Int.Basic",
+    "Int.decLt": "Init.Data.Int.Basic",
+    "Int.ediv": "Init.Data.Int.DivMod.Basic",
+    "Int.mul": "Init.Data.Int.Basic",
+    "Int.neg": "Init.Data.Int.Basic",
+    "Int.negSucc": "Init.Data.Int.Basic",
+    "Int.ofNat": "Init.Data.Int.Basic",
+    "Int.pow": "Init.Data.Int.Basic",
+    "Int.shiftRight": "Init.Data.Int.Bitwise.Basic",
+    "Int.sub": "Init.Data.Int.Basic",
+    "Int.toNat": "Init.Data.Int.Basic",
+    "List.appendTR._redArg": "Init.Data.List.Basic",
+    "List.head?._redArg": "Init.Data.List.Basic",
+    "List.reverse._redArg": "Init.Data.List.Basic",
+    "Nat.decEq": "Init.Prelude",
+    "Nat.decLt": "Init.Prelude",
+    "Nat.decidableForallFin._redArg": "Init.Data.Nat.Lemmas",
+    "Nat.mod": "Init.Prelude",
+    "Nat.sqrt": "Init.Data.Nat.Sqrt.Basic",
+    "Nat.sub": "Init.Prelude",
+    "OfNat.ofNat": "Init.Prelude",
+    "String.toList": "Init.Data.String.Basic",
+    "UInt32.decEq": "Init.Prelude",
+    "Unit": "Init.Prelude",
+    "instDecidableEqBool": "Init.Prelude",
+    "instOfNat": "Init.Data.Int.Basic"
+  },
+  "file_hashes_by_module": {
+    "Init.Prelude": {
+      ".olean": "209c92068069ae74fa74e162003883bb1b7cece7e9ceda0dd86a727156167b9d",
+      ".olean.private": "4012df305456bb33fc0ea40774e67378337cacce0f6b13cf748119f35937c3a7",
+      ".ir": "d9e6569c0190ea968ade6d517d6029beeca4b9fbdce494874dcba4499598a0ba"
+    },
+    "Init.Data.Array.Basic": {
+      ".olean": "e539a7b17307f8438ef2ce00eb1f5ee36506241bcf32ee6d9fff9f9c304d1341",
+      ".olean.private": "10437a6f6e79df5cbd2dc2b912aa5d18950719193184ccd91e1d8d5cad55afc2",
+      ".ir": "5e09e16e33d95667e4e834830eb83d2d4927d531ee1519b3f749b15adb8d2f57"
+    },
+    "Feedback.Cube.Cover": {
+      ".olean": "dd7c6bf1737fab0df23bde0ab58bb4f7574ca957a29d52a49cb5570f112d3642"
+    },
+    "Init.Data.Int.Basic": {
+      ".olean": "3564f0cc289e6c9fc29f250ede9976fe444fc50bcaa46dedf6b9e0476929d83a",
+      ".olean.private": "e77497f779359caceeb53b1930bb4996e3533619ffdb24876709b81f6baa344d",
+      ".ir": "b72d0ff3ddf8c38e50349cb499c8493ce3d72ef4ab78c8d2c4fd69ee1af43dad"
+    },
+    "Init.Data.Int.DivMod.Basic": {
+      ".olean": "554faef322dd011654b4f37aed9ec8cef4050d4a9f84e44004637c7ed625d78f",
+      ".olean.private": "0cf4d2343fd5470781ac6ad05f0f7a4b629552ca9bc1395695d5cdde1293e129",
+      ".ir": "2e540f610cd4adeece2143730cf127a385db88adeb9db2f22dfc4d2cd4862eff"
+    },
+    "Init.Data.Int.Bitwise.Basic": {
+      ".olean": "7abeda281f6795db42ea7f8f76fabb0f39da9543d2a686bf088bb6580f50b3ed",
+      ".olean.private": "91d9c03558ba3216632ef0b515f8f5f068fbd7c06a142e8d995b916c9bf527ac",
+      ".ir": "1c6096cee0fa512efb415d2c5267eebdca6dd40965b44c08b567c785ede45c3b"
+    },
+    "Init.Data.List.Basic": {
+      ".olean": "80975b7dc40cc756314f853749cc4a28c43fa00c01ad50f8386cbd800d0161fc",
+      ".olean.private": "e7c62cdff5324e1104be3d4307fbe53e11f2b11a625ceb126240bf89e603b582",
+      ".ir": "a1b2e9b59cd30da72c8d7ffdc529348eb5880eb40eeaff9bb131676bc21f254d"
+    },
+    "Init.Data.Nat.Lemmas": {
+      ".olean": "974e7aeb6b7338e00cdb552eac5a1ad0dc4249adb47f2c5dd19bc0504e025854",
+      ".olean.private": "94b82fd6b0304edcae938915c18406c1de7e136223f6467fd00e6e48e4cb20b1",
+      ".ir": "11548d4e20adee99f26c2580b335bcc4c63ec40faed4115ef83bafd7e0407920"
+    },
+    "Init.Data.Nat.Sqrt.Basic": {
+      ".olean": "442db0f777e9139e7a357882a2c88e568bb09c76093fa96e7a3f5d02ec84c828",
+      ".olean.private": "d84bfa75ec24775c9e35bc8e39462a789f0fda30e206dd628db3976be383e41f",
+      ".ir": "286860cef8bc538a46f8b07541bc6dc2dd94b5b885457dde57a61bbe961f5c95"
+    },
+    "Init.Data.String.Basic": {
+      ".olean": "64343fdf178f3c19a51b1924f2bc92eabf9fb617ed7852d9d853ed47952ea494",
+      ".olean.private": "f4768adf1662ded6627d6835eb8debf455c0d924b20618df5780ed41816147e3",
+      ".ir": "df9866d15eb16251c71f5a398bdfbf2e653eb03bec68320a6a6cbe1ba2fb04dd"
+    }
+  }
+}

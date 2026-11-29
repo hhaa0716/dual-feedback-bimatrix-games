@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "closure_sha256": "e20840526ad4be63b01a455dfcdf6a830fa375afd34e5b2c6677193f26b6962e",
+  "source_identified_dependency_count": 217,
+  "fresh": {
+    "OccActual35": "4935e6061ea3ae650c195e2fe2ca665c1be1b8459a984f95e5261309bff3c74f",
+    "Feedback35.FiniteRestricted": "c92639332ba0759c7ff001bbdece298dd678f2fb54d6b5bfe6b8e536724b2078"
+  },
+  "checked_declarations": [
+    "Feedback.Update35.all_games_of_numeric_bound",
+    "Feedback.OccActual35.occupancy"
+  ],
+  "kernel_replayed": [
+    "OccActual35",
+    "Feedback35.FiniteRestricted"
+  ],
+  "axioms": {
+    "Feedback.Update35.all_games_of_numeric_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Feedback.OccActual35.occupancy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

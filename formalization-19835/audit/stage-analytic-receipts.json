@@ -1,0 +1,3277 @@
+{
+  "roots": [
+    "Feedback35.FiniteRestricted"
+  ],
+  "public_commit": "50a6a66bae58f6dbec8d72217c06b461c23e6b97",
+  "closure_sha256": "e20840526ad4be63b01a455dfcdf6a830fa375afd34e5b2c6677193f26b6962e",
+  "source_count": 219,
+  "edits": 84,
+  "replacements": 17,
+  "staged_source_changes_since_freeze": [],
+  "states": {
+    "public object, source-matched": 75,
+    "receipt-matched integrated object": 144
+  },
+  "modules": {
+    "Feedback.Model": {
+      "source_sha256": "73ce999bb788910091d46f3b21cbacb634c31cc1b439d8b717af0770cefa8955",
+      "transitive_source_sha256": "db6cd7381655626bdf0a9f2a5c1b163c01195dbd66941f1dcfb778821d8fa8ba",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Model.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "092ce295e6d9d1bf8730d52eca48c1b466977bbb8b653e1eb1af883c5847cdf7"
+    },
+    "Feedback.Branch": {
+      "source_sha256": "95a59cc522f2bd2dbd109e1e0f15b213d82375010fc99c701839ba38ffa58928",
+      "transitive_source_sha256": "fce934d91fdd0fd31899986b3c789d8459ec0396dd30eda3e49932c151dc0223",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Branch.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "b421f05a5aefee8ec21a5880200390778dafd156a6f77702c97756413139c746"
+    },
+    "Feedback.Drift": {
+      "source_sha256": "c5cbc41bfa22e1e203fcd839612e767682791f5d919a4aca445801e353049d8d",
+      "transitive_source_sha256": "61c57576960a93eb2fb94a4bc29b0c3eca0a50c24672491c28a4d16ef3ccd63a",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Drift.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "cf251f53fd7f28e42777219b68e7b7be7391677f44a21c94f8517b3ae2c4574d"
+    },
+    "Feedback.Profile": {
+      "source_sha256": "c087d552520ec8e0e9a7e5cce3e9c0ee440c5474c4b7ddccde1a700cb1292995",
+      "transitive_source_sha256": "4356b80f7a4f930171ffb881adf434facd1c95ff75a539afcbf808211c6762ed",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Profile.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "a571e1be9b4900efe207fef5196b8d03e36419c60fab33d0bfbc3b3360d2be70"
+    },
+    "Feedback.Transfer": {
+      "source_sha256": "35e479f37fa9889fad75ce9fd02667782f73a55ceb8ddbbdbbc7bed0039bac2f",
+      "transitive_source_sha256": "3facbe58dd2982b977088eb10714d611856eb0ab00ca3111396dc689c1b90a2f",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Transfer.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "a1ccea8c30df62271d9d178321e33aa34ebba2bdf81711eb8e3d62271e065131"
+    },
+    "Feedback.Trace": {
+      "source_sha256": "449d1aafc190474e7bf557f19a69312f234024affd07b5b03a2a28ba7953a6f6",
+      "transitive_source_sha256": "6d5da813be8a170ee9c4abe16e2b7a0669d8e46bfca24442fc2cd42bf9089187",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Trace.lean"
+      ],
+      "imports": [
+        "Feedback.Drift"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "b265e4237ae47063a008f88e1b2ba48e4af5fde2ec0425e5fac5911d459216c4"
+    },
+    "Feedback.History": {
+      "source_sha256": "fc63f54f1e6831b7c16c027167e8416bfabd396866edf315034c985e4a9fc2f6",
+      "transitive_source_sha256": "3867a5ead17ca088d1745b2ee220ae6a12b017d2d635de89a30b4d81284a79e3",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/History.lean"
+      ],
+      "imports": [
+        "Feedback.Branch",
+        "Feedback.Drift",
+        "Feedback.Profile",
+        "Feedback.Transfer",
+        "Feedback.Trace"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "3ef3fc6ff3b5e575c84516cffd38c99d322ec6ba13f808f9b390bf79c5bdaf13"
+    },
+    "Feedback.Rounding": {
+      "source_sha256": "f305aba742cff0b8e72377455c5b0fce85c0a1d19004123a11b4027da31a082b",
+      "transitive_source_sha256": "bca5fba3f823a1812cf9f060a9eb53f4622d5c95f0362490ccc972bfb34080c4",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Rounding.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "455e10b17528c3aac6ca6d3cc0690ff404f5344f2720d1fa1cb7e6104629328d"
+    },
+    "Feedback.Matrix": {
+      "source_sha256": "267bc12888e2de95112ee1709f6b6af47d91c89f8be7cddb4fe94b18a2bf2942",
+      "transitive_source_sha256": "d39839f0d4a1b3c52d1aa0dd6851636daf0fe98f59a36041b45e19d1c4a72018",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Matrix.lean"
+      ],
+      "imports": [
+        "Feedback.Model",
+        "Feedback.History",
+        "Feedback.Rounding"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "28d6ce39fee71e8a1e7213f0aafd0ad643b71256ba7f66595d7be315ec8bac15"
+    },
+    "Feedback.Clocks": {
+      "source_sha256": "bb83394aad578906b48c57c35ec6e0f8509bb14ab13d2d833d9543fab4165f3c",
+      "transitive_source_sha256": "bfb57fb92ada4190030a74c409a24f43b2507f6fa9447efed54a0ff01caa4984",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Clocks.lean"
+      ],
+      "imports": [
+        "Feedback.Drift"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "d0da6ce772a69fdde660f2d226d97052ac167f25cca2b9596fea9617d8b98152"
+    },
+    "Feedback.Clip": {
+      "source_sha256": "262a425aebb717af990ba1d8b3f8d8994f1aa79a58beb396ca8521c6e12a41e6",
+      "transitive_source_sha256": "e067a4aabba0cda8833f03d020be7fd74ff258489572229bdbebc1631572a118",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Clip.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "0c9080d97ac49fbb4159e7bc8001f51c9435942694e3368ec28c7bb851cd18f8"
+    },
+    "Feedback.Main": {
+      "source_sha256": "cd50c8e02ee2d0ee75b4cd814578b66690640f0dad26b70c2b6b5697058e9fa9",
+      "transitive_source_sha256": "0219add34cd717e2e285feb4af8d789d163714980499a0128f642eada01916f9",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Main.lean"
+      ],
+      "imports": [
+        "Feedback.Matrix",
+        "Feedback.History",
+        "Feedback.Clocks",
+        "Feedback.Clip"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "613b9bbf6d75a2093449908b2a643393a6e36fff05c09cb146fe8f7ee8a46625"
+    },
+    "Feedback.Minimax": {
+      "source_sha256": "1b515175338ce2869fe84548971339799e7896629253698dba71a64375d25e48",
+      "transitive_source_sha256": "5c84c4d7f280efa4f8cd8fe2ce9a077129ea0475892f7c7bd9235f0b6da3c8b0",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Minimax.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "ebf144d531dedf295cacd3835712f17d6ff46d1c4c85e6b3fa1029f73a770d41"
+    },
+    "Feedback.FiniteAlternative": {
+      "source_sha256": "0414161a779ad2035142bb685d6148dd0ecf95cb21e17654b9cd6d5b1bbfa3de",
+      "transitive_source_sha256": "949b6829e6144fe30ea24fd5dc1e5fc2ab0ace4cb1274f70d3365325beeca78b",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/FiniteAlternative.lean"
+      ],
+      "imports": [
+        "Feedback.Minimax"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "b15ef2f17d4037ef3f1018c211f5eea035be29b802c30a7b6f2b7e06720e5a19"
+    },
+    "Feedback.EndpointLP": {
+      "source_sha256": "a67e3ed4e3dc5606d050e61e5409da806477b4189dc126797fcfa0258c3eb7e3",
+      "transitive_source_sha256": "0b7557d8f44a407bfeb78fe5f84deeae97787fc51c7cb6553a6557748454d07e",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/EndpointLP.lean"
+      ],
+      "imports": [
+        "Feedback.FiniteAlternative",
+        "Feedback.Model"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "0baa0c7830ec2b95b67540afc380934995ab6b940ac2284cfa5eb0b6baaa5caa"
+    },
+    "Feedback.Saddle": {
+      "source_sha256": "5279e366135de4becaa8393b8f9ab3d3e4f5b2dc26cccc909857c70d31d26bcf",
+      "transitive_source_sha256": "9afe934d3bade3c39e1e00e9eb2e3f687265a7b1b1b45423b3c7a377174fa44c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Saddle.lean"
+      ],
+      "imports": [
+        "Feedback.EndpointLP",
+        "Feedback.Minimax"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "c1117e87c78e7a0765ce5545ff675b5d8b99be573fe634fc6c318369818ab9a4"
+    },
+    "Feedback.Duality": {
+      "source_sha256": "d71b69ab7ea2f073bc0cb82dbe8b414785db581c4368afd7da9eddb5a2334a3e",
+      "transitive_source_sha256": "0271523e1b5e0c66fc120c449fee07aea21e631757b4a91ad4671dd09d478820",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Duality.lean"
+      ],
+      "imports": [
+        "Feedback.Saddle"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "348fec8d2e5af33656d30a25bc069a498542d760d8a745713115b064bea19934"
+    },
+    "Feedback.Prefix": {
+      "source_sha256": "78bd9658443a8d4299a223a8ff393bb9a1f9aee7492264f09d58592b47d75297",
+      "transitive_source_sha256": "3e291c2175beba95d18d33a0bf50d077ad1bbf832f12a0da57757f78b703e044",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Prefix.lean"
+      ],
+      "imports": [
+        "Feedback.Main",
+        "Feedback.Duality"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "ff2d0c20e061dc741f46f4501b59c1794db3ef8ea53eec91d91522674bbdd7cb"
+    },
+    "Feedback.ExitLPBridge": {
+      "source_sha256": "67491e1af6d8c1ae5d99475104270eb3813f52b0ab9a8dc2913ffc07ff38ccf6",
+      "transitive_source_sha256": "8da7674a65eaf22d791dd718de9b40f9ec0670a4af5091a98f0728eeff8c4b98",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/ExitLPBridge.lean"
+      ],
+      "imports": [
+        "Feedback.Saddle"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "18930463a8ca47626913fd1adb37a2c2e562d6f003d072164dfd794255a2e20b"
+    },
+    "Feedback.AlgorithmInit": {
+      "source_sha256": "fa6f4369a4b1a09a1f008ccd56010449010fd04ded207a04e92bb1efc272443b",
+      "transitive_source_sha256": "93d6d49659171a6a7dee2088b333b517a400374a412a771a73e46e1abda57727",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/AlgorithmInit.lean"
+      ],
+      "imports": [
+        "Feedback.Minimax",
+        "Feedback.Model"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "145d31beaebb9fa4955bc755c3ead269145f1931623664626eb62dedf53d5149"
+    },
+    "Feedback.AlgorithmExit": {
+      "source_sha256": "8614be9b68dfcbf05cc217b91775f326c7e8e2ad976abfdfe960085121ef0c01",
+      "transitive_source_sha256": "b16faf666d19a4e15e17d8e0a9bf26aee96a991f6a1a543e5c813ab406795bdc",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/AlgorithmExit.lean"
+      ],
+      "imports": [
+        "Feedback.Duality",
+        "Feedback.ExitLPBridge",
+        "Feedback.AlgorithmInit"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "802faf1e5362b01bbc8c1406cf4c19a998dea7cdbfa50e8a4fc47bdffc1628eb"
+    },
+    "Feedback.AlgorithmRun": {
+      "source_sha256": "4316646eb5eb1836c2a34568726139e8fdebc513246866f5aef779bb6e435131",
+      "transitive_source_sha256": "7d4609fd196a5e41e465b4b08170c41d855a7487314fde20e15bb0a4bff5dc3c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/AlgorithmRun.lean"
+      ],
+      "imports": [
+        "Feedback.Prefix",
+        "Feedback.AlgorithmExit"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "d709bfd3b9ce7f4d4a44913430d875d350e862a62dd9b426774b64855901b6ea"
+    },
+    "Feedback.RationalStage": {
+      "source_sha256": "474a4a57419c6df6d7b6eca56020eec5468924158bd0cf9c0530d52bbb82b4f8",
+      "transitive_source_sha256": "9e4f53e1a4cc41df39eb5f3f1b91feeaa695dc553de24c4f9c3fef7ff8498b2c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RationalStage.lean"
+      ],
+      "imports": [
+        "Feedback.Duality",
+        "Feedback.AlgorithmInit",
+        "Feedback.Rounding"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "4377313849ef7030e035049141c8d4025d17982f09297da8c6d5b169412ef649"
+    },
+    "Feedback.RationalGateOutput": {
+      "source_sha256": "b7aa97a17ea3d8a55565515b73ceb0465970af1deca86ce5f6b625d13a289df7",
+      "transitive_source_sha256": "55e71a9055bf1f8da8c086c13d2f65f13a4f7c5c8a83d09d751e46d72ae4b91b",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RationalGateOutput.lean"
+      ],
+      "imports": [
+        "Feedback.AlgorithmExit"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "17e920304bc5e16787c351eb91e9f112d98e66bb80f50d5cfbcd7b955a5ba576"
+    },
+    "Feedback.RationalRun": {
+      "source_sha256": "757804d7928b7d1c0a4957c7b57850658fff83dc948246b6f4309c094ba007ff",
+      "transitive_source_sha256": "9dd3029188833afb5a7ffc54e145c1f61bd19b34397c7502ecb818afe7c8b934",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RationalRun.lean"
+      ],
+      "imports": [
+        "Feedback.AlgorithmRun",
+        "Feedback.RationalStage",
+        "Feedback.RationalGateOutput"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "706783ac14a2682b607ae77d563d3ab3ab6905cfd587dec6127557b6b4faf772"
+    },
+    "Feedback.PaperAlgorithm": {
+      "source_sha256": "dc0eee4e73816c62fe88f7f19e774d6ed6bab9ac67789641fc72297d41ac3363",
+      "transitive_source_sha256": "5f9dc8b4a2eebbb694546ef065107c9d89e4052bf13b291bfbba6e7bcd06bf29",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperAlgorithm.lean"
+      ],
+      "imports": [
+        "Feedback.RationalRun"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "aa7388e9197341e9e7ae644a1d14247cdbeeed591c41ea44c03bd5b025013b57"
+    },
+    "Feedback.ActualReference": {
+      "source_sha256": "617fa75840fe09ac6991db7f09b2259017364128d51709fa82d6f972c7955ea9",
+      "transitive_source_sha256": "3912438ccc93342e3303a3e2cdbc9b78fd4784224bd153dded45cc2956bf75ae",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/ActualReference.lean"
+      ],
+      "imports": [
+        "Feedback.AlgorithmRun"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "4827c12ae992fb4d71de65b9019996423923c33d8fb46e345bc7e06e6c8bca53"
+    },
+    "Feedback.Support": {
+      "source_sha256": "c496f99ad60369fbb9d90cef1593b0dfc17736bf1eb35b962481e8312852ae18",
+      "transitive_source_sha256": "e4e5848624ef9ac7aa753be613e3799f16fc188caa19f85983bd389287d5342c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Support.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "8b5b083399118a9191830484e0d34d77522e0e145b67aaf208547f3a584f39d6"
+    },
+    "Feedback.Kernel": {
+      "source_sha256": "add3a95c8f75ec860608885c5279490676a9c63179754348e36863736a72d7e3",
+      "transitive_source_sha256": "dade86c6342f2e40ccef80989189dd1c1012aa5f9c769b1374f0ca664131e995",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Kernel.lean"
+      ],
+      "imports": [
+        "Feedback.Clocks"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "bc98ad700b23cea2db7bc89ce5b00d4748f7c58e83e1dc33f65c4507374857a9"
+    },
+    "Feedback.FilterConvolution": {
+      "source_sha256": "2a2b8f7bbecc9338c26f33990fa34ce73bbbb0c9a86af6019289300277ad6707",
+      "transitive_source_sha256": "c88f7ea511d5f11ed07bf4220808a31ac9f621be16cdc7f4b9b013bbe441b1bf",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/FilterConvolution.lean"
+      ],
+      "imports": [
+        "Feedback.Kernel"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "b4ccbb12f892a5110af5dfbaa8ee6a7f6ff6e905baafc513140d53771690bd6c"
+    },
+    "Feedback.Interpolation": {
+      "source_sha256": "592f56258bba612ec729cf3135557d7fb81b78ede61e9fa7b0e79f7d78efe696",
+      "transitive_source_sha256": "e0a4761dbae212c13eb9aa59b9ade07fa04e15aabed5803290efc0c72ad1bf98",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Interpolation.lean"
+      ],
+      "imports": [
+        "Feedback.Main",
+        "Feedback.FilterConvolution"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "b2da3c384c378c65805304d565b03706e97b2846e6241713ed5c84ef69bb4db7"
+    },
+    "Feedback.FutureColumn": {
+      "source_sha256": "e2aa70c988f7636e08e424abcb26333031c566f9a48c81013dd43d49ff91bfdf",
+      "transitive_source_sha256": "c129be4a3c50c4f6092193670271bbf387f056dc3b22e1eeb5f552c73f8b0937",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/FutureColumn.lean"
+      ],
+      "imports": [
+        "Feedback.Interpolation",
+        "Feedback.Duality"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "5a1d55e36d05f890c41c2556f281f50f7c5ce736f6cfd4ead28f34a796874a24"
+    },
+    "Feedback.ErrorLedger": {
+      "source_sha256": "c7753d3b34f65fe82d89075bfc814f4ce528370abdf2110efe18d04e0b03d8f8",
+      "transitive_source_sha256": "9553528550a2fc1e2f20d7ecd2aec17f0f37f5d98fe072dfda8e83889833b9a4",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/ErrorLedger.lean"
+      ],
+      "imports": [
+        "Feedback.Clocks"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "7d76c72bfde7a90be945155d907ebd897d468371a6b6df25c0721af31144a8ac"
+    },
+    "Feedback.Failure": {
+      "source_sha256": "42ec37186170887ddf2078de04c504a4a20358d320f68027b8fbdc67f05af1ad",
+      "transitive_source_sha256": "23c30a325ade476496d0303c6aea982bd4376ec8cada75a0cd1005f7bbb5fcbc",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Failure.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "806c529721347dce062904390866d0197eda619e0e880e6c99807edf52a07450"
+    },
+    "Feedback.Realized": {
+      "source_sha256": "c408465a5f69052465470e5d3987203c09f7edb5013d547bd36228e61bba55b9",
+      "transitive_source_sha256": "619706a10efb83466fada940aae68d9f33c08be1dd6b02713e4ddbea93c2c2b3",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Realized.lean"
+      ],
+      "imports": [
+        "Feedback.Kernel",
+        "Feedback.Matrix",
+        "Feedback.Clip",
+        "Feedback.ErrorLedger",
+        "Feedback.Failure"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "761f46660cd3bc3a000bb135e76f260b897a9452a466daf8fbf9fc83672948a0"
+    },
+    "Feedback.TimeSupport": {
+      "source_sha256": "0fb34e56b02f91b76fa4df515cb0f283c399402d829067b52a8a25fdb1830bc1",
+      "transitive_source_sha256": "6d43f066cc24a348063544c0fedeff77fd43192be7bb163860596c00945224ab",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TimeSupport.lean"
+      ],
+      "imports": [
+        "Feedback.Support",
+        "Feedback.FutureColumn",
+        "Feedback.Realized"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "2976dd1ddf1ef7b9f2944340c2cf0c46e2769e9e7cbba3135e4428a9c68de849"
+    },
+    "Feedback.TailIntegrals": {
+      "source_sha256": "1b0fd56596d77c054e6a5626ccc1c0beba39ebe85ad14c6a8773b4b4ffbff96f",
+      "transitive_source_sha256": "bf37d4cbc0bc53dfb61f3a4361efe24fa4712c44acb0b9db722f7b24049d4d68",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailIntegrals.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "706a3526640c75681ad2aaddfd892010978d6fe3d1fe1823e355cd539596b60b"
+    },
+    "Feedback.ScaleCoefficients": {
+      "source_sha256": "b1339c134a770292c560799a071b4af504790e0597bbdfd34a9169b8d7190697",
+      "transitive_source_sha256": "f36259b939f6356b62524ea5a5fb44cb6f1dfa2dafdda577307b6793c825e37d",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/ScaleCoefficients.lean"
+      ],
+      "imports": [
+        "Feedback.Support"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "9f6ff57f3d463537177c8f12571069cafb16bd17ed9ae15dc6fd58c87b61cb2e"
+    },
+    "Feedback.Moments": {
+      "source_sha256": "2682eef3c532a24aa3da87bef2d4e77b64aef4b071074458070165d8b3c5efb1",
+      "transitive_source_sha256": "680c45e1eb8bd296a3476df1299129821be4e311455bac7ec250ddeea01ed3a0",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Moments.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "81a2e2825dcb7af0c302a70dd8a0f4e0afbfd4c3d9594ef8b529b630ce74254a"
+    },
+    "Feedback.PaperGate": {
+      "source_sha256": "5e4e6eb0a1c848a7470ab76094cea875ee1919091fd6dc4e3b16aff66467f941",
+      "transitive_source_sha256": "ceabd0f6efab93c1b7fecb67c51371a53d2105a8d3b95f09cc108668a00d00be",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PaperGate.lean"
+      ],
+      "imports": [
+        "Feedback.Clocks",
+        "Feedback.Moments"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "4de23c8a33aa2ced5daf36a829a0579698edc9e04653d9bf2d744f209cf45c50"
+    },
+    "Feedback.ScaleIntegrals": {
+      "source_sha256": "babbc73e9412b80f6750d3aa8a6a4f4d69e5b84d262cc4b42a04b45e886c45af",
+      "transitive_source_sha256": "7d8bd1dce492ac7811d3b01fa34c98efa23af61a739d9388c62c980f54144144",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/ScaleIntegrals.lean"
+      ],
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.TailIntegrals",
+        "Feedback.ScaleCoefficients",
+        "Feedback.PaperGate"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "794686639041506c1c7b265b41183d5812d5d4427cc97406f7a0cbb834b60f55"
+    },
+    "Feedback.SourceMass": {
+      "source_sha256": "4f8728ae0a5d663b51f795808de9b276ac0ba803132937f6f9ed2b03091339e3",
+      "transitive_source_sha256": "8be1930329c831439c3a9b4928de0e3e35c109b9f5378eed0e0895f902a9fee5",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/SourceMass.lean"
+      ],
+      "imports": [
+        "Feedback.FilterConvolution",
+        "Feedback.Moments"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "0578f15147c45e833ce784c97c14cf1c8694a754bdec157c584e5adaf2b83957"
+    },
+    "Feedback.PaperMomentFilter": {
+      "source_sha256": "1a207114f4201dcfdbf705cd3e85103f72f9cac1d70019ec7018083ec1a56c36",
+      "transitive_source_sha256": "5f4f89f9f187599c620e95298e1fb59bb2ec1403c902eb139d0a5ef2b2d2c6d2",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperMomentFilter.lean"
+      ],
+      "imports": [
+        "Feedback.Realized",
+        "Feedback.SourceMass"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "db54e021bd809c60512334a67409204b63a4fbc3fa7f0d0cdaaf78a5c2318864"
+    },
+    "Feedback.PhysicalCoefficients": {
+      "source_sha256": "7e767388ac2902b86abe28bb5c3675df6cc270e5d027385c2a42630e84d78537",
+      "transitive_source_sha256": "79ca308a1d88cf96d1571207bb7b1b444b7b7dc20a565f4adc703edcaee4ff72",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalCoefficients.lean"
+      ],
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "09c085d1ba6dba48b4592f02489210b25502957a0d4a0a35bd37da50e804e1d9"
+    },
+    "Feedback.Bidirectional": {
+      "source_sha256": "e17d9cf0016b53861a2861350c0126759c739847803192512e704a5bdcf95299",
+      "transitive_source_sha256": "dce317f2f88b81f564c2b87caa4a44b6f1a72fbf28a739bbec32bafcbb5487b0",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Bidirectional.lean"
+      ],
+      "imports": [
+        "Feedback.SourceMass"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "759758838a6488ad819e28c198eaf56c6b04b9983522939af7044a127401b73f"
+    },
+    "Feedback.PeriodicFilter": {
+      "source_sha256": "b32d9a13e60f57b02cb7fd92f3c9bced0a3c9c95bfade356b5b917db1402d627",
+      "transitive_source_sha256": "e34a7e9a3c79de4dc3bbef3be200deb43abcafa988ba84651212127db38a6f78",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PeriodicFilter.lean"
+      ],
+      "imports": [
+        "Feedback.SourceMass"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "3d167d4c4c7a8ebf207f599566bc2dd540d4a812f32e4478a6be8419460e4c4c"
+    },
+    "Feedback.PhysicalTracking": {
+      "source_sha256": "37dc9897f64443ff952b01d4f7d43d854e07e40fd2d1cacb75dcabf49951f979",
+      "transitive_source_sha256": "e1497a6ebe03fafc7531c48036f895a56bc2fc57a7b93ccb37e87a368951858b",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalTracking.lean"
+      ],
+      "imports": [
+        "Feedback.Bidirectional",
+        "Feedback.PeriodicFilter",
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "8e08c48249922b928a935a010ff29f8bf5b6bbc7d77fdb3040b0296370a42e94"
+    },
+    "Feedback.ScaleTimeMeasurable": {
+      "source_sha256": "6c4eea2a37078d9c703e934cf073619cbe6516a40fbc37a4adbb3d37e09ca828",
+      "transitive_source_sha256": "45a60b8bd02f6b5ed60c98073debca8cf7a3526d9be27008aa4dc584d815d118",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/ScaleTimeMeasurable.lean"
+      ],
+      "imports": [
+        "Feedback.ScaleIntegrals"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "1ec59303904b5ee9fe5833aba12f9554eeaf2c721dcff34e397b291f9c5f1d77"
+    },
+    "Feedback.PhysicalShared": {
+      "source_sha256": "7a0934cdc6c658643d32bdcb7ffbeab1bff634d6648ff2f97753e4765c5c5cf4",
+      "transitive_source_sha256": "d73ae065ae4fa9691676797d9577cc781ff733b7244355d35d5af9fcc6192cea",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalShared.lean"
+      ],
+      "imports": [
+        "Feedback.TimeSupport",
+        "Feedback.PhysicalCoefficients",
+        "Feedback.PhysicalTracking",
+        "Feedback.ScaleTimeMeasurable"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "70343cfc981a6467767bede06c633032e3bb2093b9aa23a101b58126411f7e71"
+    },
+    "Feedback35.GameBridge": {
+      "source_sha256": "22259317c122189484c09eb3f11dae3394726f453b4aecd00e3ec71d7256cd7a",
+      "transitive_source_sha256": "e69b77e1ddb9e80701cd4f5589abf37dc9c743a7201631280586b01106dcdb5e",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/GameBridge.lean",
+        "reduction/game/Feedback35/GameBridge.lean"
+      ],
+      "imports": [
+        "Feedback.PaperAlgorithm",
+        "Feedback.ActualReference",
+        "Feedback.PhysicalShared"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "45b8369e00144c333b4a747fe1d0cd84a4c00691468f1ce85d9f2263be65bd5d"
+    },
+    "Feedback.UniformAverage": {
+      "source_sha256": "6e35650188a6b1a4e73e9838dda2bd074d7025aa65080648d904dcf9812502b3",
+      "transitive_source_sha256": "5376bec4bf9bd4717821d224d0bedfe9a310bf7d44578c98202dc3913d92e3a3",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/UniformAverage.lean"
+      ],
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.ErrorLedger"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e16f53d100d5341608857a7115202056bc713b402cf95ea59573b9a64aa11629"
+    },
+    "Feedback.Cube.Cover": {
+      "source_sha256": "c873cb0868bc0dba4accdb94220ae419111023e4c4bdc6ffa3a37f97573bf48c",
+      "transitive_source_sha256": "f1dd92f56f9f40f67f71649fe501780b8d81d61ff9a777ec24fd6ec5583e0b20",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Cube/Cover.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "dd7c6bf1737fab0df23bde0ab58bb4f7574ca957a29d52a49cb5570f112d3642"
+    },
+    "Feedback.RawSignal": {
+      "source_sha256": "365e1280b0cd3cc064c0cf21b6467dc76b6024f4665236403de359e8e44bcaa4",
+      "transitive_source_sha256": "4b032ae99f4eb0158b82a07461d3708a509d697d37aa370af722caf1247922b1",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawSignal.lean"
+      ],
+      "imports": [
+        "Feedback.FutureColumn",
+        "Feedback.Realized"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "31eb4b7dc8398ee4099a5395b9de2ef407edee8bca6665146cd6e7f919dee9c9"
+    },
+    "Feedback35.SlowWarmup": {
+      "source_sha256": "99741a80cc6cf9603fac51fc67a1c0207e5f1e587d80d3dfacd4544c4ea93a0e",
+      "transitive_source_sha256": "91fcbd3607828544479b366d811e3313f808d45516ebf96fa5a93be1ce9381b9",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/SlowWarmup.lean"
+      ],
+      "imports": [
+        "Feedback.RawSignal"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "0b51f3a8e1ccc9fb5436b34703d66976b5ecb32d2413b2e321e4a5ab5758151d"
+    },
+    "Feedback35.RestrictedTimeMean": {
+      "source_sha256": "1beafb0485c4530b7a06b0322c3309bba38163d9a9ec8375bb898fcee4c76410",
+      "transitive_source_sha256": "885adceeee6323ed1555cde9c76f2e77a8e5b06b6b30a4dde3d71beb196ebad0",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/RestrictedTimeMean.lean"
+      ],
+      "imports": [
+        "Feedback.UniformAverage",
+        "Feedback.Cube.Cover",
+        "Feedback35.SlowWarmup"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "bee19162dca08af31d8a04f14c6e67889492b5bb513cc88cde72c2ec883f635c"
+    },
+    "Feedback.PaperMomentSum": {
+      "source_sha256": "7f280897248a669d7c932bfe09329c0211659146e4b266c296488cd8b8c68c88",
+      "transitive_source_sha256": "b2fd8d8794b9988c6a1abe26d78450772f2088da48e8ea32eb0fcd42978bc57e",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperMomentSum.lean"
+      ],
+      "imports": [
+        "Feedback.SourceMass",
+        "Feedback.Failure"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "ca89515352ae5700a0c8255647af1fcec7dc09b05dfcb88a0796347144b5694a"
+    },
+    "Feedback.PaperMoments": {
+      "source_sha256": "1e5d319f7b3cbf277294aac547444553e94b30504b62cfec71a446c681e4e9d1",
+      "transitive_source_sha256": "6ece4a33f169cbcdc5f7c067f401f8bdb8ccb6ef27734e523f971d8c0f98649a",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperMoments.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGate",
+        "Feedback.PaperMomentSum"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "4f6f6d01cafd7986eb66204bc6291538095c6fb4f62029b8835cec714cd55fdb"
+    },
+    "Feedback.PotentialLedger": {
+      "source_sha256": "c7eded3a8bd76174fb3153d76c4407d5911b7d31433a7f6469baa476270077f5",
+      "transitive_source_sha256": "1879528be5ac03aef1db34cfbc6446022c639100f4635d0b4edbb1839e37e4dc",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PotentialLedger.lean"
+      ],
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.ErrorLedger"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "3347f22882efed1880eb9fdf51833a1d306a2bf7727abb808cad5c375077a15f"
+    },
+    "Feedback.PotentialPrimitive": {
+      "source_sha256": "43dd00d65835ed6ef51743133b07f1db06c2acb490dd37f917a79df9f68eb14b",
+      "transitive_source_sha256": "460ec7acdfee481f28d1b380c06b078da132e80664602326cf33039ac9ebfbc7",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PotentialPrimitive.lean"
+      ],
+      "imports": [
+        "Feedback.Moments"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "2ccd23922b5a202ffd791584462942827408f3d627902b6c4baa13c33cf255c9"
+    },
+    "Feedback.PotentialMovingPrimitive": {
+      "source_sha256": "b0fa1331b70a62fc0d83fae010e55b9911e05c709fee56a7a79e8cdf56c39a27",
+      "transitive_source_sha256": "8e762a56278dc10c2bfe4e9fc71dc073bb4ed85c983946ec3f2a6de2c08a62d0",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PotentialMovingPrimitive.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialPrimitive"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "602b9a423b4c23fbea447a3e89e360d0d9afadf7468136fb6c4eb4b452fa7f32"
+    },
+    "Feedback.PotentialIntegration": {
+      "source_sha256": "a1beb8ddf1c90301c2572168cc13bf7e10cbd4ce5cac86cdbc65fc3668c1feaf",
+      "transitive_source_sha256": "dac2f40ef3bacaa7f65d33218b1d1640f351540aa1a1e3f8c347287752f46313",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PotentialIntegration.lean"
+      ],
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.Moments"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "98990578ea1cb1f4fc9f85a31f6340d1124d294d8694bf1525e4258643bb5ea8"
+    },
+    "Feedback.PaperGateMass": {
+      "source_sha256": "37bde8ba3dd4799402ea8a490d43bf453b00f040635bd93fc764297d53c592d7",
+      "transitive_source_sha256": "f1e67f4c3085f54801f60d014b49c1f4cae30145c85b4b178c340fe87eb3827c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperGateMass.lean"
+      ],
+      "imports": [
+        "Feedback.PaperGate"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "45a2f707c617e33f1088ca564775e92c0c2ea80d9fe127bde544d58812b60ed7"
+    },
+    "Feedback.PotentialBuffer": {
+      "source_sha256": "53e9a5b7de928b22739758f0c026d11614aacb08163e47d2d4de083b06b80dbd",
+      "transitive_source_sha256": "5c48f6e144b4145f6851021e26600e14ae9ac03c55b44898168dda6a3f9508a0",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PotentialBuffer.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGateMass"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ffe7dee315cb81a3fb5c63896bfbf2dd9c3b1ba478b40a3e792344b7e5d2e270"
+    },
+    "Feedback.PotentialLipschitzTracking": {
+      "source_sha256": "a4ef1bc3845b396aae058d4bd70078b744a94bcfcc60e9a9e6aa09026225f2de",
+      "transitive_source_sha256": "fc95c30bf820c84506988e4c1e689ed7ceea3cf1319ec776cc304229c5c13dc8",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PotentialLipschitzTracking.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialMovingPrimitive",
+        "Feedback.PotentialIntegration",
+        "Feedback.PotentialBuffer"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ed9e673e28356f8bdfd0220a653e97e5b39fa8fc900a1778dc17a19e642f2bf8"
+    },
+    "Feedback.BaselineLambda": {
+      "source_sha256": "bd251c4332999d6a856cc3c230859e2657b2ed6c34dabe6a1e9d71481ec2bb49",
+      "transitive_source_sha256": "f21f95b86f4be148663813263ef0518c81212ae7f99a263d923f7b4c2c5c47f7",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/BaselineLambda.lean"
+      ],
+      "imports": [
+        "Feedback.PaperGate"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "7455a710bb04c3f0a740e77d6a6e45ab4ceed25be63ed4b2aa775a1aa16c7b2c"
+    },
+    "Feedback.BaselineHeadIntegral": {
+      "source_sha256": "fe983a8d44f2ed1d6c34abc19c804a1314a6cf5a1f35da5b28611da19ce0be5f",
+      "transitive_source_sha256": "a353196f7ff1682392ae741cfbcf66b46301c5c2dab84b7293e741af44e4a6e0",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/BaselineHeadIntegral.lean"
+      ],
+      "imports": [
+        "Feedback.ScaleIntegrals"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "519b24445c727454d8c9ca9b5069734495a318bf9c09dfa95b3fa1648be67a67"
+    },
+    "Feedback.BaselineHead": {
+      "source_sha256": "5ee16813c32aa7bb676d87c0ae2fec4aa2e5cbfe2be7c186a41b65a7f669ae95",
+      "transitive_source_sha256": "6ab89acab4cbc3445b2c887a74bdf518c983b06d775a6692e4a506d4a46dc954",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/BaselineHead.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialLipschitzTracking",
+        "Feedback.BaselineLambda",
+        "Feedback.BaselineHeadIntegral"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "54fdd1d60f6ec9afa95ad3590bf2e4a9170a690a3aa3dd21234c7960436fe864"
+    },
+    "Feedback.PotentialFunctions": {
+      "source_sha256": "80383819313e4ac066d7306093f1485e7775e373ee3117f66e1b8f5691f9c48e",
+      "transitive_source_sha256": "dcc2a1da3722741cc38585f765ca0375587999e8896ce70842542ed9d563557a",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PotentialFunctions.lean"
+      ],
+      "imports": [
+        "Feedback.ErrorLedger"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e1560deefb2619056e42253f8e6a61f401b83f4221015cec54e30b08251f2f97"
+    },
+    "Feedback.PotentialTracking": {
+      "source_sha256": "9c652a0c3944712972b71ff0dfd41e410ce0688ebd9036e05bd4f282914e94a9",
+      "transitive_source_sha256": "e50d1bad59111e83d5a0ac3d6bb2714578b364209c55170433a0e3969ce2c316",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PotentialTracking.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialLipschitzTracking",
+        "Feedback.PotentialFunctions"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "42b64d8231bfbfec23e16db1e884fe8c4e22febc49a9a6cc10b0d0c85546bd38"
+    },
+    "Feedback.PotentialAverages": {
+      "source_sha256": "60f6edfe41309818c0f7ab8380ed2412378ec5f1239be761b24650880972efb1",
+      "transitive_source_sha256": "c20d9ee259f7171759d7fb967bfc820931ff8f73f3e424f432e0d65c4eb2f6ed",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PotentialAverages.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialTracking"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "f25d5463a9d9d86ec45c6a036e3271ef583d0bb50d01ef1a2082d869b06609b6"
+    },
+    "Feedback.BaselineAverage": {
+      "source_sha256": "7e827f05ee8b7adb7ec98fc08c86e02140440df2d9fad249a5a3affb687592a4",
+      "transitive_source_sha256": "76d1e1184611502e2ba2c477ad3b9f2c37cfbdd33dfffc5eabe03d97094c5612",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/BaselineAverage.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialAverages",
+        "Feedback.PotentialLipschitzTracking",
+        "Feedback.BaselineLambda"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "2699eb47ecc70fff55ff79af93b789c7b834053c05c8ec2627fc8f55ad9078e9"
+    },
+    "Feedback.PotentialTotals": {
+      "source_sha256": "550afa8b9a33a75482ce51b8c494edd7c67e473f6f53e402c72275e49dd6ca40",
+      "transitive_source_sha256": "73b6735081d9dd8ef3b9a807b66f839f7aefad67b5938640d65387deda198f3c",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PotentialTotals.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialLedger",
+        "Feedback.BaselineHead",
+        "Feedback.BaselineAverage"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "0371f81d5554a54cc620b3068b1aeb0a42a38ed2eac17cbce2f5dc7afdfb1cec"
+    },
+    "Feedback.CorrectedRunValue": {
+      "source_sha256": "db7c9b1c167ff3d69170102c144eed3f3e56bdf542ffd13b6cb504d55b1c5030",
+      "transitive_source_sha256": "6de1e28eee4f1170f87fc9f4341dba6e8cf9413dfb901f099f714dc0f91aa525",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/CorrectedRunValue.lean",
+        "reduction/main/Feedback/CorrectedRunValue.lean"
+      ],
+      "imports": [
+        "Feedback.PhysicalShared",
+        "Feedback.PaperMoments",
+        "Feedback.PotentialTotals"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "50b22cbb0f8269d9b7373037c5c6b5fd0fe391b9481ebd40ae6987f9f447887c"
+    },
+    "Feedback.HeadPrimitive": {
+      "source_sha256": "152a5a7d886f085be0d6bc4ced8e0adab7949dcb4785616a7d2c07f77b613fa8",
+      "transitive_source_sha256": "ea0f9bda4b81b6de6ba780409f067a3a23ccc2d2ef223768ba3ebfe3d8fb694e",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadPrimitive.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "ea4c9644c850b05b2336640de675a9c62cd6eb48efe710c3a5b2257759a8f01e"
+    },
+    "Feedback.HeadPrefix": {
+      "source_sha256": "9497c7cc4dc432970c2d0f85eb5faa55380ddd9306032f75981fbe856a74ecc3",
+      "transitive_source_sha256": "7db9aef622f2507eeac18f51f92dd016eaf1fadd42597d38334ddaca5683dde8",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadPrefix.lean"
+      ],
+      "imports": [
+        "Feedback.HeadPrimitive"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "a0f7aad15ee58a085974f431e4b395d750f6926ac70c932c73619db7cd32af2e"
+    },
+    "Feedback.HeadPanels": {
+      "source_sha256": "080e31935ca8009b9d67a334cbce8c137e5ee046626a51de370b08f77a36c7dc",
+      "transitive_source_sha256": "0c32804f7b9bf5f09137d074c52ccf856716cff1b995907b546249330b1ec0ff",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadPanels.lean"
+      ],
+      "imports": [
+        "Feedback.HeadPrefix",
+        "Feedback.Support"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "ce73d26b82ea0e8418bd077d77fe0dd8937fd95fa6858cad9f31f1916d130a17"
+    },
+    "Feedback.TailChangeVar": {
+      "source_sha256": "0c95a12a04aab0f91b012381eff25afdc9703e492ca76d90be54c021970809e8",
+      "transitive_source_sha256": "b22e75c86c838f8872380589bcc93c950084e20750d56b3e3499376ce976adf8",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailChangeVar.lean"
+      ],
+      "imports": [
+        "Feedback.PaperGate"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "7d6122b8925d5ccdfb96dce2aabfe3d77dc946a4305aab5cf209fe0019449d15"
+    },
+    "Feedback.TailProduct": {
+      "source_sha256": "b80d828d60eabc13258efbf6fcac513d96a1caaa0133b9a10b838ad158b7d3cc",
+      "transitive_source_sha256": "4399bc003228a7792b9efff7136646ad75830dac5df87c6b2ad45dd0d7a7c5cf",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailProduct.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "dbf9008bf2aa1491d4e8a497b56954e725e8e79e8e986eeed84b0f1fa25561e8"
+    },
+    "Feedback.TailSingleCross": {
+      "source_sha256": "bebe8f7256c3a8147c8984fe8208657c5b80d903885302e73120dfba054247b9",
+      "transitive_source_sha256": "58f509756388a943fd17176243ab6b2089ac45ee729a77226e673dff820b02f3",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailSingleCross.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "6e5c171db6c9d0bbc9da0fb28c323648d7b51b3cd56a5e48915a60369ba5c618"
+    },
+    "Feedback.Tail": {
+      "source_sha256": "f875008cdc5e7c0dbf3d3934b41ecb52cde25136f6d759fdc427fb6c62150176",
+      "transitive_source_sha256": "2446aa492b271944f6c5a9089a583b735664ccb028c8fea3970d38423f3e4245",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Tail.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "d9a5abce7dcaffd4876351764aadbbea3ae97d07a53aeda009a8d985fa3982e6"
+    },
+    "Feedback.TailPrefix": {
+      "source_sha256": "fdc65ed6ffec00971d336a104963c668506dfa196538da2ce225e591590f45ee",
+      "transitive_source_sha256": "52f1d0553873bd189b3623a9e8a8ef06fdd2a7d90f86f70a14e2d15003d24d03",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailPrefix.lean"
+      ],
+      "imports": [
+        "Feedback.Failure"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "02b6e9360432a5377bf36453c7c2aba4bb68a417e38a4bf370b3cbd0dd0e2b7a"
+    },
+    "Feedback.TailFunctional": {
+      "source_sha256": "5d4d08279a3090da9411d5e45f29c3001950ebb304a179f5188e8d13eceebc61",
+      "transitive_source_sha256": "3a820fc72a7f77220be9b480d97611a5b1f8280f38fc354226444dafedc38676",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailFunctional.lean"
+      ],
+      "imports": [
+        "Feedback.Tail",
+        "Feedback.TailIntegrals",
+        "Feedback.TailPrefix"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "88ba652769d630b4626c43612e2023e26d4b54a06727fe42a41569cc8810cf57"
+    },
+    "Feedback35.TailRangeCore": {
+      "source_sha256": "3da888c93296637ee918fe9f0a658dcce6c0badfe9dee5496f09a35330849691",
+      "transitive_source_sha256": "8a70f19bf9ea789185d6a1ca8008319891dd4cdcb987e86f58b5dec0817af9f5",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/TailRangeCore.lean"
+      ],
+      "imports": [
+        "Feedback.TailFunctional"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "d3ec4492cdf61a7d3694bdb8f431e1231202bf4430690ab983fe203cb7558fa6"
+    },
+    "Feedback.TailCurvature": {
+      "source_sha256": "8fc6879bdbe1402b490c4512e457cd1009cce8197183b7bceda9e89abb4eb59b",
+      "transitive_source_sha256": "03fd4da669eb9ee6b15638b23edc67cfb4c4f7ac0b53e12fee1afe524d3ebec5",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/TailCurvature.lean"
+      ],
+      "imports": [
+        "Feedback35.TailRangeCore"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "d1b151427492def7dd0ebdce02244de6761d034a8a559b8d1d5527ee673175e7"
+    },
+    "Feedback.TailCoordinates": {
+      "source_sha256": "2d14be0e5b6edacbf7ac1414e11e17ddc4da25cda0cd895485c7ad67ed03205d",
+      "transitive_source_sha256": "496d71d6a115fbee7cd57ff3f07f376867939522c02c0be950132ac8c97f2fbc",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailCoordinates.lean"
+      ],
+      "imports": [
+        "Feedback.PaperGate",
+        "Feedback.TailChangeVar",
+        "Feedback.TailProduct",
+        "Feedback.TailSingleCross",
+        "Feedback.TailCurvature"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e58bede849f6aa7ddaceda5b97c60ca34fb6489e198e6fc6158a6365c3c43756"
+    },
+    "Feedback.PhysicalProfileCoeffs": {
+      "source_sha256": "fd940bfaac5902771256bfac05a8fe5d860b572e011ea74cc99967e757b624f2",
+      "transitive_source_sha256": "ac1ac79c8dce410062487156512e331c272f73d43217a299db4bac63f0bf823d",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalProfileCoeffs.lean"
+      ],
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Feedback.HeadPanels",
+        "Feedback.TailCoordinates"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "8cdb58e196bdc27b35d623b04290fcf7a1b6e22fc8a6e68033a822f2e571c66e"
+    },
+    "Feedback.HeadSupportSaving": {
+      "source_sha256": "617b9988e20703fbbc4cbcbb297a65f5f5b6bbf03dee7013199980cbe191c99d",
+      "transitive_source_sha256": "2a12bcbcedf7aa4b1adff1f9893d3c260465568cb69d6558bac57a3661b6b0fc",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadSupportSaving.lean"
+      ],
+      "imports": [
+        "Feedback.HeadPanels"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "7b1659c92bab31f68c6f14ae583fde3ac528e1eaf4049c0cfe2805fbb0e3f7b6"
+    },
+    "Feedback.TailFiniteProfile": {
+      "source_sha256": "76282aa6af0d931e6b76a6dce62a5aa4760e0d1ddd2d6b22a9e92b022332c9c9",
+      "transitive_source_sha256": "4b0cc14c596ff1e0c099e299c2d1e2efe7c2f0b3fda2c6694589587fb31e09fd",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/TailFiniteProfile.lean"
+      ],
+      "imports": [
+        "Feedback.TailCoordinates",
+        "Feedback.ScaleIntegrals",
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "2827e1da0ac2836c0f9861c4ff40bf744e3d3400526a97e68b2c56d5f0e5ef93"
+    },
+    "Feedback.PhysicalSupportSplit": {
+      "source_sha256": "c2bb06c942d4e9908aefc3552587f13a242f13aa623ab95079d2bffa39907cee",
+      "transitive_source_sha256": "54e0b51e5d4b9aede820675385e42220cb971973567c0ae66fd9a2db37279d32",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalSupportSplit.lean"
+      ],
+      "imports": [
+        "Feedback.PhysicalProfileCoeffs",
+        "Feedback.HeadSupportSaving",
+        "Feedback.TailFiniteProfile"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "5a01bb239128d9efd48be667e0ed0cd4e6e68aa9b3ad46842f33ab1978282678"
+    },
+    "Feedback.HeadEnvelope": {
+      "source_sha256": "9c164a014f62c40a3a6c7c016042c52a7a99708a0aa9e7eeb41a3e26d4197629",
+      "transitive_source_sha256": "7db4ed471235431764f838affcd9df11c1de471019a2167bb11bd8176df59682",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadEnvelope.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "f84679692af0cc205e108bd709b0180f509018f1eeec5332ac4c4195bcdc9e2b"
+    },
+    "Feedback.HeadSupportFTC": {
+      "source_sha256": "60b5c31d6e59dbc14e2895808a2749a28e4141cd50977a638ba9d01883ff7af0",
+      "transitive_source_sha256": "60feee3742626b59990f986f5e70e6e90e366fe0aba285daaa3736d30725489a",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadSupportFTC.lean"
+      ],
+      "imports": [
+        "Feedback.HeadPrimitive",
+        "Feedback.Support",
+        "Feedback.HeadEnvelope"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "d0c0eddd0cf8d1a694f26be9e769e76b199c41d8cc608ffe874f5656b3646e26"
+    },
+    "Feedback.HeadCentering": {
+      "source_sha256": "ad6305b30d5032610001922b2b797f2c147cf958ae17d4208e4f3ab45260325e",
+      "transitive_source_sha256": "7c6ba0483e986f61bae86f065c107111056344b8f8af031509a693ba5044184c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadCentering.lean"
+      ],
+      "imports": [
+        "Feedback.HeadEnvelope"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "4a7b018bdd8083741c9646a1918e7c6790cd416d84ce2c9e6da625d04eb3603f"
+    },
+    "Feedback.HeadWeight": {
+      "source_sha256": "77d6b825534178fa6369d3c85e4dac93e4dca9a5553c4cac2b5a6706a711cad9",
+      "transitive_source_sha256": "52ce8cf37d2bbe12dbef18e86bc881eb7a1e38fdaeebebbffc783a281a274bac",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadWeight.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "0c5ff0af032cab04172e69e234afb47466a083d6dfbf126539cb845d7755df22"
+    },
+    "Feedback.HeadReduction": {
+      "source_sha256": "817e97f1c8981dbf43ae0a2c089f70c3e60420c9c3ec468a3fec86b76ffc0d34",
+      "transitive_source_sha256": "fe2956def26214993cafa8b6fc1bb4d5933f43d2cf5c9bf77f10bbfcf4a39ab6",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadReduction.lean"
+      ],
+      "imports": [
+        "Feedback.HeadEnvelope",
+        "Feedback.HeadWeight",
+        "Feedback.HeadPrefix"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "8cf1265c773b0630cc994c44afe28017f5a3d341141742b409d4630504242037"
+    },
+    "Feedback.HeadTrapezoid": {
+      "source_sha256": "6ebd98df2d00dbbdbbe8b2d730a6c00aba0c1e6e71c7605855bac2d2f9c41d75",
+      "transitive_source_sha256": "28108112b8eed23b0dcfcc47da894ddbf972672bb27be570b9c5bf0cd0bf66da",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadTrapezoid.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "48baf5393ca3c395ff20b965d648e9248ea6d535cea0bccbea6a5e229e810b69"
+    },
+    "Feedback.HeadFunctional": {
+      "source_sha256": "c638796383c45182dd8673c9072ea13db60bc0e6db22e1d2075eb3958d14468d",
+      "transitive_source_sha256": "1c476b00807e11ae01cf68697f2b136164f867ccaf96bdfab36fe8829b7bede5",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadFunctional.lean"
+      ],
+      "imports": [
+        "Feedback.HeadSupportFTC",
+        "Feedback.HeadCentering",
+        "Feedback.HeadReduction",
+        "Feedback.HeadTrapezoid"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "c98347acae3f581bca9c5b26a8ac7bedd10ce7504179c09ac92bffd2392d7587"
+    },
+    "Feedback.Cube.Objective": {
+      "source_sha256": "388f4c9fd89f821ba39a57f5ac98f5f084c1df32ca0270a728ebcb75a3fd7680",
+      "transitive_source_sha256": "705c63a9e12e493da15a22511e2d47f40f3bdc9f8190e950bd77b20c8fc19235",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/Cube/Objective.lean"
+      ],
+      "imports": [
+        "Feedback.ErrorLedger",
+        "Feedback35.TailRangeCore"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "50b264f25a17830ea6976b1a731ecd2c0f80d0045d1bf2581dee541efb2fcbb9"
+    },
+    "Feedback.HeadBudget": {
+      "source_sha256": "8d0cecd6b71e54397f71528cade9ff35e83825dfb216cec0f793c6a5dad3f1db",
+      "transitive_source_sha256": "97d35e025fe0a1bd22e71309f1a617ac8a2d453affb28a30916c6e64a86e4588",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadBudget.lean"
+      ],
+      "imports": [
+        "Feedback.HeadWeight",
+        "Feedback.HeadTrapezoid",
+        "Feedback.Cube.Objective"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "d2869caa26caafe227eee39fcd53a0cadfa32d61cf26aaf1ae8b2332a2f61345"
+    },
+    "Feedback.PointwiseAlgebra": {
+      "source_sha256": "2c4053c0ee167907486307b05ff6e1c24bf6209d38b27c02fa28c98c52b899a0",
+      "transitive_source_sha256": "c50400ae1c530a495b988ff4b287479ad1f44cc8c0de7e6edbc63fe6c40d1223",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PointwiseAlgebra.lean"
+      ],
+      "imports": [
+        "Feedback.HeadBudget",
+        "Feedback.HeadEnvelope",
+        "Feedback.Cube.Objective"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "42cf9ae9ea5231c4e604d6ffbc52d64bf8168c1d202a9a32fc277799dc47f50f"
+    },
+    "Feedback.TailBudget": {
+      "source_sha256": "ca4b5088ecb293fd8ebd2660314fafda7b265eeaba591e74aa0b0a24e36ee90c",
+      "transitive_source_sha256": "2142e4b14ed5115990f22ab7455207e904da74d4508fe4a5aeefdcdf815c4c89",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/TailBudget.lean"
+      ],
+      "imports": [
+        "Feedback.TailCurvature",
+        "Feedback.Cube.Objective"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "8e8361948b355386003740394d3c97b8c216af285a617be69395c3dacf209b73"
+    },
+    "Feedback.HeadPanelSaving": {
+      "source_sha256": "c8d78833fa518d2500bb99db4f758f7c0456250d60eb656f0b9329297d92a5ae",
+      "transitive_source_sha256": "f2595cc6e3e2c9e727608f6bec5e3a8ca91d2b3644dcd34b28d77de17855e1f2",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadPanelSaving.lean"
+      ],
+      "imports": [
+        "Feedback.HeadPanels"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "5a99024fcbf77bd15f27f7b86eee63cf16ed4772c53a27049c91964c33cd612d"
+    },
+    "Feedback.HeadPartition": {
+      "source_sha256": "58a635383d2b2f8ccc9af18d4002a11a34151056c4ecad023706b8873d7241f9",
+      "transitive_source_sha256": "1543df6a9e552308d6b9fa64fc1b8eae41650527f1eb858ef888dafd7b559aed",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadPartition.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "ab278fd8d3d249e627774b75567bc7d4043c10b2c2ae7df25a801b8dd2da4695"
+    },
+    "Feedback.HeadPanelIntegrals": {
+      "source_sha256": "c2cd3fdd78402637fae77d05e678b758e1f411bf8e2d38d9a24be1240a3ec9aa",
+      "transitive_source_sha256": "4d4fd7e36db13ddab10eca62cb313b7652534d755f4de8b3e5158419ded41d5f",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/HeadPanelIntegrals.lean"
+      ],
+      "imports": [
+        "Feedback.HeadPanelSaving",
+        "Feedback.HeadPartition"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "60fdc1733f087ff939807df025d77c9c62e403bf8f9ce0b4d8ca26bc79bec243"
+    },
+    "Feedback.Cube.HeadGainBridge": {
+      "source_sha256": "12645c2e5f15685098243710d7c1a842ddc72819cc6827156bf3ccae2237678f",
+      "transitive_source_sha256": "e28d0160ce3d6e980353c54e4d4373d56fe1f4aeb05cc9c3a8823abbb9356535",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Cube/HeadGainBridge.lean"
+      ],
+      "imports": [
+        "Feedback.Cube.Objective",
+        "Feedback.HeadPanelIntegrals",
+        "Feedback.HeadEnvelope"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "cfdaadae3944b88d2e3aed0574991428694e4dd77d1588fa158cf44ffa71f562"
+    },
+    "Feedback.Pointwise": {
+      "source_sha256": "6587a9923ad49e54aca109d92878523184503b12452a93d2fd1b2e6840bc8460",
+      "transitive_source_sha256": "4360467e6019c1c3dc2bdcd780b223ea8302d0d2f84579f8dbddd4cd32039d5a",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/Pointwise.lean",
+        "reduction/main/Feedback/Pointwise.lean"
+      ],
+      "imports": [
+        "Feedback.HeadFunctional",
+        "Feedback.HeadBudget",
+        "Feedback.PointwiseAlgebra",
+        "Feedback.TailFiniteProfile",
+        "Feedback.TailBudget",
+        "Feedback.Cube.HeadGainBridge"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "a35f40511a42e433fa7c5db0a972fb82b209fed4a0533d22c8dbd7c4eaf9dbbb"
+    },
+    "Feedback.PotentialCubeNames": {
+      "source_sha256": "c72811a0588fc62e8b5327cce5f11dbe54550b69ea6b0fd8e8225a1a857b6ff2",
+      "transitive_source_sha256": "b892a2d9a35382357904af4f62056eac15b48f7ee769a27258d970fbf1015f61",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PotentialCubeNames.lean"
+      ],
+      "imports": [
+        "Feedback.Cube.Objective",
+        "Feedback.BaselineLambda",
+        "Feedback.PotentialFunctions"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "dbc346833fea29ca271976f3e13ac910a9ea800442967a8e719c1ad3764129ab"
+    },
+    "Feedback.PaperMomentCells": {
+      "source_sha256": "ea484da0eb5e0a34b5143d803a54b5baf01c883b1803463b7a94c7f8e1ed1f8b",
+      "transitive_source_sha256": "addf0336d664c863d3acc7caa8ff1035d369c895f95a5ea0a0d3362a19d769a3",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperMomentCells.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMoments",
+        "Feedback.ScaleIntegrals",
+        "Feedback.PotentialBuffer"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "0e7dfa3cde2a32f47224db3ef3baf303cb4400e5eef8443ad82a037b253b23fe"
+    },
+    "Feedback.PotentialScaleIdentities": {
+      "source_sha256": "b251ea6e1e451bfb82662603abab9ee420be8d4ccb86aa2aab9c4c2b4a401766",
+      "transitive_source_sha256": "8609bd73775abe1d04bd493b5db4f2d3c95ce9a331aaefdf5c0d845696f160d1",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PotentialScaleIdentities.lean"
+      ],
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Feedback.PotentialAverages"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "4eaf30cb71ac83cb8449d1b4b19e134969a06b2dfd96e3f5b848391ab9c1292e"
+    },
+    "Feedback.PaperMomentProfile": {
+      "source_sha256": "cf5efe567ea467081184a69350cfbf0c08fe6f814de4d7a58426cda0eca18ac2",
+      "transitive_source_sha256": "afeef3be5f4b35f7a359e546b2e20107e1d0d06ac53e72a60799a11225f865a8",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperMomentProfile.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMomentCells",
+        "Feedback.PotentialAverages",
+        "Feedback.PotentialScaleIdentities"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "d7f507879a32aa9e675f90bc2312f5a8efca4d91bae6c611e2f33b501759bc91"
+    },
+    "Feedback.PotentialProfilePoint": {
+      "source_sha256": "5fcca87f447f825e0df041cf248f8771119a1cde49c4187e6a221f5117d8fadc",
+      "transitive_source_sha256": "1a802926f60a08d33d1f2102522397a467d63d29b2cda3f94b5684facd17a6df",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/PotentialProfilePoint.lean",
+        "reduction/main/Feedback/PotentialProfilePoint.lean"
+      ],
+      "imports": [
+        "Feedback.PhysicalSupportSplit",
+        "Feedback.Pointwise",
+        "Feedback.PotentialCubeNames",
+        "Feedback.PaperMomentProfile",
+        "Feedback.PhysicalShared"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "adcabb012fbae0e0b82f8d0dfeb82befcd3b8ef8019172800a2d56f86283e6de"
+    },
+    "Feedback.CorrectedRunPoint": {
+      "source_sha256": "a50386e7efca493b02e7fcb477e9e5202ccc5f23afdd5377ff6e4b06a2274dad",
+      "transitive_source_sha256": "c4e1fc566b3d7fc09396e531ae644d468d63a1eb02d88cd027951050a07388ae",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/CorrectedRunPoint.lean",
+        "reduction/main/Feedback/CorrectedRunPoint.lean"
+      ],
+      "imports": [
+        "Feedback.CorrectedRunValue",
+        "Feedback.PotentialProfilePoint",
+        "Feedback.PotentialScaleIdentities"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "34d73e2f79614d85d9f660ffabf0ecb0e45fcf27b06ff045a651756a6cbbaac6"
+    },
+    "Feedback.RawIntegral": {
+      "source_sha256": "312b6fd9ca0f126d772aac34f90a8aafdf92ff32315c880c764cc71ed0ac0eb2",
+      "transitive_source_sha256": "471034cc8948ee4c39c716ff08ed1414308f5f74fce12181038e1e3c577da504",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawIntegral.lean"
+      ],
+      "imports": [
+        "Feedback.Failure"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "10b1d7f8095a83804d460c85b23351da82368c0b34abacc30e9b60d5300c06a1"
+    },
+    "Feedback.RawVolterra": {
+      "source_sha256": "0d57bdbf08a93c58f10f9113f498880bd4cd66d8eee61a3cfcc0676c9b6e30be",
+      "transitive_source_sha256": "da631cd138bac4ac272b9dafccb274b92b0f02f37542f7dc65b5efc2b0cba8f2",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawVolterra.lean"
+      ],
+      "imports": [
+        "Feedback.Realized",
+        "Feedback.FutureColumn",
+        "Feedback.SourceMass",
+        "Feedback.RawSignal",
+        "Feedback.RawIntegral"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "447f934a8e5bd7678a697b938fbf1edd63b420490cffcf67667134eb7283ee99"
+    },
+    "Feedback.RawPaper": {
+      "source_sha256": "447091fa7e892ea989b6dc8d9d588bb06d9c5905acfd7ac58818686f80da20ad",
+      "transitive_source_sha256": "3c3f840ee28de1440df15997c3cfbde2bf1271a8c7d00526f36e81ac6cb16352",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawPaper.lean"
+      ],
+      "imports": [
+        "Feedback.RawVolterra",
+        "Feedback.PaperMoments",
+        "Feedback.PaperGateMass"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "d0ea02b5585f293e2102c1531be9940c0d875e00454ea8293eddec9918c3f9ca"
+    },
+    "Feedback.RawFubini": {
+      "source_sha256": "25a087d9b44bf2e9d1f990754279ae479ac86bc7a4ceca0b2fdceb71015a7352",
+      "transitive_source_sha256": "e9fd497be8a37b3b2712056baf50ab17055eca28d6d2d3699fcf919a4b285ca9",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawFubini.lean"
+      ],
+      "imports": [
+        "Feedback.Kernel"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "9f31384f5ea2618c74998c849a5950e621b70089d91c4b8d8f8c225bb46903c1"
+    },
+    "Feedback.RawConvolutionBridge": {
+      "source_sha256": "79e99f45894f3aec9b1ee27f7c30a2beed752ac3a228f5a82d0921919c7d24dc",
+      "transitive_source_sha256": "f76c0112681d50c2901299a7513ab16285f22f9d991a8853be2db95aef889e7f",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawConvolutionBridge.lean"
+      ],
+      "imports": [
+        "Feedback.RawSignal"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ae4225b3c2dd4a62ee3b770b5e3dc3ed7166f422c5a32fe2f1e8cd2f8e101f2c"
+    },
+    "Feedback.DecouplingPair": {
+      "source_sha256": "6b681ad5d4a65867548e8d2f60fec5fc0f8d23b87273a53d2f40976e0ec0a449",
+      "transitive_source_sha256": "c5b4c7c329a87d99c1efa77e0005ce5bb70ed4752e7b8a1cac3f5d60893001d5",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingPair.lean"
+      ],
+      "imports": [
+        "Feedback.Kernel"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "900ef3304f5008c57bddf12e95e8f85b70c1ace091fdf671ba0e967e958c9907"
+    },
+    "Feedback.DecouplingRow": {
+      "source_sha256": "fe1fac656edef88461afbc51cb8242ca971a54892fc2f3640eb3b63dfaf1f7dd",
+      "transitive_source_sha256": "6217c2670532dd88cabe8853db224f5f6909678f25a675936440a5686423d17a",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingRow.lean"
+      ],
+      "imports": [
+        "Feedback.Kernel",
+        "Feedback.DecouplingPair"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "2b635867fea742026dd1fbace48b908ff592616ec5de9129bdf567b7a2bc72b1"
+    },
+    "Feedback.DecouplingColumn": {
+      "source_sha256": "82f472af7c5b2285d01504ac926514b55686117354c9ad113740ad219541095a",
+      "transitive_source_sha256": "d982021e586e57217a630e0c5f36482ab98deeb9a046c53385a3eacdb950d514",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingColumn.lean"
+      ],
+      "imports": [
+        "Feedback.SourceMass"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "dccc684da3d786e57eaeaced3d67e465f696ced5ccd6855a21b8fb36d7ebf8f0"
+    },
+    "Feedback.DecouplingColumnSum": {
+      "source_sha256": "7c4f708e1922071180b895f45b55a58aa8b88943e51eb0cbe626e5ad8c45d60a",
+      "transitive_source_sha256": "9e06f82c511f77c0267cc262bba91a560915cb6a900617076b339fb79807038e",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingColumnSum.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "6f0808ea1980a7dabecf7c5f97280c38f2bcf97b62cb4115dd6f547d0de5a6d3"
+    },
+    "Feedback.RawBankNesting": {
+      "source_sha256": "3cd3d5b7e45cb7561f49131eb5825611bfaa2ec6248dbe666cb6a2ed29cd5577",
+      "transitive_source_sha256": "da18560e02ae4dd84dc8f528bb0083f3d9180bce1e1b1204154a700789ed57d4",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawBankNesting.lean"
+      ],
+      "imports": [
+        "Feedback.RawFubini",
+        "Feedback.RawVolterra",
+        "Feedback.RawConvolutionBridge",
+        "Feedback.DecouplingRow",
+        "Feedback.DecouplingColumn",
+        "Feedback.DecouplingColumnSum"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "d51bf529d01b45aad3e880f5c997f94e320b93673ccafbb93cc06d611761ac53"
+    },
+    "Feedback.Decoupling": {
+      "source_sha256": "261c4ed552236b45c4c4b2ac880d861a500ab30f75d668cee514a53526d288f8",
+      "transitive_source_sha256": "3766f75b7dc6391479b368f4aaec6297957a44a5c354e8312b16f1cca7fcda2c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/Decoupling.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGate",
+        "Feedback.ScaleCoefficients",
+        "Feedback.DecouplingPair"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "f7582101b7462ffd08f2c1958869f1dd069b1754f8ae19a8f44a2ab719dece55"
+    },
+    "Feedback.DecouplingGate": {
+      "source_sha256": "ff1d1a241cfe4594676fc2232edbbdbd22e250395f52e59c51cf8f5c5738761f",
+      "transitive_source_sha256": "9e35c2e8f5f24b419916975839c9f3ac70b78753be70d3bb2be7dd66219806ec",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingGate.lean"
+      ],
+      "imports": [
+        "Feedback.PaperGate",
+        "Feedback.ScaleCoefficients",
+        "Feedback.Kernel"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "59b7dfdc1fbbf7890364698572c6aebcfa23fc92425d1003ca5c7af3ec2f2bb8"
+    },
+    "Feedback.DecouplingRowPhysical": {
+      "source_sha256": "455eeff916739307c262cfe29ab450d9fd9b584707f0d52438a24541cafe4e95",
+      "transitive_source_sha256": "de13ece07e4b2fb3e23efc898929cb059e7b7ce1f85af44d0409b1f54a3c11ea",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingRowPhysical.lean"
+      ],
+      "imports": [
+        "Feedback.Decoupling",
+        "Feedback.DecouplingRow",
+        "Feedback.DecouplingGate"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ec3d9755601f409d2b368ea0eed5ecfd3d9ac05a4ba4f667a58de3ddd881aad9"
+    },
+    "Feedback.DecouplingColumnTail": {
+      "source_sha256": "82b073a54668627c8e36163ba6bd6cb8680dc9b67f47c431b2e4652fbfeeba0d",
+      "transitive_source_sha256": "acd170887c64fdd61868d14957cf37aedd83edcfd021ff246581081567b91bec",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingColumnTail.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "0f945dfa9cbf9c5bc79687934bff8f3fc149897f20c6001c369148df03b934bc"
+    },
+    "Feedback.DecouplingColumnE2": {
+      "source_sha256": "3d8155629a1e6da691989c172ade281dc8ef801fa83a7bee8ee0238988ae01a2",
+      "transitive_source_sha256": "18f19ae652d4e48f5bdf832b5bdec0d6103568c6bb3158fbb9831f50e2c7f38f",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingColumnE2.lean"
+      ],
+      "imports": [
+        "Feedback.DecouplingColumn",
+        "Feedback.DecouplingColumnSum",
+        "Feedback.DecouplingColumnTail",
+        "Feedback.PaperGate"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "f781c1e2a53683a36c20c287822c1b371c9287d5f9ed011bb5ea0d1194ceacae"
+    },
+    "Feedback.RawObservedKernels": {
+      "source_sha256": "046a00f6cf2998c8c549cf157737ffd75780016d4eb0bf54883f66edc48c8117",
+      "transitive_source_sha256": "f971adf0c78097ab637cd85943fc0dabe42f56ef047599b9a4614031bef5946b",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawObservedKernels.lean"
+      ],
+      "imports": [
+        "Feedback.RawBankNesting",
+        "Feedback.PaperMoments",
+        "Feedback.DecouplingRowPhysical",
+        "Feedback.DecouplingColumnE2"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "83ad7e1d8851dfc9db74ee2ebeafc09f83b7508808dccc0f75313a75af258012"
+    },
+    "Feedback.RawWindow": {
+      "source_sha256": "172e1b0243f7f47c324d91aed28b5f6e407de594c64ddf9a40000dd1fae7d667",
+      "transitive_source_sha256": "4759cca4ecada0b23cfc1ea7e08d1371fcfe20f6ffab503e1f03eb3f757dff11",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawWindow.lean"
+      ],
+      "imports": [
+        "Feedback.RawFubini",
+        "Feedback.Failure"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "2bb42ee65ea023b2aabb2ee6175c1337e9345880215059afe3e6c74a3abd9b66"
+    },
+    "Feedback.RawRegular": {
+      "source_sha256": "e6c87f183f9f4fe6088e0749da1ea78ac155837c7fff46cf246b753c37486dd6",
+      "transitive_source_sha256": "72542007920ed5ee427dc9b3ecc83f85fb124f52308d34fe7bac17cd031e0a76",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawRegular.lean"
+      ],
+      "imports": [
+        "Feedback.RawConvolutionBridge",
+        "Feedback.RawWindow"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "706099cfeabc8a9cb06bdec5c1a8c17825070beef70053fdf00eeca07abc0c2a"
+    },
+    "Feedback.RawProjection": {
+      "source_sha256": "02e74f41384415a18e7b7162632e399cb7454f619cd784cbfc725118eb3c17d4",
+      "transitive_source_sha256": "097f5f4a0e390b5a4d928b0d520e8447a6e0e90b93777c891a3226b2a7326cf9",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawProjection.lean"
+      ],
+      "imports": [
+        "Feedback.RawVolterra",
+        "Feedback.RawRegular"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "80675d1b165d1dc342eba4a37d22fdefe7a2101e1b64f7c443c1c8da8ce92162"
+    },
+    "Feedback.RawPayoffs": {
+      "source_sha256": "37d98db2a47e20c2e814d4147dd149366d5a11f416c03878964825c54b7e46d0",
+      "transitive_source_sha256": "f0b6dabfc03e609f80e28fcedac1e04f588ed856711c0eea499c50d1bca61e55",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawPayoffs.lean"
+      ],
+      "imports": [
+        "Feedback.RawVolterra",
+        "Feedback.RawConvolutionBridge"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "bc783a5696bb01c04fc56a66f398d56c0f6be231647ad77522c454250b13f23d"
+    },
+    "Feedback.RawAnchorCancel": {
+      "source_sha256": "9e493774c9651996168b6ef2016205faf30740c227eee765dc4128c98613bb63",
+      "transitive_source_sha256": "c0b6e609324f56704352466241ceb040b51c6021615e59a585971bd5ac68c127",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawAnchorCancel.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMoments",
+        "Feedback.RawConvolutionBridge",
+        "Feedback.PaperGateMass"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "688eaa34f5a8dfaf37eaa76991905f9a4cb20e687388d966b70690cf6c4b0896"
+    },
+    "Feedback.RawMaxTransfer": {
+      "source_sha256": "df9fa8fcefd9378b4ef9a2474461581c43d478b804c35604e7366a98046175cf",
+      "transitive_source_sha256": "5c1823aabf0bcb52338fec615baccfefed1face74ef4283908e63c6c770729fb",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawMaxTransfer.lean"
+      ],
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.Kernel"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "d131dae5c23a609fa595053c833cda20aff09d66f0328a28ded8e476584e2fc4"
+    },
+    "Feedback.RawSourceSwap": {
+      "source_sha256": "f0e732bab5ba1aadc2ae6e9c29ce3e6afbec1162e28358320764f24a38d872fd",
+      "transitive_source_sha256": "16d2477b2387cb82182654a2ed7eb504fce4cfd539ac70d653b739881b4e2233",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawSourceSwap.lean"
+      ],
+      "imports": [
+        "Feedback.RawFubini",
+        "Feedback.SourceMass",
+        "Feedback.Failure"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "9f807bf4a1f7688f013ae66570b525a4babb9fecde7fac950a1ac7e2b0c1e346"
+    },
+    "Feedback.RawMaxPaper": {
+      "source_sha256": "c035c01b7c7cd6ebfae0b31be71edb78cf39113da6a81344e4e77243c1f22533",
+      "transitive_source_sha256": "481de3ae73d7b3a469fa507a0dcf5fa22c1712a0de8fffb7730b6e6202c093ab",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawMaxPaper.lean"
+      ],
+      "imports": [
+        "Feedback.RawMaxTransfer",
+        "Feedback.PaperMoments",
+        "Feedback.PhysicalTracking",
+        "Feedback.RawSignal",
+        "Feedback.RawSourceSwap"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "d2dbfd90184ab29aecbe034232074da62d7a2697ba7553a5fe3d0627f344db0b"
+    },
+    "Feedback.RawFixed": {
+      "source_sha256": "bd039ba85495d90bcb3e90a2e7582b257665478520d4c06365e4bba4d44a8b13",
+      "transitive_source_sha256": "72b20c1501249f29ef992d1f4025393279dee17062fe799c20b282b6734bcb72",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawFixed.lean"
+      ],
+      "imports": [
+        "Feedback.RawProjection",
+        "Feedback.RawPayoffs",
+        "Feedback.RawAnchorCancel",
+        "Feedback.RawMaxPaper"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "b19f628ca3058544812772a93d417e9f9e4b66b1beebd642d8c229736f2602a7"
+    },
+    "Feedback.RawTimeRegular": {
+      "source_sha256": "b64bd04ee0ba4e02c1eb7aefe3380ac61c1898c658849df7d14c11e20bc2be5e",
+      "transitive_source_sha256": "d218d223e5dcbe49c570dfca8df94fc40b955b9ed055af639efff4b6f21d610c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawTimeRegular.lean"
+      ],
+      "imports": [
+        "Feedback.RawFixed"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "93374a49debd497109c833441dba3dce3a9bb6f8e973be15dd3ce55d4f97a4d0"
+    },
+    "Feedback.ObservedRawScore": {
+      "source_sha256": "5f9ad51da4e8315aa1aaf3a65f5b458d30531b4968baca1918f689ae91c78e15",
+      "transitive_source_sha256": "0a34ef0e39f955cee431539c0e398e9ec7003a20d5bb37417f6fdd76ed46ad8c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/ObservedRawScore.lean"
+      ],
+      "imports": [
+        "Feedback.DecouplingRowPhysical",
+        "Feedback.DecouplingColumnE2",
+        "Feedback.RawConvolutionBridge"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "b8827dbea1abe32b925fcb3b6220a515dfb500e20637804a6ffc6ac650223f81"
+    },
+    "Feedback.RawMeanLinear": {
+      "source_sha256": "c361d8db94c4f2fee914e7f9626b6323e851cc725bee0310967e3e64f59c9f52",
+      "transitive_source_sha256": "35b328c631cad6ae8b8b0c03471dddc758a33ba5d4d87c32472919607945c52c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawMeanLinear.lean"
+      ],
+      "imports": [
+        "Feedback.RawWindow"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "3275f3711d809ce4ba857dfd5bbb268c34bdcd54b3e25431fb86eb51350dfa33"
+    },
+    "Feedback.PaperLowerProject": {
+      "source_sha256": "b7c6b9682fec6fcb96b62d16a6fedb7b31176a705730deac6381a8f9fef49f0c",
+      "transitive_source_sha256": "eec4796cbec1528f726e6d90b984814678d9f15b6411074f6e510658e9a5fe34",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperLowerProject.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMoments"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "9fa4e6d5f59340304ff7f0c62668633900878356f28157eb74a50d9c0570c7a4"
+    },
+    "Feedback.PaperMomentLower": {
+      "source_sha256": "2681ee44a6108296595ff6c22b93a58b0a2155af6a435f1d4350f4ac9c602772",
+      "transitive_source_sha256": "56184d682c4a0f83accd53dd3a22b5c1418a6eb142cfc286e2f832bc5dfe569b",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperMomentLower.lean"
+      ],
+      "imports": [
+        "Feedback.PaperMoments"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "6bcdaa985570c146302458ae807fc8ec0a3cb5c0b86f34fd99413c6707374323"
+    },
+    "Feedback.PaperMomentLowerSum": {
+      "source_sha256": "26132b316a420af5303fe0842febc620d10e0b842445809a2af0c74ca8508bab",
+      "transitive_source_sha256": "bcac3c6fe1a93c2d63ef9d4e644fff11c72e7a1ec65e06596f23db14a70f0514",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PaperMomentLowerSum.lean"
+      ],
+      "imports": [
+        "Feedback.PaperLowerProject",
+        "Feedback.PaperMomentLower"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "c8b978a68d31b87a3b047c2f8ccd8b0901bb446654a62168443f9eb62f97357e"
+    },
+    "Feedback.RawPreprocess": {
+      "source_sha256": "3dfa2a1ef5b512d9236efadf8d6bf49512a3d6cdfb01b2a1ec72c0d1406e2b21",
+      "transitive_source_sha256": "a67d9d376dc0e7263541202280d12c23d35046e96118eaf02e8bdb3a2b45179c",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawPreprocess.lean"
+      ],
+      "imports": [
+        "Feedback.RawPaper",
+        "Feedback.RawObservedKernels",
+        "Feedback.RawTimeRegular",
+        "Feedback.ObservedRawScore",
+        "Feedback.RawMeanLinear",
+        "Feedback.PaperMomentLowerSum"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "5f78ffd217e807297ff742c8c3cc58f9652287949db562126d8739e78cd60233"
+    },
+    "Feedback.FailedRunMean": {
+      "source_sha256": "80ce681e97bfb2a36c47a6230f901450907bcb82b01016f5a6f98c70ca4eaf8d",
+      "transitive_source_sha256": "0a523233d3c4654f6f4490d46cb65ec749b5f059c0155c73d9d5d4ec4be51879",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/FailedRunMean.lean"
+      ],
+      "imports": [
+        "Feedback.RawPreprocess"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "cd2fc19b48da2abc5fdfc387b1310c5a63f0e2552de540ce71e49cdbd09d4520"
+    },
+    "Feedback.PhysicalFubini": {
+      "source_sha256": "e133142553e8ce7f7572343b6ad248a9b8b86a8b0a7e69838be52c5c5111d7a2",
+      "transitive_source_sha256": "acd5ca44edf69c234782700af79b2462f748bd1bc261dde8fd5fe2af8ad26af9",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalFubini.lean"
+      ],
+      "imports": [
+        "Feedback.PhysicalCoefficients",
+        "Feedback.TimeSupport",
+        "Feedback.RawFubini"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "9cad75b197d5573e969609378df343ce1b7fdafedebad635455e69bd4372d455"
+    },
+    "Feedback.PhysicalSharedBank": {
+      "source_sha256": "b4f0b7fbbb8f4ccc9992a63ca2f5745c7c2c78c93e4fe9708b697baed6dd5d77",
+      "transitive_source_sha256": "34bbaf630489ccd901590db1bb63648c076ed9fbde9c636566c55b3e2f35f391",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalSharedBank.lean"
+      ],
+      "imports": [
+        "Feedback.PhysicalShared",
+        "Feedback.PhysicalFubini"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "b58ef5ad4a30aae61ca1cb5bffb564fbcb6c354ee53d2cf5507efa8975f44345"
+    },
+    "Feedback.DecouplingColumnFubini": {
+      "source_sha256": "c38efc860acca3c3b644bce6a5fdaecdbb4b5d6ae5e9118fa2e1c871d3750497",
+      "transitive_source_sha256": "dde67785de857c304530ce9b17466426898fd820abb4a3c2054cc8b6f7e48953",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingColumnFubini.lean"
+      ],
+      "imports": [
+        "Feedback.RawFubini"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "6c0c403f2408a9f86e66a30a2ae77b309805dc2c9649a36c693a1984856a5d6f"
+    },
+    "Feedback.DecouplingShift": {
+      "source_sha256": "896211ddf62d2ae0e26649ff079174cf9594b5fde76f8a162fa80ad1510c84e3",
+      "transitive_source_sha256": "ed019042f8b8996dec549b6c7db4d5c52f8aa090f4f0657da181401abbe98750",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingShift.lean"
+      ],
+      "imports": [
+        "Feedback.DecouplingColumnSum",
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGate"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e0d69e71d395a9f4a8fd5a5914dccdda6d00797a6170904d849d5ebb7998f47b"
+    },
+    "Feedback.DecouplingColumnE3": {
+      "source_sha256": "a988c8fc5017f9ed75b468c7804f6928075ed2b83401e4fb4e7536ac843efe53",
+      "transitive_source_sha256": "49fb0b686ba9ba3f0b24e5c4f469271bea4cacdb47fb4c1a567822280e9299ec",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingColumnE3.lean"
+      ],
+      "imports": [
+        "Feedback.DecouplingColumnE2",
+        "Feedback.DecouplingColumnFubini",
+        "Feedback.DecouplingShift",
+        "Feedback.PhysicalTracking"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "127864c0c02182d5328965d6232f744b786104b13b1eccd7c5fb022ec24e5179"
+    },
+    "Feedback.DecouplingGame": {
+      "source_sha256": "9c16cc12193e143fdc7f3bc50a00dd6fe7ef7f411e053e80e732b009a2e3bce5",
+      "transitive_source_sha256": "d230ab8bd5d0ce00001882a34796e72424ccf49a7242d7e9b277150e4d61b25a",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingGame.lean"
+      ],
+      "imports": [
+        "Feedback.DecouplingRowPhysical",
+        "Feedback.DecouplingColumnE3",
+        "Feedback.RawConvolutionBridge",
+        "Feedback.PhysicalCoefficients"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "74a57827cf676f4337e38f9aa22ed069d5c9c7f07d33740e20a56f1038278bbd"
+    },
+    "Feedback.PhysicalSharedObservation": {
+      "source_sha256": "c523817d4bd98324957d930aadaf232e27933ce235ed2a510c833cb60f3599c3",
+      "transitive_source_sha256": "44228b47a5c8238e9d15db91cac67a4b438dba8a6d2f229dd79ac75f4f5d0d13",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/PhysicalSharedObservation.lean"
+      ],
+      "imports": [
+        "Feedback.PhysicalSharedBank",
+        "Feedback.DecouplingGame"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "51bd7a62b06f2f308c64a4871efe432753fcce979564fec6eb1b0d51c7b95092"
+    },
+    "Feedback.RawRowRegularity": {
+      "source_sha256": "64537e90068e5e203c6f3952f0302face7fb2380ad9cceddadd31144db65414e",
+      "transitive_source_sha256": "9188629020014acac3a060a937a6fbfe275b088e54aa7cac07bdfbbc07fef227",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawRowRegularity.lean"
+      ],
+      "imports": [
+        "Feedback.DecouplingRowPhysical"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e23890207bb49746027737e1ceb3ba9e24c7c610662a387c24af666b2927bdaa"
+    },
+    "Feedback.RawColumnRegularity": {
+      "source_sha256": "3d03030277b453ce777a1ab98a0f8a8099861af2a1ca1542da1cb5bab84d290b",
+      "transitive_source_sha256": "a5e30fe55b5a072ccbed7960cf39598bf539e2ebd1ed0513a25d87eff6c5afba",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/RawColumnRegularity.lean"
+      ],
+      "imports": [
+        "Feedback.DecouplingColumnE2"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "761f06d5423a798b3e8d045375043d53d26370e42c84394ef57b50be8d53c7b0"
+    },
+    "Feedback.SignedTriangle": {
+      "source_sha256": "08ce2b2c1a479cd7e9e87018618975e055f5cb66647477738f9ba723f77dc089",
+      "transitive_source_sha256": "e9fa4decf81bd186483776cdb11cde80a85942aaa15b77ec168f6b612c13b659",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/SignedTriangle.lean"
+      ],
+      "imports": [
+        "Feedback.RawWindow"
+      ],
+      "native_sites": 0,
+      "state": "public object, source-matched",
+      "object_sha256": "47bc0f6856287013de2861debd00782f26947d954e71f84c48fdbc8a7970aa80"
+    },
+    "Feedback.DecouplingSigned": {
+      "source_sha256": "0ba61de36a87a8b3a4ae04a1d02c30522912c775eb92ccff0c099ca6a06c95b9",
+      "transitive_source_sha256": "06b9741987840e0e2881d61f9db87446e9de6e75bc51537e48c8304f9ae58010",
+      "kind": "public",
+      "original_sources": [
+        "formalization/Feedback/DecouplingSigned.lean"
+      ],
+      "imports": [
+        "Feedback.ObservedRawScore",
+        "Feedback.PhysicalSharedObservation",
+        "Feedback.RawRowRegularity",
+        "Feedback.RawColumnRegularity",
+        "Feedback.SignedTriangle"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "4a5e44b45edc6802e5968f0830a3fe67c9bf3eaaea57decc26ad4337c5ac4d95"
+    },
+    "Feedback.LongLedger": {
+      "source_sha256": "200298513667a7ab491999a20d85d72f92dca0a754ffcaa0bbddc74cab82be6a",
+      "transitive_source_sha256": "4af9d44870bc011145d3198244414b5534b92d505d5b6020cf44a528ea117845",
+      "kind": "replacement",
+      "original_sources": [
+        "reduction/integrated/src/Feedback/LongLedger.lean"
+      ],
+      "imports": [
+        "Feedback.ErrorLedger",
+        "Feedback.Clip"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "1927c91a526bcb20f2a15fbe1ad5b7220d571590f56f5bd94fd2465bad0c2832"
+    },
+    "Feedback35.PhysicalRun": {
+      "source_sha256": "bffc939d7a003ed5b61ae118ae1843c3b25c81522c3de01a58224c2b8e1f58b6",
+      "transitive_source_sha256": "69a791a9704f48672531ff71a3dda52768c54d1012b4b6083c450b6c2686fd04",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/PhysicalRun.lean",
+        "reduction/main/Feedback35/PhysicalRun.lean"
+      ],
+      "imports": [
+        "Feedback35.GameBridge",
+        "Feedback35.RestrictedTimeMean",
+        "Feedback.CorrectedRunPoint",
+        "Feedback.FailedRunMean",
+        "Feedback.DecouplingSigned",
+        "Feedback.PhysicalSharedObservation",
+        "Feedback.LongLedger"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "dde5aa24483c268945c03bc80f93d69ebba1a6964cdb3137af0c842336fb53df"
+    },
+    "Feedback35.Cube.Objective": {
+      "source_sha256": "8a485bba753a4d73d30692b7297edb1bb928cb5b285f9bfdd44592c3b4211cd9",
+      "transitive_source_sha256": "56433c3fea14e177c14f68ee032673d25a449e96c858cb827dddc2bdc318211c",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/Cube/Objective.lean",
+        "numeric/Feedback35/Cube/Objective.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "1ef780e64a6a3af64f6b3e0a45a652f033adb717c17d73ed244d9fb211ab0645"
+    },
+    "Feedback35.ObjectiveAgreement": {
+      "source_sha256": "1eac9db0c938440d0037cd92b6e38a0f122eeccb8f2392128e3bd299fe95d20a",
+      "transitive_source_sha256": "f97bf1e08137ec30c9ad0fe783f040707afd7a2de1978f080d8c123ce0b2324c",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/ObjectiveAgreement.lean",
+        "reduction/game/Feedback35/ObjectiveAgreement.lean"
+      ],
+      "imports": [
+        "Feedback.Cube.Objective",
+        "Feedback35.Cube.Objective"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "f6d7126c55aefa20b4b2727844d38cf2ea07065960221b6ec00ba9181959ef94"
+    },
+    "Feedback35.EarlyCore": {
+      "source_sha256": "d7d19f53b94faf47d41d46caae5285d727d8ef7fbf97e052c64fa181c5d1d78e",
+      "transitive_source_sha256": "b62d386b709bc66f9b0a948572788532778a9dd9a77439a1ef311793ba852b1e",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/EarlyCore.lean",
+        "reduction/early/Feedback35/EarlyCore.lean"
+      ],
+      "imports": [
+        "Feedback35.Cube.Objective"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "fdda6b654a65640377a84ade7afccec7247f2e98030b1efc66427b63f92f6071"
+    },
+    "Feedback35.EarlyTail": {
+      "source_sha256": "73e3f013a1a10452fa73be94ad2afe6f261bc56566c3090b61cd2db8fae45655",
+      "transitive_source_sha256": "2836108d6e5e60151e14f593b1df4ba9da97b4b2dce58c0c8be4ae4ce929cc77",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/EarlyTail.lean",
+        "reduction/early/Feedback35/EarlyTail.lean"
+      ],
+      "imports": [
+        "Feedback35.Cube.Objective"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e65dd29b9280e6e3aeeb485935f1bec0430990462a6d1344cd1bfd025242839f"
+    },
+    "Feedback35.EarlyMultipliers": {
+      "source_sha256": "d8c3d2976592e5e3ed6bf72c78143d374d56ff05bc6f880bead1f0fcd8aa96b3",
+      "transitive_source_sha256": "401ecb487564c229bd3db2ba187b963e5f381dd49532b2f34fdb7c6100bab182",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/EarlyMultipliers.lean",
+        "reduction/early/Feedback35/EarlyMultipliers.lean"
+      ],
+      "imports": [
+        "Feedback35.Cube.Objective"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ad19b766105c6718657696c8c35504d49463f45bfee2fc40ec769a7f2ca43657"
+    },
+    "Feedback35.EarlyCap": {
+      "source_sha256": "043d8aad34ec5b64c8b04a458c0d13f2ef7ff3eab1784a33ea68643953593d99",
+      "transitive_source_sha256": "faf77cd523a0775d273272ce6f7c95c792e768a8668bf5e6bbbd2a970ee950e1",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/EarlyCap.lean",
+        "reduction/early/Feedback35/EarlyCap.lean"
+      ],
+      "imports": [
+        "Feedback35.EarlyCore",
+        "Feedback35.EarlyTail",
+        "Feedback35.EarlyMultipliers",
+        "Feedback.Cube.Cover"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "406650ebef047ea2cb68c09e77c5d21cc0c48d6ccc1384a143712b4909f7593d"
+    },
+    "OccTraceLocal": {
+      "source_sha256": "b687de9000714bdbe46876f87f6684aa39a75af8f199f38b026386d454304d72",
+      "transitive_source_sha256": "c53871bf251a148f29deba7e535cd3e347bd79e30a0a1a6f9c36b4305f4ded93",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceLocal.lean"
+      ],
+      "imports": [
+        "Feedback.AlgorithmRun"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "48b13e10e30dfb43f6dffe86bb3106350e2ba8521f2d88485b7aafde6c9c5cd5"
+    },
+    "OccTraceBackward": {
+      "source_sha256": "d84717b5a8062358eaf35e3f58a75c3e323bc28d5644dfdb5fd63da168e2b4fc",
+      "transitive_source_sha256": "8e8c8e7b714df886b7dfc363810552bbd7895b245c3c0133496b6459f74c10ad",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceBackward.lean"
+      ],
+      "imports": [
+        "OccTraceLocal"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "af0e6cc3a0380751f929f1ad4ae6f56f5b2ce1548a6513c85a78083cb260b786"
+    },
+    "OccKernel": {
+      "source_sha256": "7134fa58f07cdce1f64f3d3f9194058b3d0069b42b3db7d07eced1b5dd5827cf",
+      "transitive_source_sha256": "088531f628e30914e582a51980444a8ff2049a07a77f40455b437b60d300319c",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernel.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e582a3307c213c13c49216402c957755741af343d7b2dbb6c34a365c812f399c"
+    },
+    "OccKernelDef": {
+      "source_sha256": "8ca94690d3c601191b75963d5c86c55066efea3c03fe234eddf70312cd8d3f30",
+      "transitive_source_sha256": "41c99fce0cd2477c34f2c9affbb5488970e25faddebd8d7445690bd24124e707",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelDef.lean"
+      ],
+      "imports": [
+        "OccKernel"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "8353b319ddd8503b8704733d7ea05f96a7c6dedc3953f6b079f942360757d79b"
+    },
+    "OccDensityWeights": {
+      "source_sha256": "d30d238b89d4fc29e54ebcc77490c25d487a73913c786bffd4590bd3d5ca2f9b",
+      "transitive_source_sha256": "e9beeac98e4828e1548df4f3679ef7ebc3fb8130aa614ce9853a61b85355165a",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccDensityWeights.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialBuffer"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "5e8cbb567bcc0a3c834b807d8dfc582d661fde3a4a14d548afd0a1e7711365a7"
+    },
+    "OccKernelPhysical": {
+      "source_sha256": "f3c51a362dd70daef08366485a884998861d12c10a03d1e626f83f34f0d7f5c1",
+      "transitive_source_sha256": "4971833c7d3c9d0da556fc018d41f70ec21dc779a7ed516fb34595294031feb3",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelPhysical.lean"
+      ],
+      "imports": [
+        "OccKernelDef",
+        "OccDensityWeights"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e4dd2c78ccb3cc4a7a31ca9a49a1e9bae0ec3882a38b45da01f3d8f7acb60cf3"
+    },
+    "OccDiscreteModel": {
+      "source_sha256": "a9c60aec5f6a0920147df949552abd7631b932fcf7b4f185a5cd44dee67db31d",
+      "transitive_source_sha256": "1a91de088375722c1b6d68d097eedacfef86c2a665030985d295c902db3dee69",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccDiscreteModel.lean"
+      ],
+      "imports": [
+        "Feedback35.GameBridge",
+        "Feedback35.SlowWarmup",
+        "OccTraceBackward",
+        "OccKernelPhysical"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "6dd0a2cf0bb56eabed4b1e864503f36e20d295c983f2b72b8ab544afa1588b0f"
+    },
+    "OccFrozen": {
+      "source_sha256": "d970ca34945ef616cf62b8c4494c64fe5bbb1e3e69a9115cec7f0062c7d945f2",
+      "transitive_source_sha256": "86857165ff1b74e58010d913f2133d583e3988344444cd832eb0f4a010aeec66",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFrozen.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ffadb9349a23bc1d627dea9f3bbdb7406316b7d7eb06b13035c0661dfab3095c"
+    },
+    "OccPrimaryAverage": {
+      "source_sha256": "a9dcac371ba990d6c448cc44881fb529dd57304050bdfc8448a4e1d2f4961eab",
+      "transitive_source_sha256": "48921e4769c917b89f9f0c01e144c0f077572e3d838a40fbfe1a17bfe9883141",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccPrimaryAverage.lean"
+      ],
+      "imports": [
+        "OccFrozen"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "68cbc55f8f3d3231b8f9b80d1f8a29c86232eb6240324bef67d0112a1a16b91e"
+    },
+    "OccActualPrimary": {
+      "source_sha256": "745f0d89256b8089cceb37c327528491146ea76321b46dc90efc06fa7dc2f165",
+      "transitive_source_sha256": "1d376172d3aa7e1570b44ab9e06952917b70272cacf44280c686a32c7953e521",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccActualPrimary.lean"
+      ],
+      "imports": [
+        "OccPrimaryAverage",
+        "OccTraceBackward",
+        "OccKernel"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "04148f228983a009115f8e26834d594df411b02a4b5264415d83678b32a86711"
+    },
+    "OccBoundaryGeom": {
+      "source_sha256": "3955e7b0b6704f86fbd2dba073a8367cce5992f5f784f470fa6ea86e512b666d",
+      "transitive_source_sha256": "34d104900be987950f9223acc0535352b4b8660dba3ef89cac9fe1ec4759460d",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccBoundaryGeom.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "5ab864e92f2c5cfc0220f8bc938a0a6ca347c50bf8b4f2e0e407fc1124168f11"
+    },
+    "OccBoundaryMass": {
+      "source_sha256": "e18f8e3c1d1a608c04bef334122ff5ecf2ffc864c40f32a89597bf46267ff9ef",
+      "transitive_source_sha256": "38826d14fe378bcc6665c194847b6a1f11fc111c31488c4c89482320920b8b45",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccBoundaryMass.lean"
+      ],
+      "imports": [
+        "OccDensityWeights",
+        "Feedback35.SlowWarmup"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "45c1c3d8b7dce78ac5929723c1652fb436b5199f5b5b3c9f3ad26ed5ea024365"
+    },
+    "OccBoundaryTail": {
+      "source_sha256": "a26701b38384a55f1a880513fc3bb26c9a92734044cb8d6a49588c24e4e36636",
+      "transitive_source_sha256": "197b9bc7b25a8c6595a7eea6ea6ef677e79fba64c217e4e94a32ba19eadb9ca2",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccBoundaryTail.lean"
+      ],
+      "imports": [
+        "OccBoundaryGeom",
+        "OccBoundaryMass",
+        "OccKernelPhysical"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "89327e42c6a3d512752f8b1b580dd32400ec0ef4f563208322d9dd602682be17"
+    },
+    "OccExpectBase": {
+      "source_sha256": "6776997f26bff3f439ac71ab1ffb543fe62c1f2b18589989641be08344dc5e44",
+      "transitive_source_sha256": "4ae6b612fa11752012f145f691bebea1292eb204ea98752ac8635dbb247b8399",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccExpectBase.lean"
+      ],
+      "imports": [
+        "OccFrozen",
+        "OccKernel"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "4d2b19e7003114050db90faeb2e292ff6116968fa031d9c10920b1f6ca372b8c"
+    },
+    "OccExpect": {
+      "source_sha256": "4deba5d9525f16a266bb6d88ac42eabc13e7f97b11439eadb91ff745137a54a4",
+      "transitive_source_sha256": "1c672cd15b2b5b18a55aa30dff028a23436ce8c0e35da00e0a1b5c54f634da95",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccExpect.lean"
+      ],
+      "imports": [
+        "OccExpectBase",
+        "OccKernelPhysical"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "8b806058029fa1474dced0edbd53c0b738c658c16e5145896bdd25befb899722"
+    },
+    "OccKernelFiniteMix": {
+      "source_sha256": "059ae47bdbbcefac5612ddc1b1d9a93b40a8ab6cf7283bddc91f3b6f31f4be1d",
+      "transitive_source_sha256": "351f3d439ec62600e8cbedcd358508771966a867e91a94274b8c9a863ab9de02",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelFiniteMix.lean"
+      ],
+      "imports": [
+        "OccExpect"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "dbfcba8cbc3f5d88dcb9e2474c58b245de1433b9de00f329d216d8de7d197c14"
+    },
+    "OccKernelShift": {
+      "source_sha256": "a46bb2a21934b2f37d42239d640580670a8610341e04d15a6033fe35f79605ce",
+      "transitive_source_sha256": "872a68ed652713b9282735ac83ba2b90e21832c336b442f82d9bde73bb1d1cae",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelShift.lean"
+      ],
+      "imports": [
+        "OccKernelDef",
+        "OccExpectBase"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "868ad1b4592f9763b63a63133ef505fe1b70d1dcdbfe34c58ce8856962c01388"
+    },
+    "OccKernelComm": {
+      "source_sha256": "f0a8702d812b977774da2fdc33aaeef30fbd04c1ff47d1a04935175737c31837",
+      "transitive_source_sha256": "7c1526dc9fc9d65e5c721f618783f0df3a1aa0254492d6df46f6eb1bc8ae7559",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelComm.lean"
+      ],
+      "imports": [
+        "OccKernelDef"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "a0c2d0d207dcb88ff37a1e2464570a7bf5d3efc1dde0df904b380c8ce0dc1a69"
+    },
+    "OccKernelMoment": {
+      "source_sha256": "00e4f0bd854a3aea28a960a96fcad669d7dff7c61e686812b65642e1f6108794",
+      "transitive_source_sha256": "cae6c3a6be0611155bcfc2907d96978050ec990d96f3181def1a7b3e7d00f5df",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelMoment.lean"
+      ],
+      "imports": [
+        "OccKernelDef"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "6848c77f2dba5e5245b6ec4edfc5d802294c6773ef9be98b86eb75a32d9c6e08"
+    },
+    "OccKernelGeom": {
+      "source_sha256": "13941ed8dd91bb2f477d362312f902e91a11e5ee9055d73543886aa692b37798",
+      "transitive_source_sha256": "a1d96f94c544797f83d61b3b20c9fc236a246129821e502974ef7948b9456d1d",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelGeom.lean"
+      ],
+      "imports": [
+        "OccKernelShift",
+        "OccKernelComm",
+        "OccKernelMoment"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "eede5b385325a60eec5906e21c0db16c02c365d309ea377c068c496d31edea44"
+    },
+    "OccKernelRate": {
+      "source_sha256": "25d83afcc9c6aa9cb06aff9f2e109cb9c0d5424fda0a16c59d9c43788997681f",
+      "transitive_source_sha256": "c6adbe90f9f1cd93f90e27d24a88a3dd28ac382dfede5b642a10e82eed24ee1e",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelRate.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "e64340a84addf50b2576f82bdca167e6b9a241649dcbec832af4f7a2fc09cedb"
+    },
+    "OccKernelRank": {
+      "source_sha256": "cdd9a450a15c7ed71bd14192a1f3a0cb97c4926066c219f9f7303bebd599db81",
+      "transitive_source_sha256": "20125766fbf0b35eb7f4ca665111a5b0270cd6e3165f81763bd575c7688a8b87",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelRank.lean"
+      ],
+      "imports": [
+        "OccKernel",
+        "OccDensityWeights"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "dc34c9a70e9b4332b762b05778add369f37a563a4ee30f3576ec315e57d9885a"
+    },
+    "OccKernelApply": {
+      "source_sha256": "16d61ea0893652359c4510271bf4f1690dd1086aec7476ac738615565d1975d6",
+      "transitive_source_sha256": "75a8dfb258ac385cf45af80111c178ffbbd459a95e76d1adb154d719f55c21a2",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelApply.lean"
+      ],
+      "imports": [
+        "OccKernelPhysical",
+        "OccKernelFiniteMix",
+        "OccKernelGeom",
+        "OccKernelRate",
+        "OccKernelRank"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "0279504882153a03c56b648f7e0d682aac9dd827bd00a04a6dcc7643c3f9da70"
+    },
+    "OccBoundary": {
+      "source_sha256": "9d59600d401d0de9ea8e8f352cf47bb7cf7a1296ead79184cae6f75d76e0f94d",
+      "transitive_source_sha256": "1b0db85fce8f57beae0b5c7ae43479dd1ce1cfdc707443d371ff31bad7fa1f17",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccBoundary.lean"
+      ],
+      "imports": [
+        "OccBoundaryTail",
+        "OccKernelApply"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ef9717cdef06f638399e9c6c07359d804ec951052972f4f9de9172e8c990b812"
+    },
+    "OccCenterDeficit": {
+      "source_sha256": "ad7e0196877c3eec03c0bf824f518ffbc0cf2e045533091c0afbedb4fba8d10a",
+      "transitive_source_sha256": "4da521f38d0fc25e20fafee5a02af70acefb95353e03482d3e9d63ea7c7e6491",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccCenterDeficit.lean"
+      ],
+      "imports": [
+        "OccFrozen",
+        "OccKernel"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "c8a440910ea87ae794f6a4ddb0c5639bd43cf7ea66786166c16a0c2b489abf7e"
+    },
+    "OccCenterGame": {
+      "source_sha256": "12d2ccd88145a48b8c93c22a797982685a46f6dbcebca2c1d7ac2a7504a4614e",
+      "transitive_source_sha256": "24a09129829f127905f977306c9732a09827ac9f803c2f9b0b345740abd37e97",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccCenterGame.lean"
+      ],
+      "imports": [
+        "OccCenterDeficit",
+        "OccTraceBackward"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "fb5894928db2aace1af8c5c0f4f89af16440b59a0ede62664046e4ff844fca18"
+    },
+    "OccDensityAnchor": {
+      "source_sha256": "c8efe1206c874e672b509e92c656f00f2193ba4eef9a2358bc37d65dd97241f9",
+      "transitive_source_sha256": "83c7ccf0ad803bf380143719929a467fc995cb19c8fa4c360491a4e582370f86",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccDensityAnchor.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "7bde6dc60daf81b8ba96e3229794ee4f697b5189872904bea16857dfc8ca1e5b"
+    },
+    "OccDensityMax": {
+      "source_sha256": "d4b68ed2eebf12099b3d81884277d7527e1ca5cc8402b04e29711e207d783522",
+      "transitive_source_sha256": "a0c7464424ca44530942c963180c9382d5c5ad9032f764dbd86d9a0b3fcf1c13",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccDensityMax.lean"
+      ],
+      "imports": [
+        "OccKernel"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "8808393d13adefeb9afbc4f608991667be212226836e0309565f7a4953eca058"
+    },
+    "OccLedger": {
+      "source_sha256": "005532e3bd0485bd54f2597f6c7fddcd91365d5bfcd0e0ec4dff9485dd43e285",
+      "transitive_source_sha256": "247364b120c75f3d342bd9876a2e6476cab7503b34cdd109c5f0bc1a31886bbe",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccLedger.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "88549e07b25a733cf137ec9797624b0a1466e5ce52a697ff8b52a458d26cd943"
+    },
+    "OccCenterSharp": {
+      "source_sha256": "da211ad049f75c74c29d8efb43025aa2b536689bf6caffdf72f66858be8cd8a9",
+      "transitive_source_sha256": "afaf93862719ef977ea6823c5b08d2785d4fc866b2df7ed05026641a5b70cb3e",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccCenterSharp.lean"
+      ],
+      "imports": [
+        "OccCenterGame",
+        "OccDensityAnchor",
+        "OccDensityMax",
+        "OccLedger"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "a59ad37f41a9144b4bacf85d15e000129e9ef60bc95ca9153e255a76746104bc"
+    },
+    "OccKernelWinner": {
+      "source_sha256": "dee28d1c0a8eb4a0cb484aa436f45ec31d5a3477d94cef77a24cbe9018d0f237",
+      "transitive_source_sha256": "58526e174956eaedcd9cf5f1361ecd71bc8f74123edfd82d7297bf2972dddf6d",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelWinner.lean"
+      ],
+      "imports": [
+        "OccDensityMax"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "f3cc26c8166e436e21bd4546ad19744282abd30beffb0b87f75f1768e5971345"
+    },
+    "OccKernelWinnerPhysical": {
+      "source_sha256": "9b28102263fab3899984a12e00cc3ec1c41b2dc656e99e0048989a864f65ce1f",
+      "transitive_source_sha256": "8a0a994a2350c62f31ec1eebcdb604490b972e33ef9e348354d555f0083f23be",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccKernelWinnerPhysical.lean"
+      ],
+      "imports": [
+        "OccKernelApply",
+        "OccKernelWinner"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "b110e33c5b380d5d0905a3cd49b7dcc362d2370f4c80b9da00f5ca23930e9586"
+    },
+    "OccCenterPhysical": {
+      "source_sha256": "28dafdde312b319fb617dcf1342fdcf9b882b19d5754fd5ec8ebe79d3e42b219",
+      "transitive_source_sha256": "a6c2069a42c1a26847d675bf793c5e7a24bff6279f4c69b557cbb6fa1aaaf1cd",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccCenterPhysical.lean"
+      ],
+      "imports": [
+        "OccCenterSharp",
+        "OccExpect",
+        "OccKernelWinnerPhysical"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "184c28f4839506582dcd814af9ab6356853591d6bfc11ebf6158ea23b8d2dbc9"
+    },
+    "OccTraceQ": {
+      "source_sha256": "98d3e99fa601bd87fdb3ebe27463561ee3fd639d4fc76036a472d74c2827e5c6",
+      "transitive_source_sha256": "ff0f78aba9444f8fb4f2124b28987c6ab6558b1cf497363e5d3865d35e935396",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceQ.lean"
+      ],
+      "imports": [
+        "OccTraceBackward",
+        "OccExpect"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "ea4be3add5f562b6f662a476341e51e6b18f2057e9e2a74f311af647e5a3850c"
+    },
+    "OccRunRec": {
+      "source_sha256": "8597190c11bed06e992716d3c56ae4bac4dd0d002c8de7e3f01f9d3b489d8878",
+      "transitive_source_sha256": "d63652d6445d106557c6a2d4606f6d9f9c7e57207a657f8a2578a0b294eee4d2",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccRunRec.lean"
+      ],
+      "imports": [
+        "OccActualPrimary",
+        "OccBoundary",
+        "OccCenterPhysical",
+        "OccTraceQ"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "9b5751906c598786ee74e68ca4a1394d815b86d3fa91e26475e99c748d123c2d"
+    },
+    "OccTraceEnergy": {
+      "source_sha256": "c41891cff77137b6ec3d8c085b744d5970922f431cb02d6aacf1358726c8e180",
+      "transitive_source_sha256": "768ba25fa575b2d56572c92c2943fca3b8e5bacce822c6a6f9f80a817d546e89",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceEnergy.lean"
+      ],
+      "imports": [
+        "OccFrozen",
+        "OccKernel",
+        "OccTraceLocal"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "5f73baeff27b9f3c698a1e05656287b93ab748a5da112b88dd9bb3d107a365da"
+    },
+    "OccTraceSecurity": {
+      "source_sha256": "55dd5521a2fc8fb88591fd658c33afbcd44754ab4d880ad636787460db0b734d",
+      "transitive_source_sha256": "bec99f9e9399873db01bfdfc3649578f10f2807ac106aaeaba5d940c94abd84f",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceSecurity.lean"
+      ],
+      "imports": [
+        "OccTraceEnergy",
+        "OccTraceBackward"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "9b073f1a9165d70590b0bfedc3a35d0c2be9df2fac72cc7e547a7ea973dab9de"
+    },
+    "OccTraceClockEnergy": {
+      "source_sha256": "43f8e134d89f07c0652be8b9011d36f569d649d0ac03c6a832cb286f2b8e9c3d",
+      "transitive_source_sha256": "970a9212f72d862f5b31b70a5eb64b77279801cbb45b1145563e44e8ce99a865",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceClockEnergy.lean"
+      ],
+      "imports": [
+        "OccTraceSecurity",
+        "OccBoundary"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "c1e14ef69cfbfbfe15bfb8dc4e3b96611ef91266b1e1117a81d566475c34f4c1"
+    },
+    "OccTracePure": {
+      "source_sha256": "dfb01760e603b6d77b65b51e123b86f05c3c83b14dae39ec052efb413f396360",
+      "transitive_source_sha256": "14e5fd68af10c6f0ff79670c66f6ea6a485b0307f99f707297e1453485774069",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTracePure.lean"
+      ],
+      "imports": [
+        "OccTraceBackward",
+        "OccFrozen"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "7c0bba0eebdf3953c318c3c00d573ed04d0c8a5d6b68299c9a835b5356cdae9a"
+    },
+    "OccTraceClockBounds": {
+      "source_sha256": "64bdc0639541ef6b1f6fca2f2ef911469697ae5248cbac9165eccc631cbb26b1",
+      "transitive_source_sha256": "94e3c126aa766283324ffc97110fe6c0dca56df86fe7aa683039402ee2c9b165",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceClockBounds.lean"
+      ],
+      "imports": [
+        "OccTraceClockEnergy",
+        "OccTracePure",
+        "OccTraceQ"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "061af35ad34d455ec8bb6c2f4da5636bcb491fc3ec1dff8f1211a0f91b38a892"
+    },
+    "OccTraceGeomStep": {
+      "source_sha256": "72cf14045807c615f6cae1c8226ecf9dec612c43f4cf93f7aaca9f576bbe6158",
+      "transitive_source_sha256": "bf43cfff6b65159d768b2a25a6ff1b25c74e9e3c818b1aba207580327b891db9",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceGeomStep.lean"
+      ],
+      "imports": [
+        "OccKernelDef"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "7518e20d4c2d901dde7c8c4c0ed0e9d89081b8cd8c1927bf6e85b98e6a496117"
+    },
+    "OccTraceCenterAvg": {
+      "source_sha256": "714637119be95f6a416707a123da099cf2295b34ad0bb81d552f293a6fba474e",
+      "transitive_source_sha256": "5fc0196e3be4faa351985ff569fbdf32865283d4a5ad475b5e4102012df5f529",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceCenterAvg.lean"
+      ],
+      "imports": [
+        "OccTraceBackward",
+        "OccKernelPhysical"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "f7e04f7ac203f8dcc1857e11be281e00a0d9b4f86b415020d09ac12229b0e9e3"
+    },
+    "OccTraceTracking": {
+      "source_sha256": "c619c51ab1fe594ddcfa6bd837466505001c69f18cd2c1cfb8a8fe1a96b8f1fc",
+      "transitive_source_sha256": "3ecc999bddf6c7bc396bf22c4d1cfceaac0d9bee0d1bd444bc5d2aeeca4f0b7c",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccTraceTracking.lean"
+      ],
+      "imports": [
+        "OccTraceGeomStep",
+        "OccTraceCenterAvg"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "185dc989e6917852aeb0d45b970bd4b8622a485861ab4abc0d29f19f4dc60990"
+    },
+    "OccDiscrete35": {
+      "source_sha256": "7db6c0dcad2085ea3767b16143f3f99c3109b8d2a17777697bf01c3172bbf58b",
+      "transitive_source_sha256": "ac2fbf7cde863b3ac1865e34dcd9af21cfb2f35a35d7c0a610a1c9407d14617b",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccDiscrete35.lean"
+      ],
+      "imports": [
+        "OccDiscreteModel",
+        "OccRunRec",
+        "OccTraceClockBounds",
+        "OccTraceTracking"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "826dd59b2b620f18cc73066c404dd6554751d7ab03334fe835caac1417701d71"
+    },
+    "OccFilterMass": {
+      "source_sha256": "98b6e8e61950e315c0952b255e51a2e1824436020e56b39989fbd2ead43502ed",
+      "transitive_source_sha256": "70f359b0c300a40167bc94c61c8e78b5e7e63c18f081a44d496a73bb46faa08a",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterMass.lean"
+      ],
+      "imports": [
+        "Feedback.PotentialBuffer",
+        "Feedback.RawSignal"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "5d343edc387a4ff05bb8b166b743b0d7db9a9dc9f43d09b80af4d3da9f08c76d"
+    },
+    "OccFilterExpect": {
+      "source_sha256": "a2bf41407fec5b34e039f2049991b31aac2a22a22aa7a19a50e4969a2af6f9ca",
+      "transitive_source_sha256": "7fb60a40a17ad6fc1127925aa0f6468c42f499579cae6922a1fcfe6677e447ca",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterExpect.lean"
+      ],
+      "imports": [
+        "OccFilterMass",
+        "OccDensityWeights"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "b2d4002ca78c445072a424747a7801f21b68e08e46f885bd4879b63518f73b23"
+    },
+    "OccFilterTrackingBase": {
+      "source_sha256": "638e1bce976c854a35aaf695a84e25f3df3fb3ecbdc4a1c80d573a721e080dd8",
+      "transitive_source_sha256": "8566e728f0039903daddb45e1f3e07f552ea592240fe88c2296c0597e3ac5799",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterTrackingBase.lean"
+      ],
+      "imports": [
+        "Feedback.Interpolation"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "8e71c7ee40c4d642ff793ecf91746ebc9d138442a3c52d6d68a2719c0fa7e8ec"
+    },
+    "OccFilterTrackingNodes": {
+      "source_sha256": "05e0f5f73f5fcb1a4cc42dca0c7fffb2d32a4d06cecbb7067f845a43d0037017",
+      "transitive_source_sha256": "0047ffa350d00e983f080fa56a3e2905355a23a057a3fb1bfa366ea7dbf4c0e0",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterTrackingNodes.lean"
+      ],
+      "imports": [
+        "OccFilterTrackingBase"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "4c4b7c72fbda8950ec1170ac702cac865943ba9d9da9c78a6a47e89aee31a036"
+    },
+    "OccFilterTrackingSum": {
+      "source_sha256": "b0291b6c07d24e49dda1f6f5c0c66ba0c364ece8506e742330f099ff4f84af0f",
+      "transitive_source_sha256": "ce54530c1f14f2e908bdd1b954d478cdd39fa3c5dd496f135d77a02a238223fb",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterTrackingSum.lean"
+      ],
+      "imports": [],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "579f4a6939bf8459cdd516ed1ff465327de90440d15c9680971f6f5de4c528ca"
+    },
+    "OccFilterTracking": {
+      "source_sha256": "b61864159c21911ab1b561fe4c40f8c2c421dfe3aa9419f39c85fa023d534439",
+      "transitive_source_sha256": "2b6cfcbe7770df9c7a42875675b87e01aa8d65171e060ac986c49d431655dba7",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterTracking.lean"
+      ],
+      "imports": [
+        "OccFilterTrackingNodes",
+        "OccFilterTrackingSum"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "2ef0010ad342fc2fb0f68e126a5439aae185343b49c22f7b3a65348411ea107c"
+    },
+    "OccFilterTail": {
+      "source_sha256": "018ec64312bfc493ae803c46917becbc2692b54dd473f7c7426150e66f9d6074",
+      "transitive_source_sha256": "75c741dd0c16ddf17d9e841e09173f8016aa9485a1ee511e57948f3417d22e45",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterTail.lean"
+      ],
+      "imports": [
+        "OccFilterExpect",
+        "OccFilterTracking"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "f5b81a9ba05291f38b13a3c8b1b5afc276bc9b2c4b7bf351a67768d19fc20942"
+    },
+    "OccFilterKernel": {
+      "source_sha256": "2898591c6bf4ad8f436e15389153e3e37608b1b6a7d2adc68ec8abb0185d8ad3",
+      "transitive_source_sha256": "ae8ffd4cac3120340e42fc50234fae64d5970138e0359d5652da3eed4879f6b5",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccFilterKernel.lean"
+      ],
+      "imports": [
+        "OccFilterTail",
+        "OccKernelPhysical"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "b2dbd19da1b27743725cfa0c764c0ae9ae2ca1c19b751785f36f76941e84d251"
+    },
+    "OccContinuousFloor": {
+      "source_sha256": "7124a789719dc6289db038b034deb4a6c802137def580b6abef65b47fb066478",
+      "transitive_source_sha256": "11e79dac117067d5766c7092295b6753d7d4ca2922f6beceecc345e4cf00185d",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccContinuousFloor.lean"
+      ],
+      "imports": [
+        "OccFilterKernel",
+        "OccDiscreteModel"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "06574cc7eff7fc6779aff2d26fe9b24e7b421076b427553859b01ff2af6da8c9"
+    },
+    "OccPhysicalFinish": {
+      "source_sha256": "6a7d579db9e336f4d6ccd6663bad43e8e6d8391ffa30d2d1665320492d800d95",
+      "transitive_source_sha256": "1198063b54c69d3fbae3c3e1c29eba4261e20d80fbced8a2c1f398376ef0081b",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccPhysicalFinish.lean"
+      ],
+      "imports": [
+        "Feedback35.PhysicalRun",
+        "OccContinuousFloor"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "a35718929c44438eeee6acda1926c0890f1c2260c7e074982d19347cc981b3be"
+    },
+    "OccActual35": {
+      "source_sha256": "838acc9aec2735b9822444f24413410929a816648bde2f7db050a21d8027839b",
+      "transitive_source_sha256": "ce470610078769190dc86b912a0739d3a65b5ede925b7150c075ababf5865f4e",
+      "kind": "new",
+      "original_sources": [
+        "occupancy/OccActual35.lean"
+      ],
+      "imports": [
+        "OccDiscrete35",
+        "OccPhysicalFinish"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "4935e6061ea3ae650c195e2fe2ca665c1be1b8459a984f95e5261309bff3c74f"
+    },
+    "Feedback35.FiniteRestricted": {
+      "source_sha256": "b7340f315aefc5a7d1835cce6579316130420c4fcc0b50dba0d045b8c51116c0",
+      "transitive_source_sha256": "da359e556be57e0b9e5e8774bc820c1b37d0071571cbd9c099a7139858dfd2b7",
+      "kind": "new",
+      "original_sources": [
+        "reduction/integrated/src/Feedback35/FiniteRestricted.lean",
+        "reduction/main/Feedback35/FiniteRestricted.lean"
+      ],
+      "imports": [
+        "Feedback35.PhysicalRun",
+        "Feedback35.ObjectiveAgreement",
+        "Feedback35.EarlyCap",
+        "OccActual35"
+      ],
+      "native_sites": 0,
+      "state": "receipt-matched integrated object",
+      "object_sha256": "c92639332ba0759c7ff001bbdece298dd678f2fb54d6b5bfe6b8e536724b2078"
+    }
+  }
+}

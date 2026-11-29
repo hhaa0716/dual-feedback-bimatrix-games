@@ -1,0 +1,19 @@
+{
+  "semantic_comparison_complete": true,
+  "scope": "actual axiom arguments, executable project IR, external and constructor module images, and initialized instruction tables",
+  "frozen_closure_sha256": "ca454b92c26de282dc06116c19e94a58e3cf2f9e1dfbdb76630f916dfe1ab3a8",
+  "old_public_commit": "50a6a66bae58f6dbec8d72217c06b461c23e6b97",
+  "original_groups_compiled": 131,
+  "original_native_checks": 902,
+  "concrete_goal_arguments_matching": 902,
+  "leaves": 619425,
+  "old_checker_imports": 60,
+  "frozen_checker_imports": 47,
+  "runtime_project_symbols": 26052,
+  "paired_ir_nodes": 26082,
+  "runtime_callee_renamings": 6,
+  "paired_ir_differences": 0,
+  "matching_program_tables": 80,
+  "program_serialization_sha256": "5db94c9035c25811d633843585fbe7ad047040d9b6440c468ce67f50fd73f897",
+  "direct_second_execution": "The separate second Boolean evaluation of all 902 pieces was in progress at the time of this snapshot."
+}

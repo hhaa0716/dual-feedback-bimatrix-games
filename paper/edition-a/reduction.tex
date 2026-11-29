@@ -10,14 +10,15 @@ Cogentic 的命题~4.1 给出了对这类不等式作时间平均的归约~\cite
 $E_{\rm init}$ 计入使用跨轮斜率界之前的初始各轮。我们将推出
 \begin{equation}\label{eq:failure-criterion}
  \text{全部检查失败}\quad\Longrightarrow\quad
- \sup_{(z,u,v)\in I^3}\mathcal H(z,u,v)\ \ge\ -E_{\rm time}-E_{\rm init}.
+ -E_{\rm time}-E_{\rm init}\ \le\
+ \big\langle\mathcal H(z(t),u(t),v(t))\big\rangle
+ \ \le\ \sup_{I^3}\mathcal H .
 \end{equation}
-只要在整个立方体上证明相反的严格不等式，就排除了任意输入上的全程失败。
-立方体的维数与博弈的行列数、算法的轮数均无关。
+这里 $\langle\cdot\rangle$ 表示 $[0,S]$ 上的时间平均。较早的保证已能通过立方体上的一致上界推出。在 $\besttarget$ 处，我们进一步确定实际轨迹能在哪些区域停留，直接估计中间的时间平均。立方体的维数与博弈的行列数、算法的轮数均无关。
 
 \subsection{分离误差为何由两个矩控制}
 把各轮用于分析的斜率延拓为 $[0,S]$ 上的分段常值函数 $a(t)$。
-对定理~\ref{thm:upper}，在离散轮次 $v$ 对应的时间格上，取 $a(t)=\min\{M_*,\max(1/4,c_v)\}$。
+在 $s=\formaltarget$ 的全域分析中，在离散轮次 $v$ 对应的时间格上，取 $a(t)=\min\{M_*,\max(1/4,c_v)\}$。
 由第~\ref{sec:round-slope}~节，以 $M_*$ 替换式~\eqref{eq:AB} 中的 $M$ 后，
 除前 $t_0$ 轮外，每轮的仿射损失都由新系数 $A,B$ 控制。
 前 $t_0$ 轮另有确定的代价。对每个旧时刻，把它在所有未来时刻承受的非负核权重积分，
@@ -82,10 +83,10 @@ $U_+=\max(U,0)$、$V_+=\max(V,0)$。在该半平面与收益方框的交集上�
 $0\le\langle F\rangle+E_{\rm time}+E_{\rm init}$。另一方面，上述尺度估计逐时给出
 $F(t)\le\mathcal H(z(t),u(t),v(t))$。因此立方体上任何一致上界也约束实际轨迹的平均得分，
 从而得到式~\eqref{eq:failure-criterion}。这一步允许每个时刻由自己的反馈选出分离权重与方差箱。
-对 $s=\besttarget$，附录~\ref{sec:cross-bound} 的两个区间程序分别覆盖了整个立方体，得到
+对 $s=\formaltarget$，附录~\ref{sec:cross-bound} 的两个区间程序分别覆盖了整个立方体，得到
 \[
  \sup_{I^3}\mathcal H\le-10^{-6},\qquad
  E_{\rm time}+E_{\rm init}<5.5\cdot10^{-8}.
 \]
 两式与全程失败的必要条件矛盾。由第~\ref{sec:alg}~节，退出时在原收益矩阵上输出的
-有理策略对达到目标精度，计算时间和输出位长均为输入位长的多项式。定理~\ref{thm:upper} 得证。
+有理策略对达到目标精度，计算时间和输出位长均为输入位长的多项式。这就证明了 $\formaltarget$ 的全输入保证。第~\ref{sec:localized35}~节在逐时不等式 $F(t)\le\mathcal H(z(t),u(t),v(t))$ 中进一步限制慢尺度均值 $v(t)$ 的可达范围，从而得到定理~\ref{thm:upper}。

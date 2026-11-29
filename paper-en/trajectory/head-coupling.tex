@@ -68,6 +68,6 @@ The binary64 computation gives a largest upper endpoint below $-1.0000682\cdot10
 Both certify the target upper bound $-10^{-5}$.
 The fixed-point code verifies square-root endpoints by integer comparisons of squares. The binary64 code rounds square roots and the four arithmetic operations outward.
 In~\eqref{eq:failure-criterion} we have $E_{\rm init}=0$. The strict margin rules out a failed trajectory for every input, so the baseline horizon suffices to guarantee $0.198520$.
-Appendix~\ref{sec:cross-bound} adds the cross-round slope bound on the longer horizon and gives a new cover for the target of Theorem~\ref{thm:upper}.
+Appendix~\ref{sec:cross-bound} adds the cross-round slope bound on the longer horizon and covers the full cube at $s=\formaltarget$.
 
 At $(z,u,v)=(1.51,1.53,1.38)$, keep the parameters and horizon of this appendix. Using the separate head estimates of Appendix~\ref{sec:cubedata} gives approximately $+5.74908\cdot10^{-5}$ for the criterion function plus the time error. Using the joint estimate above brings the same quantity below $-0.0015724$. Rational arithmetic verifies both signs.

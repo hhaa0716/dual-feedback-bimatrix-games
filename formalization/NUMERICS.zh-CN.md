@@ -1,4 +1,6 @@
-# 核对三变量数值证书
+# 前版 $0.198515$ 的三变量数值证书
+
+本页记录 $0.198515$ 版对整个立方体的覆盖与信任范围。新版 $0.19835$ 的慢支路约束、受限区域和两套区间证书见[复现指南](../REPRODUCING.md#interval-certificates)。
 
 `Feedback.Cube.NativeForest.full_cube` 证明，对于 $z,u,v\in[1/4,4]$，函数 `Feedback.Cube.finalObjective z u v` 的值总是至多 $-1/1000000$。闭盒的边界和函数的折点包含在量词内。将这一界与小于 $5.473\times10^{-8}$ 的有限时域误差及预热损失总界相比较，就能排除失败轨迹。[目标函数](Feedback/Cube/Objective.lean) · [全域定理](../optional-native/NativeForest/Full.lean) · [解析归约](Feedback/PhysicalConclusion.lean)
 

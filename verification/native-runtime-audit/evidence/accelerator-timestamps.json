@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "file_size": 234496,
+  "original_sha256": "41bae25a2af3b4b3193a1e57b5ef59430d6d05bd16c93f510edce8fe297a3504",
+  "rebuilt_sha256": "1fe1d67c8af3690e183d529ee0cd72a99b1f30756405cb34023a5d88b006c662",
+  "normalized_sha256": "0a17a835b8f4b5b763d0d22a36a2d5273c80a990ace88a80ec742f3930d0ac68",
+  "coff_and_debug_timestamp_offsets": [
+    128,
+    158212
+  ],
+  "different_bytes": [
+    128,
+    129,
+    158212,
+    158213
+  ]
+}

@@ -1,0 +1,106 @@
+\section{Excluding the low-slope corner on an actual run}\label{sec:localized35}
+
+Consider the corner $z=u=v=1/4$ in the criterion of Section~\ref{sec:reduction}.
+Both potential differences vanish there. The lower endpoint forces a constant
+head profile, so its variance also vanishes. With the original payoff scaling,
+affine loss, and gate value $f(1/4)=1$, the remaining score is
+\[
+  \mathcal H_{\rm old}(1/4,1/4,1/4)
+       =\frac{7(4s^2-26s+5)}{256(2-3s)}.
+\]
+The expression is independent of the upper slope cutoff. On $[0.1899,1/5]$ it is
+nonnegative up to $(13-\sqrt{149})/4=0.198361096\ldots$ and equals
+$189623/35966720000>0$ at $s=0.19835$. Thus even exact optimization of the
+two potentials leaves this obstruction to a strict full-cube bound. To obtain
+a lower bound on the algorithm itself one would need an input on which its
+tests actually fail, as in Theorem~\ref{thm:forced-window}.
+
+The proof at $s=3967/20000=0.19835$ uses a restriction on the slow scales.
+The same payoff matrices govern a column whenever it is tested, regardless of
+which round first selects it as a best response. This lets us follow that
+column back through the updates and control the mean slope at each observation
+time.
+
+\auxresult{thm:local-tail35}{A lower bound on the slow-scale mean}
+Run the long schedule at $s=3967/20000$. If all tests fail throughout the run,
+then $v(t)>0.26639$ at every continuous observation time outside an initial
+interval of relative length less than $2\cdot10^{-52}$. Here
+$v(t)=2\int_{2/3}^1 w(\xi)c_t(\xi)\,d\xi$ is the slow-scale mean in the
+three-variable criterion.
+
+\paragraph{Why failure forces a larger slope.}
+Fix an observation round $t$. Draw a branch from the slow third using its
+normalized weight $2w$, draw its geometric update delay $L$, and look back to
+$j=t-L$. Write $\mathbb E_t$ for this average. At a valid round $j$ let $c_j$
+be the raw dual slope, let $J_j$ be a best column for the center $x_j$, and put
+\[
+   m_t=\mathbb E_t(c_j-1/4)_+,\quad
+   \eta_j=1-x_j^\top Ce_{J_j},\quad
+   g=3/4,\quad \ell_s=s/(1-s).
+\]
+Set the excess slope to zero before the run starts. Testing the failed first
+program against the minimizing opponent for the row security game gives an
+upper bound on $\mathbb E_t\eta_j$. The sign matters. The row payoff deficit
+of any past feedback against this opponent is nonnegative, and the delayed
+deficit enters with coefficient $g$. For $k$ independent extra update delays,
+the conditional lag law, averaged over the slow branch, is dominated by
+$1+k/6$ times the original slow lag law up to a total variation error of at most
+$\binom{k+1}{2}65/(63K)$. In particular $g(1+1/6)<1$.
+
+Next fix $J_j$ while applying the first-program separation to the preceding
+$64$ levels of feedback. Each level compares the row payoff of feedback on
+$J_j$ with that of the earlier center. The failed pure-column test supplies
+an upper bound on the first of these payoffs. Summation with weights
+$g^{k-1}$ bounds the total excess-slope cost by
+$m_t\sum_{k\ge1}(1+k/6)g^{k-1}=(20/3)m_t$, apart from the coupling error.
+For $m_t\le0.0164$ the two bounds imply
+\begin{align*}
+ s+5\ell_s-1 &\le e/g+H(e)/4+(20/3)m_t+10^{-5},\\
+ e&=\frac{(1-s)(1/4-\ell_s+m_t)+4\tau}{\ell_s}+\nu,\qquad
+ H(e)=g\left(4-\frac{(1-e/g)^2}{1-g+e}\right),
+\end{align*}
+where $\nu=10^{-9}$ and $\tau=1.1\cdot10^{-9}$ suffice. Here $e$ bounds the
+mean best-column deficit including rounding, and $H$ bounds the accumulated
+earlier deficits for the same column. Appendix~\ref{sec:localized35-proof}
+derives the lag comparison, the deficit estimate, and the finite error term.
+The right side increases with $m_t$. Even at $m_t=0.0164$ it falls short of the
+left side by more than $0.00152$. Converting from the delayed raw excess to the
+clipped continuous filters therefore gives $v(t)>0.26639$ after the stated
+initial interval.
+
+\paragraph{A certificate on the region reached after the initial interval.}
+Only the final supremum is restricted. The moment inequalities, variance
+bounds, and potential corrections inside $\mathcal H$ still use the original
+range $[1/4,4]$ for individual slopes. Use the coefficients in
+Appendix~\ref{sec:localized35-proof} and define
+\[
+   \mathcal D=[1/4,4]^2\times[53/200,4].
+\]
+Theorem~\ref{thm:local-tail35} puts the trajectory in $\mathcal D$ after the
+initial interval. A fixed-point integer cover of $\mathcal D$ has $629\,560$
+closed leaves and largest upper endpoint $-87965/2^{40}$. An independent
+outward-rounded binary64 cover has $367\,062$ closed leaves. Both certify
+$\sup_{\mathcal D}\mathcal H\le-8\cdot10^{-8}$. On the whole cube
+$\mathcal H<37$. If $\theta$ is the relative length of the initial
+interval, averaging gives
+\[
+ \langle\mathcal H\rangle+E_{\rm time}+E_{\rm init}
+ \le -8\cdot10^{-8}+(37+8\cdot10^{-8})\theta
+         +5.473949\cdot10^{-8}<-2.5260\cdot10^{-8}.
+\]
+The pointwise estimate of Section~\ref{sec:reduction} requires the left side
+to be nonnegative if all tests fail. Some test must therefore succeed.
+Every exit returns a rational strategy pair
+at the required regret for the original payoffs, and the fixed schedule gives
+the polynomial bit bound of Section~\ref{sec:alg}. This proves Theorem~\ref{thm:upper}.
+
+\paragraph{A second way past the corner.}
+Appendix~\ref{sec:asymmetric36} obtains $s=4959/25000=0.19836$ on the
+entire cube. In a failed test the column regret $D$ enters as $cD$.
+Replacing $C$ by $\sigma C$ and $c$ by $c/\sigma$ in the analysis, with
+$\sigma=4s/(1-s)$, preserves that product and all column best responses.
+The transformed slope is already at least $1/4$ in the first round.
+A new support-function bound handles the asymmetry in the two payoffs, and
+the full-cube certificate closes with the finite-time error included. This
+comparison retains the corner and changes its score. The proof at $0.19835$
+retains the original payoff scaling and uses the history to exclude the corner.

@@ -1,0 +1,1 @@
+binary64-nextafter, N=24 nodes=77 leaves=39 worst=-0.00054845293514307187 target=-1.0000000000000002e-07

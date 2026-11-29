@@ -1,0 +1,101 @@
+[
+  {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-R",
+      "$BUNDLE\\src",
+      "-o",
+      "$RUN\\objects\\Feedback35\\Cube\\Certified.olean",
+      "$BUNDLE\\src\\Feedback35\\Cube\\Certified.lean"
+    ],
+    "exit": 0,
+    "output": "Feedback35.Cube.Certified.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-R",
+      "$BUNDLE\\src",
+      "-o",
+      "$RUN\\objects\\Feedback35\\FullInput.olean",
+      "$BUNDLE\\src\\Feedback35\\FullInput.lean"
+    ],
+    "exit": 0,
+    "output": "Feedback35.FullInput.log",
+    "log_sha256": "b75d436ec35145528732dfe935b9dfcda8937ea8c827cd3fab879d5978806f82"
+  },
+  {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-R",
+      "$BUNDLE\\src",
+      "-o",
+      "$RUN\\objects\\New35\\AllGames.olean",
+      "$BUNDLE\\src\\New35\\AllGames.lean"
+    ],
+    "exit": 0,
+    "output": "New35.AllGames.log",
+    "log_sha256": "df0fbf547f7d2a0c52eaee2626acf2191942036c9a722cf7effb37cb08130a06"
+  },
+  {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-R",
+      "$BUNDLE\\src",
+      "-o",
+      "$RUN\\objects\\Feedback35\\CornerObstruction.olean",
+      "$BUNDLE\\src\\Feedback35\\CornerObstruction.lean"
+    ],
+    "exit": 0,
+    "output": "Feedback35.CornerObstruction.log",
+    "log_sha256": "09e7d8cc4fdee869249ac8bd28775a9cb469849d4f02edb34dcbb07891f78941"
+  },
+  {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-R",
+      "$RUN",
+      "$RUN\\DeclAudit.lean"
+    ],
+    "exit": 0,
+    "output": "theorems.txt",
+    "log_sha256": "ee2eac16a00de46e347f7612de7904cddb924737f7800f59b9899a639ae6b99c"
+  },
+  {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-R",
+      "$RUN",
+      "$RUN\\ExtraAudit.lean"
+    ],
+    "exit": 0,
+    "output": "extra-theorems.txt",
+    "log_sha256": "15787cf3baef4b52f19e7f3d928b7288d3227faacbe5e2b63f77eba7c5525f8d"
+  },
+  {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-R",
+      "$RUN",
+      "$RUN\\KernelAudit.lean"
+    ],
+    "exit": 0,
+    "output": "kernel.txt",
+    "log_sha256": "1f612ae5a3f390184580d197af11018d2da2c6ec9838523ba8cc8bf74acbe6e0"
+  }
+]

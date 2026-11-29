@@ -1,0 +1,42 @@
+import NativeForest.Shape
+import Feedback35.Cube.ForestInterface
+import Leaf35FastPass
+
+namespace Feedback.Cube.New35.Forest
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def p128_0000 : Piece .b2 ⟨⟨962072674304, 996432412672⟩, ⟨274877906944, 1305670057984⟩, ⟨292057776128, 1318554959872⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLvLLuuLLuLLuvLLLuvLLLuvuuvLLuLLuvLLuLLuvuLLuLLuvLLuLLLvuvuLLuLLvLLvuvLLuLLuvuuvuLLLuuLLvLLuLvuvLLuLLvLLvuuLLuLLuvLLvLLvuLLLuuvuvuLLvLLuLLuvuLLLvuLLLvuvLLvLLLuvuLLvLLuLLuvuvuuvLLvLLvuLLvLLvuuLLvLLvuLLuLLuuvLLuLLuvLLLuvuuvLLvLLvuLLvLuuLLzLLzuLLuLuvLLuLLuvuvuLLuLLuvLLuLLuvuLLuLLuvLLLvuLLLzuvuvLLuLLuvLLuLLuvuLLvLLvuLLzLLzuvLLvLLvuLLvLLLzvuvuvuLLuLLuvLLLuvuLLvLLvuLLLzvLLLzvuvLLvLLvuLLLzvLLLzvuvuvLLLuvLLvuLLuLLvLLvuvLLuLLvLuvuvuuvuv"
+  ok := by rw [← fastPass_eq]; native_decide
+
+def p129_0000 : Piece .b2 ⟨⟨962072674304, 996432412672⟩, ⟨274877906944, 1305670057984⟩, ⟨1318554959872, 2345052143616⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLvLLuLLuvuLLvLLvuvLLLvuLLuvLLvLLuLvuLLvLLvuvuLLuLvLLLvuLLuvuvuLLLvuLLvvLLvLLvuLLvvuvLLuLLuvLLzLLzuLLzLLzuvuLLuLvLLLzuLLuvuvLLzLLLvzuLLzLLLvzuvLLvLLvzLLvLLvzuLLvLLvzLLvLLvzuvuLLzLLzuLLLzuvLLLvzLLvLLvzuLLzLLzuvuvuLLvLLvuLLuvLLuLvLLLvuLLuvuLLvLLvuvuvLLvLLvzLLvLLvzuLLvLLvzLLvLLvzuvLLvLLvzLLvLLvzuLLvLLvzLLvLLvzuvuLLvLLvzLLvLLvzuLLLvzLLLvzuvLLvLLvzLLvLLvzuLLvLLvzLLLvzuvuvLLzLLzvLLvuLLvLLvzLLvLLvzuvLLvLLvuLLzLLzuvuLLvLLvzLLvLLvzuLLLvzLLLvzuvLLzLLzuLLzLLzuvuvuLLvLLvuLLuvLLzLLzuLLuvuLLvLLvuvLLzLLzuLLuvLLzLLzuLLuvuLLuLLuvvuvuLLvLLvLvuLLvvLLvLLvuLLuvLLuLvvuvu"
+  ok := by rw [← fastPass_eq]; native_decide
+
+def p130_0000 : Piece .b2 ⟨⟨962072674304, 996432412672⟩, ⟨1305670057984, 2336462209024⟩, ⟨292057776128, 1318554959872⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLvLLvuLLuLLuvLLvuvLLvLuLLvLuvuLLuLLuvLLvuuLLuLuLLuLLuvLLuLLuvuvLLuLLvLLvuvuLLvLLvuLLLuvLLvuvLLvLuLLvLLvuvuLLuLLuvLLvuuvLLLuvLLLuvuLLvLLvuLLuuvuv"
+  ok := by rw [← fastPass_eq]; native_decide
+
+def p131_0000 : Piece .b2 ⟨⟨962072674304, 996432412672⟩, ⟨1305670057984, 2336462209024⟩, ⟨1318554959872, 2345052143616⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLuLLzLuvLLvLuuLLzLuLLzLuvLLvLLvuuvLLuLuLLvLuLuvuLLuLLuvLLuLvuLLvLLvuvLLvLLvuLLvLuvuvLLuLLuvLLvuLLuLLuvLLvuvuLLvLvLLuLvuLLuLvvLLvLLvuLLvvuvLLvLuLLvLuvLLuLLuvuLLvLuLLuvLLvuvu"
+  ok := by rw [← fastPass_eq]; native_decide
+
+def p132_0000 : Piece .b2 ⟨⟨996432412672, 1030792151040⟩, ⟨274877906944, 1305670057984⟩, ⟨292057776128, 1318554959872⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLvLLuuLLuLLuvLLLuvLLLuvuuvLLvLLvuLLuLLvLuvuLLuLLuvLLuLLvLLvuvuLLuLLvLLvuvLLuLLvLLvuvuuvuLLuLLvLLLuvuvLLuLLvLLvuuLLuLLLvuvLLLuuLLvLLuLLuvuvuvuLLuLvLLLvuLLuvuLLvLLvuLLLvuvLLuLvLLuLLuvuLLvLLuLLuvuvuuvLLvLLvuLLvLLvuuLLuLLuuLLuLLuvLLuLLuvuvLLuLuLLvLuLLuuvuvLLvLLvuLLvLLvuuLLuLLzLLzuvLLuLLzLLzuvuvuLLuLLuvLLuLLuvuLLuLLuvLLvLLvuLLzLLvuvuvLLuLLuvLLuLLvLuvuLLvLLvuLLvLLvuvLLvLLvuLLLzvLLLzvuvuvuLLuLLuvLLuLLuvuLLvLLvuLLLzvLLLzvuvLLvLuLLLzvLLLzvuvuvLLuLLuvLLuLvuLLuLLvLLvuvLLuLLuvuvuuvuv"
+  ok := by rw [← fastPass_eq]; native_decide
+
+def p133_0000 : Piece .b2 ⟨⟨996432412672, 1030792151040⟩, ⟨274877906944, 1305670057984⟩, ⟨1318554959872, 2345052143616⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLvLLuLLuvuLLvLLvuvLLLvuLLLvuvLLvLLuLLuvuLLvLLvuvuLLuLvLLLvuLLuvuvuLLLvuLLuvLLvLLvuLLvvuvLLuLLLzuvLLzLLzuLLzLLzuvuLLuLLuvLLzLLzuLLLvuvuvLLLvzLLvLLvzuLLLuzLLvLLuzuvLLvLLvzLLvLLvzuLLvLLLvuzLLvLLuLLuvzuvuLLLvzLLvLLvzuLLzLLLvzuvLLvLLvzLLvLLuLvzuLLvLLvzLLvLLvzuvuvuLLvLLuLvuLLLvuvLLLvuLLuvLLvLLvuLLuvuLLvLLvuvuvLLzLLzvLLzLLzvuLLvLLuLLuvzLLvLLuLLuvzuvLLzLLzvLLzLLzvuLLvLLuLLuvzLLvLLLuvzuvuLLvLLuLLuvzLLuLvLLuLLuvzuLLvLLvzLLvLLuLvzuvLLvLLuLLuvzLLvLLuLLuvzuLLvLLvzLLvLLvzuvuvLLzLLzvLLLuvuLLvLLvzLLvLLvzuvLLvLuLLzLLuuvuLLvLLvLLvuzLLuLLuzuLLvLLvzLLvLLvzuvLLLuzLLzuLLLvzLLzuvuvuLLLvzLLLvzuLLvLLvuvLLLvzLLLvzuLLvLLvuvuLLuLvLLuLvuvLLLvzLLLvzuLLvLLvuvLLzLLzuLLzLuvuLLvLvLLuLvuvuvuLLuLvLLuLvuLLuLvvLLuLvLLuLvuLLuvLLuLvvuvu"
+  ok := by rw [← fastPass_eq]; native_decide
+
+def p134_0000 : Piece .b2 ⟨⟨996432412672, 1030792151040⟩, ⟨1305670057984, 2336462209024⟩, ⟨292057776128, 1318554959872⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLvLLvuLLuLLuvLLLuvuvLLvLuLLvLuvuLLuLLuvLLvuuLLuLLuuLLuLLzLuvLLLuvuvLLuLLLuvLLvuvuLLzLvLLvuLLLuvLLvuvLLuLLuvLLvLLvuvuLLuLvLLuvLLvLLuvuuvLLLuvLLvuLLvLuLLuvLLuLvuvuv"
+  ok := by rw [← fastPass_eq]; native_decide
+
+def p135_0000 : Piece .b2 ⟨⟨996432412672, 1030792151040⟩, ⟨1305670057984, 2336462209024⟩, ⟨1318554959872, 2345052143616⟩⟩ where
+  tree := Feedback.Cube.NativeForest.shape "LLuLLuvLLvLuuLLzLLzvLLvuLLvLLvuuvLLuLuLLuLuvuLLzLuLLuvLLuLLuvuLLvLLvuvLLvLLvuLLvLuvuvLLuLLuvLLvuLLuLLuvLLvuvuLLuLvLvLLuLvuLLuLvvLLuLvLLvuLLuLvvuvLLvLLvuLLvLuvLLuLLuvuLLvLuLLuvLLvuvu"
+  ok := by rw [← fastPass_eq]; native_decide
+
+end Feedback.Cube.New35.Forest

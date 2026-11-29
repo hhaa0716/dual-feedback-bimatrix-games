@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "complete": true,
+  "platform": "win32",
+  "machine": "AMD64",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "closure_sha256": "ca454b92c26de282dc06116c19e94a58e3cf2f9e1dfbdb76630f916dfe1ab3a8",
+  "source_file": "src/FastCubeMachine.lean",
+  "source_sha256": "023ae790118ca27e303211b2ef2aa2d2bce4e809512e1e7c172e50e5582be6f7",
+  "builder_sha256": "0fbc8e7bff2c6b25da0c760a586820f908a30c82ef45b0ecf8da4ab425b2561e",
+  "smoke_sha256": "71004bcb7d09872db22ca66510bd328f65bac38c212ba5acdf5d04dd5a1cd6c5",
+  "lean_executable_sha256": "af49bacfabaa1fea71332ca0feae0fa1a60912219d5902291adc79f905bffb8d",
+  "leanc_sha256": "f8278dcae9251347a8cfe877d9ffde1694b47662b867d7880d4a6e143e7f3139",
+  "compiler_version": "clang version 22.1.4\nTarget: x86_64-w64-windows-gnu\nThread model: posix",
+  "library": "FastCubeMachine.dll",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-R",
+        "$BUNDLE/src",
+        "-o",
+        "$OUT/FastCubeMachine.olean",
+        "-c",
+        "$OUT/FastCubeMachine.c",
+        "$BUNDLE/src/FastCubeMachine.lean"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "$LEAN_PREFIX/bin/leanc.exe",
+        "-O3",
+        "-DLEAN_EXPORTING",
+        "-shared",
+        "-o",
+        "$OUT/FastCubeMachine.dll",
+        "$OUT/FastCubeMachine.c"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--plugin=$OUT/FastCubeMachine.dll",
+        "-R",
+        "$OUT",
+        "$OUT/PluginSmoke.lean"
+      ],
+      "exit": 0
+    }
+  ],
+  "bundled_clang_sha256": "1aea18dca98f91a6a7c65532adc2567efc775904d2a4bd28bf06731bc2c3778c",
+  "generated_c_sha256": "f4ac437733b4286698cbce1a2655d3d6a4ddfdb25ba01554972c4f3d5b16807b",
+  "olean_sha256": "db8502f84b3b2211357aad35a5f6a2de1148bd6b388c3237374a5b9ac8515dfb",
+  "library_sha256": "1fe1d67c8af3690e183d529ee0cd72a99b1f30756405cb34023a5d88b006c662",
+  "build_log_sha256": "0f7771b49d71328b2bcfe7e69aaf8328f0bc491ccfd6abd68423a60d4daf51ec"
+}

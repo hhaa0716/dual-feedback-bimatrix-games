@@ -1,0 +1,4979 @@
+{
+  "public_commit": "50a6a66bae58f6dbec8d72217c06b461c23e6b97",
+  "roots": [
+    "New35.AllGames",
+    "Feedback35.CornerObstruction"
+  ],
+  "theorems": [
+    "Feedback.New35.all_games",
+    "Feedback.Cube.New35.restricted_cube_upper",
+    "Feedback.Update35.unrestricted_nonpositivity_impossible"
+  ],
+  "definitions": [
+    "Feedback.New35.Result",
+    "Feedback.New35.accuracy"
+  ],
+  "modules": {
+    "Feedback.Model": {
+      "origin": "formalization/Feedback/Model.lean",
+      "sha256": "73ce999bb788910091d46f3b21cbacb634c31cc1b439d8b717af0770cefa8955",
+      "imports": [
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Branch": {
+      "origin": "formalization/Feedback/Branch.lean",
+      "sha256": "95a59cc522f2bd2dbd109e1e0f15b213d82375010fc99c701839ba38ffa58928",
+      "imports": [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Drift": {
+      "origin": "formalization/Feedback/Drift.lean",
+      "sha256": "c5cbc41bfa22e1e203fcd839612e767682791f5d919a4aca445801e353049d8d",
+      "imports": [
+        "Mathlib.Algebra.Ring.GeomSum",
+        "Mathlib.Algebra.Order.Floor.Ring",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Profile": {
+      "origin": "formalization/Feedback/Profile.lean",
+      "sha256": "c087d552520ec8e0e9a7e5cce3e9c0ee440c5474c4b7ddccde1a700cb1292995",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Transfer": {
+      "origin": "formalization/Feedback/Transfer.lean",
+      "sha256": "35e479f37fa9889fad75ce9fd02667782f73a55ceb8ddbbdbbc7bed0039bac2f",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Trace": {
+      "origin": "formalization/Feedback/Trace.lean",
+      "sha256": "449d1aafc190474e7bf557f19a69312f234024affd07b5b03a2a28ba7953a6f6",
+      "imports": [
+        "Feedback.Drift"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.History": {
+      "origin": "formalization/Feedback/History.lean",
+      "sha256": "fc63f54f1e6831b7c16c027167e8416bfabd396866edf315034c985e4a9fc2f6",
+      "imports": [
+        "Feedback.Branch",
+        "Feedback.Drift",
+        "Feedback.Profile",
+        "Feedback.Transfer",
+        "Feedback.Trace"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Rounding": {
+      "origin": "formalization/Feedback/Rounding.lean",
+      "sha256": "f305aba742cff0b8e72377455c5b0fce85c0a1d19004123a11b4027da31a082b",
+      "imports": [
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Matrix": {
+      "origin": "formalization/Feedback/Matrix.lean",
+      "sha256": "267bc12888e2de95112ee1709f6b6af47d91c89f8be7cddb4fe94b18a2bf2942",
+      "imports": [
+        "Feedback.Model",
+        "Feedback.History",
+        "Feedback.Rounding"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Clocks": {
+      "origin": "formalization/Feedback/Clocks.lean",
+      "sha256": "bb83394aad578906b48c57c35ec6e0f8509bb14ab13d2d833d9543fab4165f3c",
+      "imports": [
+        "Feedback.Drift"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Clip": {
+      "origin": "formalization/Feedback/Clip.lean",
+      "sha256": "262a425aebb717af990ba1d8b3f8d8994f1aa79a58beb396ca8521c6e12a41e6",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Main": {
+      "origin": "formalization/Feedback/Main.lean",
+      "sha256": "cd50c8e02ee2d0ee75b4cd814578b66690640f0dad26b70c2b6b5697058e9fa9",
+      "imports": [
+        "Feedback.Matrix",
+        "Feedback.History",
+        "Feedback.Clocks",
+        "Feedback.Clip"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Minimax": {
+      "origin": "formalization/Feedback/Minimax.lean",
+      "sha256": "1b515175338ce2869fe84548971339799e7896629253698dba71a64375d25e48",
+      "imports": [
+        "Mathlib.Topology.Sion",
+        "Mathlib.Topology.Algebra.Module.Basic",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Analysis.Convex.Quasiconvex",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.FiniteAlternative": {
+      "origin": "formalization/Feedback/FiniteAlternative.lean",
+      "sha256": "0414161a779ad2035142bb685d6148dd0ecf95cb21e17654b9cd6d5b1bbfa3de",
+      "imports": [
+        "Feedback.Minimax"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.EndpointLP": {
+      "origin": "formalization/Feedback/EndpointLP.lean",
+      "sha256": "a67e3ed4e3dc5606d050e61e5409da806477b4189dc126797fcfa0258c3eb7e3",
+      "imports": [
+        "Feedback.FiniteAlternative",
+        "Feedback.Model"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Saddle": {
+      "origin": "formalization/Feedback/Saddle.lean",
+      "sha256": "5279e366135de4becaa8393b8f9ab3d3e4f5b2dc26cccc909857c70d31d26bcf",
+      "imports": [
+        "Feedback.EndpointLP",
+        "Feedback.Minimax"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Duality": {
+      "origin": "formalization/Feedback/Duality.lean",
+      "sha256": "d71b69ab7ea2f073bc0cb82dbe8b414785db581c4368afd7da9eddb5a2334a3e",
+      "imports": [
+        "Feedback.Saddle"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Prefix": {
+      "origin": "formalization/Feedback/Prefix.lean",
+      "sha256": "78bd9658443a8d4299a223a8ff393bb9a1f9aee7492264f09d58592b47d75297",
+      "imports": [
+        "Feedback.Main",
+        "Feedback.Duality"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.ExitLPBridge": {
+      "origin": "formalization/Feedback/ExitLPBridge.lean",
+      "sha256": "67491e1af6d8c1ae5d99475104270eb3813f52b0ab9a8dc2913ffc07ff38ccf6",
+      "imports": [
+        "Feedback.Saddle"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.AlgorithmInit": {
+      "origin": "formalization/Feedback/AlgorithmInit.lean",
+      "sha256": "fa6f4369a4b1a09a1f008ccd56010449010fd04ded207a04e92bb1efc272443b",
+      "imports": [
+        "Feedback.Minimax",
+        "Feedback.Model"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.AlgorithmExit": {
+      "origin": "formalization/Feedback/AlgorithmExit.lean",
+      "sha256": "8614be9b68dfcbf05cc217b91775f326c7e8e2ad976abfdfe960085121ef0c01",
+      "imports": [
+        "Feedback.Duality",
+        "Feedback.ExitLPBridge",
+        "Feedback.AlgorithmInit"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.AlgorithmRun": {
+      "origin": "formalization/Feedback/AlgorithmRun.lean",
+      "sha256": "4316646eb5eb1836c2a34568726139e8fdebc513246866f5aef779bb6e435131",
+      "imports": [
+        "Feedback.Prefix",
+        "Feedback.AlgorithmExit"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RationalStage": {
+      "origin": "formalization/Feedback/RationalStage.lean",
+      "sha256": "474a4a57419c6df6d7b6eca56020eec5468924158bd0cf9c0530d52bbb82b4f8",
+      "imports": [
+        "Feedback.Duality",
+        "Feedback.AlgorithmInit",
+        "Feedback.Rounding",
+        "Mathlib.Topology.Instances.Real.Lemmas",
+        "Mathlib.LinearAlgebra.Dimension.Free",
+        "Mathlib.LinearAlgebra.Matrix.AbsoluteValue",
+        "Mathlib.LinearAlgebra.Matrix.Adjugate"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RationalGateOutput": {
+      "origin": "formalization/Feedback/RationalGateOutput.lean",
+      "sha256": "b7aa97a17ea3d8a55565515b73ceb0465970af1deca86ce5f6b625d13a289df7",
+      "imports": [
+        "Feedback.AlgorithmExit"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RationalRun": {
+      "origin": "formalization/Feedback/RationalRun.lean",
+      "sha256": "757804d7928b7d1c0a4957c7b57850658fff83dc948246b6f4309c094ba007ff",
+      "imports": [
+        "Feedback.AlgorithmRun",
+        "Feedback.RationalStage",
+        "Feedback.RationalGateOutput"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperAlgorithm": {
+      "origin": "formalization/Feedback/PaperAlgorithm.lean",
+      "sha256": "dc0eee4e73816c62fe88f7f19e774d6ed6bab9ac67789641fc72297d41ac3363",
+      "imports": [
+        "Feedback.RationalRun"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.ActualReference": {
+      "origin": "formalization/Feedback/ActualReference.lean",
+      "sha256": "617fa75840fe09ac6991db7f09b2259017364128d51709fa82d6f972c7955ea9",
+      "imports": [
+        "Feedback.AlgorithmRun"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Support": {
+      "origin": "formalization/Feedback/Support.lean",
+      "sha256": "c496f99ad60369fbb9d90cef1593b0dfc17736bf1eb35b962481e8312852ae18",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Kernel": {
+      "origin": "formalization/Feedback/Kernel.lean",
+      "sha256": "add3a95c8f75ec860608885c5279490676a9c63179754348e36863736a72d7e3",
+      "imports": [
+        "Feedback.Clocks",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.FilterConvolution": {
+      "origin": "formalization/Feedback/FilterConvolution.lean",
+      "sha256": "2a2b8f7bbecc9338c26f33990fa34ce73bbbb0c9a86af6019289300277ad6707",
+      "imports": [
+        "Feedback.Kernel",
+        "Mathlib.MeasureTheory.Function.Floor"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Interpolation": {
+      "origin": "formalization/Feedback/Interpolation.lean",
+      "sha256": "592f56258bba612ec729cf3135557d7fb81b78ede61e9fa7b0e79f7d78efe696",
+      "imports": [
+        "Feedback.Main",
+        "Feedback.FilterConvolution"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.FutureColumn": {
+      "origin": "formalization/Feedback/FutureColumn.lean",
+      "sha256": "e2aa70c988f7636e08e424abcb26333031c566f9a48c81013dd43d49ff91bfdf",
+      "imports": [
+        "Feedback.Interpolation",
+        "Feedback.Duality",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.ErrorLedger": {
+      "origin": "staged",
+      "sha256": "c7753d3b34f65fe82d89075bfc814f4ce528370abdf2110efe18d04e0b03d8f8",
+      "imports": [
+        "Feedback.Clocks",
+        "Mathlib.Analysis.Complex.ExponentialBounds"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/ErrorLedger.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/ErrorLedger.lean",
+        "sha256": "cc7f269827087a6d1fb3803ecd0b1471e6cf2ec6958ed3d97334861d70820c50"
+      }
+    },
+    "Feedback.Failure": {
+      "origin": "formalization/Feedback/Failure.lean",
+      "sha256": "42ec37186170887ddf2078de04c504a4a20358d320f68027b8fbdc67f05af1ad",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Realized": {
+      "origin": "formalization/Feedback/Realized.lean",
+      "sha256": "c408465a5f69052465470e5d3987203c09f7edb5013d547bd36228e61bba55b9",
+      "imports": [
+        "Feedback.Kernel",
+        "Feedback.Matrix",
+        "Feedback.Clip",
+        "Feedback.ErrorLedger",
+        "Feedback.Failure",
+        "Mathlib.MeasureTheory.Function.Floor"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TimeSupport": {
+      "origin": "formalization/Feedback/TimeSupport.lean",
+      "sha256": "0fb34e56b02f91b76fa4df515cb0f283c399402d829067b52a8a25fdb1830bc1",
+      "imports": [
+        "Feedback.Support",
+        "Feedback.FutureColumn",
+        "Feedback.Realized"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailIntegrals": {
+      "origin": "formalization/Feedback/TailIntegrals.lean",
+      "sha256": "1b0fd56596d77c054e6a5626ccc1c0beba39ebe85ad14c6a8773b4b4ffbff96f",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.ScaleCoefficients": {
+      "origin": "formalization/Feedback/ScaleCoefficients.lean",
+      "sha256": "b1339c134a770292c560799a071b4af504790e0597bbdfd34a9169b8d7190697",
+      "imports": [
+        "Feedback.Support",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Moments": {
+      "origin": "formalization/Feedback/Moments.lean",
+      "sha256": "2682eef3c532a24aa3da87bef2d4e77b64aef4b071074458070165d8b3c5efb1",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperGate": {
+      "origin": "staged",
+      "sha256": "5e4e6eb0a1c848a7470ab76094cea875ee1919091fd6dc4e3b16aff66467f941",
+      "imports": [
+        "Feedback.Clocks",
+        "Feedback.Moments"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/PaperGate.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PaperGate.lean",
+        "sha256": "6899354041948f8f7b061d1d624e63cc162328f490c805a468d63b54d22c7c7a"
+      }
+    },
+    "Feedback.ScaleIntegrals": {
+      "origin": "formalization/Feedback/ScaleIntegrals.lean",
+      "sha256": "babbc73e9412b80f6750d3aa8a6a4f4d69e5b84d262cc4b42a04b45e886c45af",
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.TailIntegrals",
+        "Feedback.ScaleCoefficients",
+        "Feedback.PaperGate",
+        "Mathlib.MeasureTheory.Function.Floor"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.SourceMass": {
+      "origin": "formalization/Feedback/SourceMass.lean",
+      "sha256": "4f8728ae0a5d663b51f795808de9b276ac0ba803132937f6f9ed2b03091339e3",
+      "imports": [
+        "Feedback.FilterConvolution",
+        "Feedback.Moments"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperMomentFilter": {
+      "origin": "formalization/Feedback/PaperMomentFilter.lean",
+      "sha256": "1a207114f4201dcfdbf705cd3e85103f72f9cac1d70019ec7018083ec1a56c36",
+      "imports": [
+        "Feedback.Realized",
+        "Feedback.SourceMass"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalCoefficients": {
+      "origin": "formalization/Feedback/PhysicalCoefficients.lean",
+      "sha256": "7e767388ac2902b86abe28bb5c3675df6cc270e5d027385c2a42630e84d78537",
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Bidirectional": {
+      "origin": "formalization/Feedback/Bidirectional.lean",
+      "sha256": "e17d9cf0016b53861a2861350c0126759c739847803192512e704a5bdcf95299",
+      "imports": [
+        "Feedback.SourceMass"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PeriodicFilter": {
+      "origin": "formalization/Feedback/PeriodicFilter.lean",
+      "sha256": "b32d9a13e60f57b02cb7fd92f3c9bced0a3c9c95bfade356b5b917db1402d627",
+      "imports": [
+        "Feedback.SourceMass"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalTracking": {
+      "origin": "formalization/Feedback/PhysicalTracking.lean",
+      "sha256": "37dc9897f64443ff952b01d4f7d43d854e07e40fd2d1cacb75dcabf49951f979",
+      "imports": [
+        "Feedback.Bidirectional",
+        "Feedback.PeriodicFilter",
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.ScaleTimeMeasurable": {
+      "origin": "formalization/Feedback/ScaleTimeMeasurable.lean",
+      "sha256": "6c4eea2a37078d9c703e934cf073619cbe6516a40fbc37a4adbb3d37e09ca828",
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalShared": {
+      "origin": "formalization/Feedback/PhysicalShared.lean",
+      "sha256": "7a0934cdc6c658643d32bdcb7ffbeab1bff634d6648ff2f97753e4765c5c5cf4",
+      "imports": [
+        "Feedback.TimeSupport",
+        "Feedback.PhysicalCoefficients",
+        "Feedback.PhysicalTracking",
+        "Feedback.ScaleTimeMeasurable"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback35.GameBridge": {
+      "origin": "staged",
+      "sha256": "22259317c122189484c09eb3f11dae3394726f453b4aecd00e3ec71d7256cd7a",
+      "imports": [
+        "Feedback.PaperAlgorithm",
+        "Feedback.ActualReference",
+        "Feedback.PhysicalShared"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/game/Feedback35/GameBridge.lean"
+      ]
+    },
+    "Feedback.UniformAverage": {
+      "origin": "formalization/Feedback/UniformAverage.lean",
+      "sha256": "6e35650188a6b1a4e73e9838dda2bd074d7025aa65080648d904dcf9812502b3",
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.ErrorLedger"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.Cover": {
+      "origin": "formalization/Feedback/Cube/Cover.lean",
+      "sha256": "c873cb0868bc0dba4accdb94220ae419111023e4c4bdc6ffa3a37f97573bf48c",
+      "imports": [
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawSignal": {
+      "origin": "formalization/Feedback/RawSignal.lean",
+      "sha256": "365e1280b0cd3cc064c0cf21b6467dc76b6024f4665236403de359e8e44bcaa4",
+      "imports": [
+        "Feedback.FutureColumn",
+        "Feedback.Realized"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback35.SlowWarmup": {
+      "origin": "staged",
+      "sha256": "99741a80cc6cf9603fac51fc67a1c0207e5f1e587d80d3dfacd4544c4ea93a0e",
+      "imports": [
+        "Feedback.RawSignal"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback35/SlowWarmup.lean"
+      ]
+    },
+    "Feedback35.RestrictedTimeMean": {
+      "origin": "staged",
+      "sha256": "1beafb0485c4530b7a06b0322c3309bba38163d9a9ec8375bb898fcee4c76410",
+      "imports": [
+        "Feedback.UniformAverage",
+        "Feedback.Cube.Cover",
+        "Feedback35.SlowWarmup"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback35/RestrictedTimeMean.lean"
+      ]
+    },
+    "Feedback.PaperMomentSum": {
+      "origin": "formalization/Feedback/PaperMomentSum.lean",
+      "sha256": "7f280897248a669d7c932bfe09329c0211659146e4b266c296488cd8b8c68c88",
+      "imports": [
+        "Feedback.SourceMass",
+        "Feedback.Failure"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperMoments": {
+      "origin": "formalization/Feedback/PaperMoments.lean",
+      "sha256": "1e5d319f7b3cbf277294aac547444553e94b30504b62cfec71a446c681e4e9d1",
+      "imports": [
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGate",
+        "Feedback.PaperMomentSum"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialLedger": {
+      "origin": "staged",
+      "sha256": "c7eded3a8bd76174fb3153d76c4407d5911b7d31433a7f6469baa476270077f5",
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.ErrorLedger"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/PotentialLedger.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PotentialLedger.lean",
+        "sha256": "0d6e4d531282e77e28035dc099d602956a5592810669ed8f49b21bedf79f437f"
+      }
+    },
+    "Feedback.PotentialPrimitive": {
+      "origin": "formalization/Feedback/PotentialPrimitive.lean",
+      "sha256": "43dd00d65835ed6ef51743133b07f1db06c2acb490dd37f917a79df9f68eb14b",
+      "imports": [
+        "Feedback.Moments",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialMovingPrimitive": {
+      "origin": "formalization/Feedback/PotentialMovingPrimitive.lean",
+      "sha256": "b0fa1331b70a62fc0d83fae010e55b9911e05c709fee56a7a79e8cdf56c39a27",
+      "imports": [
+        "Feedback.PotentialPrimitive"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialIntegration": {
+      "origin": "formalization/Feedback/PotentialIntegration.lean",
+      "sha256": "a1beb8ddf1c90301c2572168cc13bf7e10cbd4ce5cac86cdbc65fc3668c1feaf",
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.Moments"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperGateMass": {
+      "origin": "formalization/Feedback/PaperGateMass.lean",
+      "sha256": "37bde8ba3dd4799402ea8a490d43bf453b00f040635bd93fc764297d53c592d7",
+      "imports": [
+        "Feedback.PaperGate",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialBuffer": {
+      "origin": "formalization/Feedback/PotentialBuffer.lean",
+      "sha256": "53e9a5b7de928b22739758f0c026d11614aacb08163e47d2d4de083b06b80dbd",
+      "imports": [
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGateMass",
+        "Mathlib.Order.Interval.Finset.Fin"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialLipschitzTracking": {
+      "origin": "formalization/Feedback/PotentialLipschitzTracking.lean",
+      "sha256": "a4ef1bc3845b396aae058d4bd70078b744a94bcfcc60e9a9e6aa09026225f2de",
+      "imports": [
+        "Feedback.PotentialMovingPrimitive",
+        "Feedback.PotentialIntegration",
+        "Feedback.PotentialBuffer"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.BaselineLambda": {
+      "origin": "staged",
+      "sha256": "bd251c4332999d6a856cc3c230859e2657b2ed6c34dabe6a1e9d71481ec2bb49",
+      "imports": [
+        "Feedback.PaperGate"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/BaselineLambda.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/BaselineLambda.lean",
+        "sha256": "b9d7a9921af0dab8b0557b584ff5e153489e67de2f508afc16e790f6a54fb191"
+      }
+    },
+    "Feedback.BaselineHeadIntegral": {
+      "origin": "formalization/Feedback/BaselineHeadIntegral.lean",
+      "sha256": "fe983a8d44f2ed1d6c34abc19c804a1314a6cf5a1f35da5b28611da19ce0be5f",
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.BaselineHead": {
+      "origin": "formalization/Feedback/BaselineHead.lean",
+      "sha256": "5ee16813c32aa7bb676d87c0ae2fec4aa2e5cbfe2be7c186a41b65a7f669ae95",
+      "imports": [
+        "Feedback.PotentialLipschitzTracking",
+        "Feedback.BaselineLambda",
+        "Feedback.BaselineHeadIntegral"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialFunctions": {
+      "origin": "staged",
+      "sha256": "80383819313e4ac066d7306093f1485e7775e373ee3117f66e1b8f5691f9c48e",
+      "imports": [
+        "Feedback.ErrorLedger",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Calculus.Deriv.Pow"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/PotentialFunctions.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PotentialFunctions.lean",
+        "sha256": "e77b20b8ba16bddab4e9f1ef48b1f092a0441ad32c5527709501a422b8fbeb25"
+      }
+    },
+    "Feedback.PotentialTracking": {
+      "origin": "staged",
+      "sha256": "9c652a0c3944712972b71ff0dfd41e410ce0688ebd9036e05bd4f282914e94a9",
+      "imports": [
+        "Feedback.PotentialLipschitzTracking",
+        "Feedback.PotentialFunctions"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/PotentialTracking.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PotentialTracking.lean",
+        "sha256": "bcf80b9d0022593769546bc8ccc0a63d4df235373fd263bd91902da57bd5f4fd"
+      }
+    },
+    "Feedback.PotentialAverages": {
+      "origin": "staged",
+      "sha256": "60f6edfe41309818c0f7ab8380ed2412378ec5f1239be761b24650880972efb1",
+      "imports": [
+        "Feedback.PotentialTracking"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/PotentialAverages.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PotentialAverages.lean",
+        "sha256": "b340ee8934be2f80df188ee3cae6bb1010b73a169e754f42519d6d7fddad31cc"
+      }
+    },
+    "Feedback.BaselineAverage": {
+      "origin": "formalization/Feedback/BaselineAverage.lean",
+      "sha256": "7e827f05ee8b7adb7ec98fc08c86e02140440df2d9fad249a5a3affb687592a4",
+      "imports": [
+        "Feedback.PotentialAverages",
+        "Feedback.PotentialLipschitzTracking",
+        "Feedback.BaselineLambda"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialTotals": {
+      "origin": "staged",
+      "sha256": "550afa8b9a33a75482ce51b8c494edd7c67e473f6f53e402c72275e49dd6ca40",
+      "imports": [
+        "Feedback.PotentialLedger",
+        "Feedback.BaselineHead",
+        "Feedback.BaselineAverage"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/PotentialTotals.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PotentialTotals.lean",
+        "sha256": "b3f2e2a2eb9f2a82cb1debf3d28f491585b8f617525a195ea067ee2db3689b95"
+      }
+    },
+    "Feedback.CorrectedRunValue": {
+      "origin": "staged",
+      "sha256": "db7c9b1c167ff3d69170102c144eed3f3e56bdf542ffd13b6cb504d55b1c5030",
+      "imports": [
+        "Feedback.PhysicalShared",
+        "Feedback.PaperMoments",
+        "Feedback.PotentialTotals"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback/CorrectedRunValue.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/CorrectedRunValue.lean",
+        "sha256": "1f3c1a0c852a895aa446751a9a0016599f9ba951f23160a8f984c52e0db405b1"
+      }
+    },
+    "Feedback.HeadPrimitive": {
+      "origin": "formalization/Feedback/HeadPrimitive.lean",
+      "sha256": "152a5a7d886f085be0d6bc4ced8e0adab7949dcb4785616a7d2c07f77b613fa8",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.ContDiff.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadPrefix": {
+      "origin": "formalization/Feedback/HeadPrefix.lean",
+      "sha256": "9497c7cc4dc432970c2d0f85eb5faa55380ddd9306032f75981fbe856a74ecc3",
+      "imports": [
+        "Feedback.HeadPrimitive",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadPanels": {
+      "origin": "formalization/Feedback/HeadPanels.lean",
+      "sha256": "080e31935ca8009b9d67a334cbce8c137e5ee046626a51de370b08f77a36c7dc",
+      "imports": [
+        "Feedback.HeadPrefix",
+        "Feedback.Support"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailChangeVar": {
+      "origin": "formalization/Feedback/TailChangeVar.lean",
+      "sha256": "0c95a12a04aab0f91b012381eff25afdc9703e492ca76d90be54c021970809e8",
+      "imports": [
+        "Feedback.PaperGate",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "Mathlib.Analysis.Calculus.Deriv.Inv"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailProduct": {
+      "origin": "formalization/Feedback/TailProduct.lean",
+      "sha256": "b80d828d60eabc13258efbf6fcac513d96a1caaa0133b9a10b838ad158b7d3cc",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailSingleCross": {
+      "origin": "formalization/Feedback/TailSingleCross.lean",
+      "sha256": "bebe8f7256c3a8147c8984fe8208657c5b80d903885302e73120dfba054247b9",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "Mathlib.Topology.Order.IntermediateValue"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Tail": {
+      "origin": "formalization/Feedback/Tail.lean",
+      "sha256": "f875008cdc5e7c0dbf3d3934b41ecb52cde25136f6d759fdc427fb6c62150176",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailPrefix": {
+      "origin": "formalization/Feedback/TailPrefix.lean",
+      "sha256": "fdc65ed6ffec00971d336a104963c668506dfa196538da2ce225e591590f45ee",
+      "imports": [
+        "Feedback.Failure"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailFunctional": {
+      "origin": "formalization/Feedback/TailFunctional.lean",
+      "sha256": "5d4d08279a3090da9411d5e45f29c3001950ebb304a179f5188e8d13eceebc61",
+      "imports": [
+        "Feedback.Tail",
+        "Feedback.TailIntegrals",
+        "Feedback.TailPrefix"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback35.TailRangeCore": {
+      "origin": "staged",
+      "sha256": "3da888c93296637ee918fe9f0a658dcce6c0badfe9dee5496f09a35330849691",
+      "imports": [
+        "Feedback.TailFunctional"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback35/TailRangeCore.lean"
+      ]
+    },
+    "Feedback.TailCurvature": {
+      "origin": "staged",
+      "sha256": "8fc6879bdbe1402b490c4512e457cd1009cce8197183b7bceda9e89abb4eb59b",
+      "imports": [
+        "Feedback35.TailRangeCore",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.Convex.Integral",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/TailCurvature.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/TailCurvature.lean",
+        "sha256": "d6fdb2168cafd39020ec7a0e88dad6486d579c565940e1be8ca751ed90bac8dd"
+      }
+    },
+    "Feedback.TailCoordinates": {
+      "origin": "formalization/Feedback/TailCoordinates.lean",
+      "sha256": "2d14be0e5b6edacbf7ac1414e11e17ddc4da25cda0cd895485c7ad67ed03205d",
+      "imports": [
+        "Feedback.PaperGate",
+        "Feedback.TailChangeVar",
+        "Feedback.TailProduct",
+        "Feedback.TailSingleCross",
+        "Feedback.TailCurvature"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalProfileCoeffs": {
+      "origin": "formalization/Feedback/PhysicalProfileCoeffs.lean",
+      "sha256": "fd940bfaac5902771256bfac05a8fe5d860b572e011ea74cc99967e757b624f2",
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Feedback.HeadPanels",
+        "Feedback.TailCoordinates"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadSupportSaving": {
+      "origin": "formalization/Feedback/HeadSupportSaving.lean",
+      "sha256": "617b9988e20703fbbc4cbcbb297a65f5f5b6bbf03dee7013199980cbe191c99d",
+      "imports": [
+        "Feedback.HeadPanels"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailFiniteProfile": {
+      "origin": "formalization/Feedback/TailFiniteProfile.lean",
+      "sha256": "76282aa6af0d931e6b76a6dce62a5aa4760e0d1ddd2d6b22a9e92b022332c9c9",
+      "imports": [
+        "Feedback.TailCoordinates",
+        "Feedback.ScaleIntegrals",
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalSupportSplit": {
+      "origin": "formalization/Feedback/PhysicalSupportSplit.lean",
+      "sha256": "c2bb06c942d4e9908aefc3552587f13a242f13aa623ab95079d2bffa39907cee",
+      "imports": [
+        "Feedback.PhysicalProfileCoeffs",
+        "Feedback.HeadSupportSaving",
+        "Feedback.TailFiniteProfile"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadEnvelope": {
+      "origin": "formalization/Feedback/HeadEnvelope.lean",
+      "sha256": "9c164a014f62c40a3a6c7c016042c52a7a99708a0aa9e7eeb41a3e26d4197629",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+        "Mathlib.Algebra.QuadraticDiscriminant",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadSupportFTC": {
+      "origin": "formalization/Feedback/HeadSupportFTC.lean",
+      "sha256": "60b5c31d6e59dbc14e2895808a2749a28e4141cd50977a638ba9d01883ff7af0",
+      "imports": [
+        "Feedback.HeadPrimitive",
+        "Feedback.Support",
+        "Feedback.HeadEnvelope",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadCentering": {
+      "origin": "formalization/Feedback/HeadCentering.lean",
+      "sha256": "ad6305b30d5032610001922b2b797f2c147cf958ae17d4208e4f3ab45260325e",
+      "imports": [
+        "Feedback.HeadEnvelope",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadWeight": {
+      "origin": "formalization/Feedback/HeadWeight.lean",
+      "sha256": "77d6b825534178fa6369d3c85e4dac93e4dca9a5553c4cac2b5a6706a711cad9",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadReduction": {
+      "origin": "formalization/Feedback/HeadReduction.lean",
+      "sha256": "817e97f1c8981dbf43ae0a2c089f70c3e60420c9c3ec468a3fec86b76ffc0d34",
+      "imports": [
+        "Feedback.HeadEnvelope",
+        "Feedback.HeadWeight",
+        "Feedback.HeadPrefix"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadTrapezoid": {
+      "origin": "formalization/Feedback/HeadTrapezoid.lean",
+      "sha256": "6ebd98df2d00dbbdbbe8b2d730a6c00aba0c1e6e71c7605855bac2d2f9c41d75",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadFunctional": {
+      "origin": "formalization/Feedback/HeadFunctional.lean",
+      "sha256": "c638796383c45182dd8673c9072ea13db60bc0e6db22e1d2075eb3958d14468d",
+      "imports": [
+        "Feedback.HeadSupportFTC",
+        "Feedback.HeadCentering",
+        "Feedback.HeadReduction",
+        "Feedback.HeadTrapezoid"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.Objective": {
+      "origin": "staged",
+      "sha256": "388f4c9fd89f821ba39a57f5ac98f5f084c1df32ca0270a728ebcb75a3fd7680",
+      "imports": [
+        "Feedback.ErrorLedger",
+        "Feedback35.TailRangeCore",
+        "Mathlib.Data.Finset.Lattice.Fold"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/Cube/Objective.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/Cube/Objective.lean",
+        "sha256": "08d52cf683cec1cf2c456511d6339d7d2446050637bcddfa59911a30f66e3644"
+      }
+    },
+    "Feedback.HeadBudget": {
+      "origin": "formalization/Feedback/HeadBudget.lean",
+      "sha256": "8d0cecd6b71e54397f71528cade9ff35e83825dfb216cec0f793c6a5dad3f1db",
+      "imports": [
+        "Feedback.HeadWeight",
+        "Feedback.HeadTrapezoid",
+        "Feedback.Cube.Objective"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PointwiseAlgebra": {
+      "origin": "formalization/Feedback/PointwiseAlgebra.lean",
+      "sha256": "2c4053c0ee167907486307b05ff6e1c24bf6209d38b27c02fa28c98c52b899a0",
+      "imports": [
+        "Feedback.HeadBudget",
+        "Feedback.HeadEnvelope",
+        "Feedback.Cube.Objective"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.TailBudget": {
+      "origin": "staged",
+      "sha256": "ca4b5088ecb293fd8ebd2660314fafda7b265eeaba591e74aa0b0a24e36ee90c",
+      "imports": [
+        "Feedback.TailCurvature",
+        "Feedback.Cube.Objective"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/TailBudget.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/TailBudget.lean",
+        "sha256": "5e1bb4494e97a5f83cf87f9ff66c0c47c98095df46f02cddf3d2152f562c5a78"
+      }
+    },
+    "Feedback.HeadPanelSaving": {
+      "origin": "formalization/Feedback/HeadPanelSaving.lean",
+      "sha256": "c8d78833fa518d2500bb99db4f758f7c0456250d60eb656f0b9329297d92a5ae",
+      "imports": [
+        "Feedback.HeadPanels"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadPartition": {
+      "origin": "formalization/Feedback/HeadPartition.lean",
+      "sha256": "58a635383d2b2f8ccc9af18d4002a11a34151056c4ecad023706b8873d7241f9",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+        "Mathlib.Topology.Order.IntermediateValue",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.HeadPanelIntegrals": {
+      "origin": "formalization/Feedback/HeadPanelIntegrals.lean",
+      "sha256": "c2cd3fdd78402637fae77d05e678b758e1f411bf8e2d38d9a24be1240a3ec9aa",
+      "imports": [
+        "Feedback.HeadPanelSaving",
+        "Feedback.HeadPartition"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.HeadGainBridge": {
+      "origin": "formalization/Feedback/Cube/HeadGainBridge.lean",
+      "sha256": "12645c2e5f15685098243710d7c1a842ddc72819cc6827156bf3ccae2237678f",
+      "imports": [
+        "Feedback.Cube.Objective",
+        "Feedback.HeadPanelIntegrals",
+        "Feedback.HeadEnvelope"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Pointwise": {
+      "origin": "staged",
+      "sha256": "6587a9923ad49e54aca109d92878523184503b12452a93d2fd1b2e6840bc8460",
+      "imports": [
+        "Feedback.HeadFunctional",
+        "Feedback.HeadBudget",
+        "Feedback.PointwiseAlgebra",
+        "Feedback.TailFiniteProfile",
+        "Feedback.TailBudget",
+        "Feedback.Cube.HeadGainBridge"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback/Pointwise.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/Pointwise.lean",
+        "sha256": "f0b10cc0c22e6edb8158deb4e805097c9f9360c81cb3e6da2cac53d9c34bfaae"
+      }
+    },
+    "Feedback.PotentialCubeNames": {
+      "origin": "staged",
+      "sha256": "c72811a0588fc62e8b5327cce5f11dbe54550b69ea6b0fd8e8225a1a857b6ff2",
+      "imports": [
+        "Feedback.Cube.Objective",
+        "Feedback.BaselineLambda",
+        "Feedback.PotentialFunctions"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/PotentialCubeNames.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PotentialCubeNames.lean",
+        "sha256": "253242f4000490533415f64c56225cd87cb3e199b5e3225f6df9ca0791798ea9"
+      }
+    },
+    "Feedback.PaperMomentCells": {
+      "origin": "formalization/Feedback/PaperMomentCells.lean",
+      "sha256": "ea484da0eb5e0a34b5143d803a54b5baf01c883b1803463b7a94c7f8e1ed1f8b",
+      "imports": [
+        "Feedback.PaperMoments",
+        "Feedback.ScaleIntegrals",
+        "Feedback.PotentialBuffer"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialScaleIdentities": {
+      "origin": "formalization/Feedback/PotentialScaleIdentities.lean",
+      "sha256": "b251ea6e1e451bfb82662603abab9ee420be8d4ccb86aa2aab9c4c2b4a401766",
+      "imports": [
+        "Feedback.ScaleIntegrals",
+        "Feedback.PotentialAverages"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperMomentProfile": {
+      "origin": "formalization/Feedback/PaperMomentProfile.lean",
+      "sha256": "cf5efe567ea467081184a69350cfbf0c08fe6f814de4d7a58426cda0eca18ac2",
+      "imports": [
+        "Feedback.PaperMomentCells",
+        "Feedback.PotentialAverages",
+        "Feedback.PotentialScaleIdentities"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PotentialProfilePoint": {
+      "origin": "staged",
+      "sha256": "5fcca87f447f825e0df041cf248f8771119a1cde49c4187e6a221f5117d8fadc",
+      "imports": [
+        "Feedback.PhysicalSupportSplit",
+        "Feedback.Pointwise",
+        "Feedback.PotentialCubeNames",
+        "Feedback.PaperMomentProfile",
+        "Feedback.PhysicalShared"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback/PotentialProfilePoint.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/PotentialProfilePoint.lean",
+        "sha256": "434e30a81b2eb43cca1da625ce633fc95b0198bf407582b630afee3e557c98d8"
+      }
+    },
+    "Feedback.CorrectedRunPoint": {
+      "origin": "staged",
+      "sha256": "a50386e7efca493b02e7fcb477e9e5202ccc5f23afdd5377ff6e4b06a2274dad",
+      "imports": [
+        "Feedback.CorrectedRunValue",
+        "Feedback.PotentialProfilePoint",
+        "Feedback.PotentialScaleIdentities"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback/CorrectedRunPoint.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/CorrectedRunPoint.lean",
+        "sha256": "2e6cb6205a956b0ef8cb83c3608ea79ec6fda8424dc9b7696c69714a4959da64"
+      }
+    },
+    "Feedback.RawIntegral": {
+      "origin": "formalization/Feedback/RawIntegral.lean",
+      "sha256": "312b6fd9ca0f126d772aac34f90a8aafdf92ff32315c880c764cc71ed0ac0eb2",
+      "imports": [
+        "Feedback.Failure",
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawVolterra": {
+      "origin": "formalization/Feedback/RawVolterra.lean",
+      "sha256": "0d57bdbf08a93c58f10f9113f498880bd4cd66d8eee61a3cfcc0676c9b6e30be",
+      "imports": [
+        "Feedback.Realized",
+        "Feedback.FutureColumn",
+        "Feedback.SourceMass",
+        "Feedback.RawSignal",
+        "Feedback.RawIntegral"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawPaper": {
+      "origin": "formalization/Feedback/RawPaper.lean",
+      "sha256": "447091fa7e892ea989b6dc8d9d588bb06d9c5905acfd7ac58818686f80da20ad",
+      "imports": [
+        "Feedback.RawVolterra",
+        "Feedback.PaperMoments",
+        "Feedback.PaperGateMass"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawFubini": {
+      "origin": "formalization/Feedback/RawFubini.lean",
+      "sha256": "25a087d9b44bf2e9d1f990754279ae479ac86bc7a4ceca0b2fdceb71015a7352",
+      "imports": [
+        "Feedback.Kernel"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawConvolutionBridge": {
+      "origin": "formalization/Feedback/RawConvolutionBridge.lean",
+      "sha256": "79e99f45894f3aec9b1ee27f7c30a2beed752ac3a228f5a82d0921919c7d24dc",
+      "imports": [
+        "Feedback.RawSignal"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingPair": {
+      "origin": "formalization/Feedback/DecouplingPair.lean",
+      "sha256": "6b681ad5d4a65867548e8d2f60fec5fc0f8d23b87273a53d2f40976e0ec0a449",
+      "imports": [
+        "Feedback.Kernel"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingRow": {
+      "origin": "formalization/Feedback/DecouplingRow.lean",
+      "sha256": "fe1fac656edef88461afbc51cb8242ca971a54892fc2f3640eb3b63dfaf1f7dd",
+      "imports": [
+        "Feedback.Kernel",
+        "Feedback.DecouplingPair"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingColumn": {
+      "origin": "formalization/Feedback/DecouplingColumn.lean",
+      "sha256": "82f472af7c5b2285d01504ac926514b55686117354c9ad113740ad219541095a",
+      "imports": [
+        "Feedback.SourceMass"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingColumnSum": {
+      "origin": "formalization/Feedback/DecouplingColumnSum.lean",
+      "sha256": "7c4f708e1922071180b895f45b55a58aa8b88943e51eb0cbe626e5ad8c45d60a",
+      "imports": [
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawBankNesting": {
+      "origin": "formalization/Feedback/RawBankNesting.lean",
+      "sha256": "3cd3d5b7e45cb7561f49131eb5825611bfaa2ec6248dbe666cb6a2ed29cd5577",
+      "imports": [
+        "Feedback.RawFubini",
+        "Feedback.RawVolterra",
+        "Feedback.RawConvolutionBridge",
+        "Feedback.DecouplingRow",
+        "Feedback.DecouplingColumn",
+        "Feedback.DecouplingColumnSum"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Decoupling": {
+      "origin": "formalization/Feedback/Decoupling.lean",
+      "sha256": "261c4ed552236b45c4c4b2ac880d861a500ab30f75d668cee514a53526d288f8",
+      "imports": [
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGate",
+        "Feedback.ScaleCoefficients",
+        "Feedback.DecouplingPair"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingGate": {
+      "origin": "formalization/Feedback/DecouplingGate.lean",
+      "sha256": "ff1d1a241cfe4594676fc2232edbbdbd22e250395f52e59c51cf8f5c5738761f",
+      "imports": [
+        "Feedback.PaperGate",
+        "Feedback.ScaleCoefficients",
+        "Feedback.Kernel",
+        "Mathlib.Analysis.Calculus.Deriv.Inv"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingRowPhysical": {
+      "origin": "formalization/Feedback/DecouplingRowPhysical.lean",
+      "sha256": "455eeff916739307c262cfe29ab450d9fd9b584707f0d52438a24541cafe4e95",
+      "imports": [
+        "Feedback.Decoupling",
+        "Feedback.DecouplingRow",
+        "Feedback.DecouplingGate"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingColumnTail": {
+      "origin": "formalization/Feedback/DecouplingColumnTail.lean",
+      "sha256": "82b073a54668627c8e36163ba6bd6cb8680dc9b67f47c431b2e4652fbfeeba0d",
+      "imports": [
+        "Feedback.PaperMomentFilter"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingColumnE2": {
+      "origin": "formalization/Feedback/DecouplingColumnE2.lean",
+      "sha256": "3d8155629a1e6da691989c172ade281dc8ef801fa83a7bee8ee0238988ae01a2",
+      "imports": [
+        "Feedback.DecouplingColumn",
+        "Feedback.DecouplingColumnSum",
+        "Feedback.DecouplingColumnTail",
+        "Feedback.PaperGate"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawObservedKernels": {
+      "origin": "formalization/Feedback/RawObservedKernels.lean",
+      "sha256": "046a00f6cf2998c8c549cf157737ffd75780016d4eb0bf54883f66edc48c8117",
+      "imports": [
+        "Feedback.RawBankNesting",
+        "Feedback.PaperMoments",
+        "Feedback.DecouplingRowPhysical",
+        "Feedback.DecouplingColumnE2"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawWindow": {
+      "origin": "formalization/Feedback/RawWindow.lean",
+      "sha256": "172e1b0243f7f47c324d91aed28b5f6e407de594c64ddf9a40000dd1fae7d667",
+      "imports": [
+        "Feedback.RawFubini",
+        "Feedback.Failure"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawRegular": {
+      "origin": "formalization/Feedback/RawRegular.lean",
+      "sha256": "e6c87f183f9f4fe6088e0749da1ea78ac155837c7fff46cf246b753c37486dd6",
+      "imports": [
+        "Feedback.RawConvolutionBridge",
+        "Feedback.RawWindow"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawProjection": {
+      "origin": "formalization/Feedback/RawProjection.lean",
+      "sha256": "02e74f41384415a18e7b7162632e399cb7454f619cd784cbfc725118eb3c17d4",
+      "imports": [
+        "Feedback.RawVolterra",
+        "Feedback.RawRegular"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawPayoffs": {
+      "origin": "formalization/Feedback/RawPayoffs.lean",
+      "sha256": "37d98db2a47e20c2e814d4147dd149366d5a11f416c03878964825c54b7e46d0",
+      "imports": [
+        "Feedback.RawVolterra",
+        "Feedback.RawConvolutionBridge"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawAnchorCancel": {
+      "origin": "formalization/Feedback/RawAnchorCancel.lean",
+      "sha256": "9e493774c9651996168b6ef2016205faf30740c227eee765dc4128c98613bb63",
+      "imports": [
+        "Feedback.PaperMoments",
+        "Feedback.RawConvolutionBridge",
+        "Feedback.PaperGateMass"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawMaxTransfer": {
+      "origin": "formalization/Feedback/RawMaxTransfer.lean",
+      "sha256": "df9fa8fcefd9378b4ef9a2474461581c43d478b804c35604e7366a98046175cf",
+      "imports": [
+        "Feedback.Failure",
+        "Feedback.Kernel"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawSourceSwap": {
+      "origin": "formalization/Feedback/RawSourceSwap.lean",
+      "sha256": "f0e732bab5ba1aadc2ae6e9c29ce3e6afbec1162e28358320764f24a38d872fd",
+      "imports": [
+        "Feedback.RawFubini",
+        "Feedback.SourceMass",
+        "Feedback.Failure"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawMaxPaper": {
+      "origin": "formalization/Feedback/RawMaxPaper.lean",
+      "sha256": "c035c01b7c7cd6ebfae0b31be71edb78cf39113da6a81344e4e77243c1f22533",
+      "imports": [
+        "Feedback.RawMaxTransfer",
+        "Feedback.PaperMoments",
+        "Feedback.PhysicalTracking",
+        "Feedback.RawSignal",
+        "Feedback.RawSourceSwap"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawFixed": {
+      "origin": "formalization/Feedback/RawFixed.lean",
+      "sha256": "bd039ba85495d90bcb3e90a2e7582b257665478520d4c06365e4bba4d44a8b13",
+      "imports": [
+        "Feedback.RawProjection",
+        "Feedback.RawPayoffs",
+        "Feedback.RawAnchorCancel",
+        "Feedback.RawMaxPaper"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawTimeRegular": {
+      "origin": "formalization/Feedback/RawTimeRegular.lean",
+      "sha256": "b64bd04ee0ba4e02c1eb7aefe3380ac61c1898c658849df7d14c11e20bc2be5e",
+      "imports": [
+        "Feedback.RawFixed"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.ObservedRawScore": {
+      "origin": "formalization/Feedback/ObservedRawScore.lean",
+      "sha256": "5f9ad51da4e8315aa1aaf3a65f5b458d30531b4968baca1918f689ae91c78e15",
+      "imports": [
+        "Feedback.DecouplingRowPhysical",
+        "Feedback.DecouplingColumnE2",
+        "Feedback.RawConvolutionBridge"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawMeanLinear": {
+      "origin": "formalization/Feedback/RawMeanLinear.lean",
+      "sha256": "c361d8db94c4f2fee914e7f9626b6323e851cc725bee0310967e3e64f59c9f52",
+      "imports": [
+        "Feedback.RawWindow"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperLowerProject": {
+      "origin": "formalization/Feedback/PaperLowerProject.lean",
+      "sha256": "b7c6b9682fec6fcb96b62d16a6fedb7b31176a705730deac6381a8f9fef49f0c",
+      "imports": [
+        "Feedback.PaperMoments"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperMomentLower": {
+      "origin": "formalization/Feedback/PaperMomentLower.lean",
+      "sha256": "2681ee44a6108296595ff6c22b93a58b0a2155af6a435f1d4350f4ac9c602772",
+      "imports": [
+        "Feedback.PaperMoments"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PaperMomentLowerSum": {
+      "origin": "formalization/Feedback/PaperMomentLowerSum.lean",
+      "sha256": "26132b316a420af5303fe0842febc620d10e0b842445809a2af0c74ca8508bab",
+      "imports": [
+        "Feedback.PaperLowerProject",
+        "Feedback.PaperMomentLower"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawPreprocess": {
+      "origin": "formalization/Feedback/RawPreprocess.lean",
+      "sha256": "3dfa2a1ef5b512d9236efadf8d6bf49512a3d6cdfb01b2a1ec72c0d1406e2b21",
+      "imports": [
+        "Feedback.RawPaper",
+        "Feedback.RawObservedKernels",
+        "Feedback.RawTimeRegular",
+        "Feedback.ObservedRawScore",
+        "Feedback.RawMeanLinear",
+        "Feedback.PaperMomentLowerSum"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.FailedRunMean": {
+      "origin": "formalization/Feedback/FailedRunMean.lean",
+      "sha256": "80ce681e97bfb2a36c47a6230f901450907bcb82b01016f5a6f98c70ca4eaf8d",
+      "imports": [
+        "Feedback.RawPreprocess"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalFubini": {
+      "origin": "formalization/Feedback/PhysicalFubini.lean",
+      "sha256": "e133142553e8ce7f7572343b6ad248a9b8b86a8b0a7e69838be52c5c5111d7a2",
+      "imports": [
+        "Feedback.PhysicalCoefficients",
+        "Feedback.TimeSupport",
+        "Feedback.RawFubini"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalSharedBank": {
+      "origin": "formalization/Feedback/PhysicalSharedBank.lean",
+      "sha256": "b4f0b7fbbb8f4ccc9992a63ca2f5745c7c2c78c93e4fe9708b697baed6dd5d77",
+      "imports": [
+        "Feedback.PhysicalShared",
+        "Feedback.PhysicalFubini"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingColumnFubini": {
+      "origin": "formalization/Feedback/DecouplingColumnFubini.lean",
+      "sha256": "c38efc860acca3c3b644bce6a5fdaecdbb4b5d6ae5e9118fa2e1c871d3750497",
+      "imports": [
+        "Feedback.RawFubini"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingShift": {
+      "origin": "formalization/Feedback/DecouplingShift.lean",
+      "sha256": "896211ddf62d2ae0e26649ff079174cf9594b5fde76f8a162fa80ad1510c84e3",
+      "imports": [
+        "Feedback.DecouplingColumnSum",
+        "Feedback.PaperMomentFilter",
+        "Feedback.PaperGate"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingColumnE3": {
+      "origin": "formalization/Feedback/DecouplingColumnE3.lean",
+      "sha256": "a988c8fc5017f9ed75b468c7804f6928075ed2b83401e4fb4e7536ac843efe53",
+      "imports": [
+        "Feedback.DecouplingColumnE2",
+        "Feedback.DecouplingColumnFubini",
+        "Feedback.DecouplingShift",
+        "Feedback.PhysicalTracking"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingGame": {
+      "origin": "formalization/Feedback/DecouplingGame.lean",
+      "sha256": "9c16cc12193e143fdc7f3bc50a00dd6fe7ef7f411e053e80e732b009a2e3bce5",
+      "imports": [
+        "Feedback.DecouplingRowPhysical",
+        "Feedback.DecouplingColumnE3",
+        "Feedback.RawConvolutionBridge",
+        "Feedback.PhysicalCoefficients"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.PhysicalSharedObservation": {
+      "origin": "formalization/Feedback/PhysicalSharedObservation.lean",
+      "sha256": "c523817d4bd98324957d930aadaf232e27933ce235ed2a510c833cb60f3599c3",
+      "imports": [
+        "Feedback.PhysicalSharedBank",
+        "Feedback.DecouplingGame"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawRowRegularity": {
+      "origin": "formalization/Feedback/RawRowRegularity.lean",
+      "sha256": "64537e90068e5e203c6f3952f0302face7fb2380ad9cceddadd31144db65414e",
+      "imports": [
+        "Feedback.DecouplingRowPhysical"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.RawColumnRegularity": {
+      "origin": "formalization/Feedback/RawColumnRegularity.lean",
+      "sha256": "3d03030277b453ce777a1ab98a0f8a8099861af2a1ca1542da1cb5bab84d290b",
+      "imports": [
+        "Feedback.DecouplingColumnE2"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.SignedTriangle": {
+      "origin": "formalization/Feedback/SignedTriangle.lean",
+      "sha256": "08ce2b2c1a479cd7e9e87018618975e055f5cb66647477738f9ba723f77dc089",
+      "imports": [
+        "Feedback.RawWindow"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.DecouplingSigned": {
+      "origin": "formalization/Feedback/DecouplingSigned.lean",
+      "sha256": "0ba61de36a87a8b3a4ae04a1d02c30522912c775eb92ccff0c099ca6a06c95b9",
+      "imports": [
+        "Feedback.ObservedRawScore",
+        "Feedback.PhysicalSharedObservation",
+        "Feedback.RawRowRegularity",
+        "Feedback.RawColumnRegularity",
+        "Feedback.SignedTriangle"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.LongLedger": {
+      "origin": "staged",
+      "sha256": "200298513667a7ab491999a20d85d72f92dca0a754ffcaa0bbddc74cab82be6a",
+      "imports": [
+        "Feedback.ErrorLedger",
+        "Feedback.Clip"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback/LongLedger.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/LongLedger.lean",
+        "sha256": "e61aae67e2cddcbe9868413cf0ce51619bbf55056ddd92e9846d02f00d3c23e8"
+      }
+    },
+    "Feedback35.PhysicalRun": {
+      "origin": "staged",
+      "sha256": "bffc939d7a003ed5b61ae118ae1843c3b25c81522c3de01a58224c2b8e1f58b6",
+      "imports": [
+        "Feedback35.GameBridge",
+        "Feedback35.RestrictedTimeMean",
+        "Feedback.CorrectedRunPoint",
+        "Feedback.FailedRunMean",
+        "Feedback.DecouplingSigned",
+        "Feedback.PhysicalSharedObservation",
+        "Feedback.LongLedger"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback35/PhysicalRun.lean"
+      ]
+    },
+    "Feedback35.Cube.Objective": {
+      "origin": "staged",
+      "sha256": "8a485bba753a4d73d30692b7297edb1bb928cb5b285f9bfdd44592c3b4211cd9",
+      "imports": [
+        "Mathlib.Data.Finset.Lattice.Fold",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/integrated/src/Feedback35/Cube/Objective.lean",
+        "numeric/Feedback35/Cube/Objective.lean"
+      ]
+    },
+    "Feedback35.ObjectiveAgreement": {
+      "origin": "staged",
+      "sha256": "1eac9db0c938440d0037cd92b6e38a0f122eeccb8f2392128e3bd299fe95d20a",
+      "imports": [
+        "Feedback.Cube.Objective",
+        "Feedback35.Cube.Objective"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/game/Feedback35/ObjectiveAgreement.lean"
+      ]
+    },
+    "Feedback35.EarlyCore": {
+      "origin": "staged",
+      "sha256": "d7d19f53b94faf47d41d46caae5285d727d8ef7fbf97e052c64fa181c5d1d78e",
+      "imports": [
+        "Feedback35.Cube.Objective"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/early/Feedback35/EarlyCore.lean"
+      ]
+    },
+    "Feedback35.EarlyTail": {
+      "origin": "staged",
+      "sha256": "73e3f013a1a10452fa73be94ad2afe6f261bc56566c3090b61cd2db8fae45655",
+      "imports": [
+        "Feedback35.Cube.Objective"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/early/Feedback35/EarlyTail.lean"
+      ]
+    },
+    "Feedback35.EarlyMultipliers": {
+      "origin": "staged",
+      "sha256": "d8c3d2976592e5e3ed6bf72c78143d374d56ff05bc6f880bead1f0fcd8aa96b3",
+      "imports": [
+        "Feedback35.Cube.Objective"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/early/Feedback35/EarlyMultipliers.lean"
+      ]
+    },
+    "Feedback35.EarlyCap": {
+      "origin": "staged",
+      "sha256": "043d8aad34ec5b64c8b04a458c0d13f2ef7ff3eab1784a33ea68643953593d99",
+      "imports": [
+        "Feedback35.EarlyCore",
+        "Feedback35.EarlyTail",
+        "Feedback35.EarlyMultipliers",
+        "Feedback.Cube.Cover"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/early/Feedback35/EarlyCap.lean"
+      ]
+    },
+    "OccTraceLocal": {
+      "origin": "staged",
+      "sha256": "b687de9000714bdbe46876f87f6684aa39a75af8f199f38b026386d454304d72",
+      "imports": [
+        "Feedback.AlgorithmRun"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceLocal.lean"
+      ]
+    },
+    "OccTraceBackward": {
+      "origin": "staged",
+      "sha256": "d84717b5a8062358eaf35e3f58a75c3e323bc28d5644dfdb5fd63da168e2b4fc",
+      "imports": [
+        "OccTraceLocal"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceBackward.lean"
+      ]
+    },
+    "OccKernel": {
+      "origin": "staged",
+      "sha256": "7134fa58f07cdce1f64f3d3f9194058b3d0069b42b3db7d07eced1b5dd5827cf",
+      "imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernel.lean"
+      ]
+    },
+    "OccKernelDef": {
+      "origin": "staged",
+      "sha256": "8ca94690d3c601191b75963d5c86c55066efea3c03fe234eddf70312cd8d3f30",
+      "imports": [
+        "OccKernel",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelDef.lean"
+      ]
+    },
+    "OccDensityWeights": {
+      "origin": "staged",
+      "sha256": "d30d238b89d4fc29e54ebcc77490c25d487a73913c786bffd4590bd3d5ca2f9b",
+      "imports": [
+        "Feedback.PotentialBuffer"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccDensityWeights.lean"
+      ]
+    },
+    "OccKernelPhysical": {
+      "origin": "staged",
+      "sha256": "f3c51a362dd70daef08366485a884998861d12c10a03d1e626f83f34f0d7f5c1",
+      "imports": [
+        "OccKernelDef",
+        "OccDensityWeights"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelPhysical.lean"
+      ]
+    },
+    "OccDiscreteModel": {
+      "origin": "staged",
+      "sha256": "a9c60aec5f6a0920147df949552abd7631b932fcf7b4f185a5cd44dee67db31d",
+      "imports": [
+        "Feedback35.GameBridge",
+        "Feedback35.SlowWarmup",
+        "OccTraceBackward",
+        "OccKernelPhysical"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccDiscreteModel.lean"
+      ]
+    },
+    "OccFrozen": {
+      "origin": "staged",
+      "sha256": "d970ca34945ef616cf62b8c4494c64fe5bbb1e3e69a9115cec7f0062c7d945f2",
+      "imports": [
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFrozen.lean"
+      ]
+    },
+    "OccPrimaryAverage": {
+      "origin": "staged",
+      "sha256": "a9dcac371ba990d6c448cc44881fb529dd57304050bdfc8448a4e1d2f4961eab",
+      "imports": [
+        "OccFrozen"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccPrimaryAverage.lean"
+      ]
+    },
+    "OccActualPrimary": {
+      "origin": "staged",
+      "sha256": "745f0d89256b8089cceb37c327528491146ea76321b46dc90efc06fa7dc2f165",
+      "imports": [
+        "OccPrimaryAverage",
+        "OccTraceBackward",
+        "OccKernel"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccActualPrimary.lean"
+      ]
+    },
+    "OccBoundaryGeom": {
+      "origin": "staged",
+      "sha256": "3955e7b0b6704f86fbd2dba073a8367cce5992f5f784f470fa6ea86e512b666d",
+      "imports": [
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccBoundaryGeom.lean"
+      ]
+    },
+    "OccBoundaryMass": {
+      "origin": "staged",
+      "sha256": "e18f8e3c1d1a608c04bef334122ff5ecf2ffc864c40f32a89597bf46267ff9ef",
+      "imports": [
+        "OccDensityWeights",
+        "Feedback35.SlowWarmup"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccBoundaryMass.lean"
+      ]
+    },
+    "OccBoundaryTail": {
+      "origin": "staged",
+      "sha256": "a26701b38384a55f1a880513fc3bb26c9a92734044cb8d6a49588c24e4e36636",
+      "imports": [
+        "OccBoundaryGeom",
+        "OccBoundaryMass",
+        "OccKernelPhysical"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccBoundaryTail.lean"
+      ]
+    },
+    "OccExpectBase": {
+      "origin": "staged",
+      "sha256": "6776997f26bff3f439ac71ab1ffb543fe62c1f2b18589989641be08344dc5e44",
+      "imports": [
+        "OccFrozen",
+        "OccKernel"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccExpectBase.lean"
+      ]
+    },
+    "OccExpect": {
+      "origin": "staged",
+      "sha256": "4deba5d9525f16a266bb6d88ac42eabc13e7f97b11439eadb91ff745137a54a4",
+      "imports": [
+        "OccExpectBase",
+        "OccKernelPhysical"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccExpect.lean"
+      ]
+    },
+    "OccKernelFiniteMix": {
+      "origin": "staged",
+      "sha256": "059ae47bdbbcefac5612ddc1b1d9a93b40a8ab6cf7283bddc91f3b6f31f4be1d",
+      "imports": [
+        "OccExpect"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelFiniteMix.lean"
+      ]
+    },
+    "OccKernelShift": {
+      "origin": "staged",
+      "sha256": "a46bb2a21934b2f37d42239d640580670a8610341e04d15a6033fe35f79605ce",
+      "imports": [
+        "OccKernelDef",
+        "OccExpectBase"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelShift.lean"
+      ]
+    },
+    "OccKernelComm": {
+      "origin": "staged",
+      "sha256": "f0a8702d812b977774da2fdc33aaeef30fbd04c1ff47d1a04935175737c31837",
+      "imports": [
+        "OccKernelDef",
+        "Mathlib.Analysis.Normed.Ring.InfiniteSum"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelComm.lean"
+      ]
+    },
+    "OccKernelMoment": {
+      "origin": "staged",
+      "sha256": "00e4f0bd854a3aea28a960a96fcad669d7dff7c61e686812b65642e1f6108794",
+      "imports": [
+        "OccKernelDef",
+        "Mathlib.Analysis.SpecificLimits.Normed"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelMoment.lean"
+      ]
+    },
+    "OccKernelGeom": {
+      "origin": "staged",
+      "sha256": "13941ed8dd91bb2f477d362312f902e91a11e5ee9055d73543886aa692b37798",
+      "imports": [
+        "OccKernelShift",
+        "OccKernelComm",
+        "OccKernelMoment"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelGeom.lean"
+      ]
+    },
+    "OccKernelRate": {
+      "origin": "staged",
+      "sha256": "25d83afcc9c6aa9cb06aff9f2e109cb9c0d5424fda0a16c59d9c43788997681f",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Ring.GeomSum",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelRate.lean"
+      ]
+    },
+    "OccKernelRank": {
+      "origin": "staged",
+      "sha256": "cdd9a450a15c7ed71bd14192a1f3a0cb97c4926066c219f9f7303bebd599db81",
+      "imports": [
+        "OccKernel",
+        "OccDensityWeights"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelRank.lean"
+      ]
+    },
+    "OccKernelApply": {
+      "origin": "staged",
+      "sha256": "16d61ea0893652359c4510271bf4f1690dd1086aec7476ac738615565d1975d6",
+      "imports": [
+        "OccKernelPhysical",
+        "OccKernelFiniteMix",
+        "OccKernelGeom",
+        "OccKernelRate",
+        "OccKernelRank"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelApply.lean"
+      ]
+    },
+    "OccBoundary": {
+      "origin": "staged",
+      "sha256": "9d59600d401d0de9ea8e8f352cf47bb7cf7a1296ead79184cae6f75d76e0f94d",
+      "imports": [
+        "OccBoundaryTail",
+        "OccKernelApply"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccBoundary.lean"
+      ]
+    },
+    "OccCenterDeficit": {
+      "origin": "staged",
+      "sha256": "ad7e0196877c3eec03c0bf824f518ffbc0cf2e045533091c0afbedb4fba8d10a",
+      "imports": [
+        "OccFrozen",
+        "OccKernel"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccCenterDeficit.lean"
+      ]
+    },
+    "OccCenterGame": {
+      "origin": "staged",
+      "sha256": "12d2ccd88145a48b8c93c22a797982685a46f6dbcebca2c1d7ac2a7504a4614e",
+      "imports": [
+        "OccCenterDeficit",
+        "OccTraceBackward"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccCenterGame.lean"
+      ]
+    },
+    "OccDensityAnchor": {
+      "origin": "staged",
+      "sha256": "c8efe1206c874e672b509e92c656f00f2193ba4eef9a2358bc37d65dd97241f9",
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Pow",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccDensityAnchor.lean"
+      ]
+    },
+    "OccDensityMax": {
+      "origin": "staged",
+      "sha256": "d4b68ed2eebf12099b3d81884277d7527e1ca5cc8402b04e29711e207d783522",
+      "imports": [
+        "OccKernel"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccDensityMax.lean"
+      ]
+    },
+    "OccLedger": {
+      "origin": "staged",
+      "sha256": "005532e3bd0485bd54f2597f6c7fddcd91365d5bfcd0e0ec4dff9485dd43e285",
+      "imports": [
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccLedger.lean"
+      ]
+    },
+    "OccCenterSharp": {
+      "origin": "staged",
+      "sha256": "da211ad049f75c74c29d8efb43025aa2b536689bf6caffdf72f66858be8cd8a9",
+      "imports": [
+        "OccCenterGame",
+        "OccDensityAnchor",
+        "OccDensityMax",
+        "OccLedger"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccCenterSharp.lean"
+      ]
+    },
+    "OccKernelWinner": {
+      "origin": "staged",
+      "sha256": "dee28d1c0a8eb4a0cb484aa436f45ec31d5a3477d94cef77a24cbe9018d0f237",
+      "imports": [
+        "OccDensityMax"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelWinner.lean"
+      ]
+    },
+    "OccKernelWinnerPhysical": {
+      "origin": "staged",
+      "sha256": "9b28102263fab3899984a12e00cc3ec1c41b2dc656e99e0048989a864f65ce1f",
+      "imports": [
+        "OccKernelApply",
+        "OccKernelWinner"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccKernelWinnerPhysical.lean"
+      ]
+    },
+    "OccCenterPhysical": {
+      "origin": "staged",
+      "sha256": "28dafdde312b319fb617dcf1342fdcf9b882b19d5754fd5ec8ebe79d3e42b219",
+      "imports": [
+        "OccCenterSharp",
+        "OccExpect",
+        "OccKernelWinnerPhysical"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccCenterPhysical.lean"
+      ]
+    },
+    "OccTraceQ": {
+      "origin": "staged",
+      "sha256": "98d3e99fa601bd87fdb3ebe27463561ee3fd639d4fc76036a472d74c2827e5c6",
+      "imports": [
+        "OccTraceBackward",
+        "OccExpect"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceQ.lean"
+      ]
+    },
+    "OccRunRec": {
+      "origin": "staged",
+      "sha256": "8597190c11bed06e992716d3c56ae4bac4dd0d002c8de7e3f01f9d3b489d8878",
+      "imports": [
+        "OccActualPrimary",
+        "OccBoundary",
+        "OccCenterPhysical",
+        "OccTraceQ"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccRunRec.lean"
+      ]
+    },
+    "OccTraceEnergy": {
+      "origin": "staged",
+      "sha256": "c41891cff77137b6ec3d8c085b744d5970922f431cb02d6aacf1358726c8e180",
+      "imports": [
+        "OccFrozen",
+        "OccKernel",
+        "OccTraceLocal"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceEnergy.lean"
+      ]
+    },
+    "OccTraceSecurity": {
+      "origin": "staged",
+      "sha256": "55dd5521a2fc8fb88591fd658c33afbcd44754ab4d880ad636787460db0b734d",
+      "imports": [
+        "OccTraceEnergy",
+        "OccTraceBackward"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceSecurity.lean"
+      ]
+    },
+    "OccTraceClockEnergy": {
+      "origin": "staged",
+      "sha256": "43f8e134d89f07c0652be8b9011d36f569d649d0ac03c6a832cb286f2b8e9c3d",
+      "imports": [
+        "OccTraceSecurity",
+        "OccBoundary"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceClockEnergy.lean"
+      ]
+    },
+    "OccTracePure": {
+      "origin": "staged",
+      "sha256": "dfb01760e603b6d77b65b51e123b86f05c3c83b14dae39ec052efb413f396360",
+      "imports": [
+        "OccTraceBackward",
+        "OccFrozen"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTracePure.lean"
+      ]
+    },
+    "OccTraceClockBounds": {
+      "origin": "staged",
+      "sha256": "64bdc0639541ef6b1f6fca2f2ef911469697ae5248cbac9165eccc631cbb26b1",
+      "imports": [
+        "OccTraceClockEnergy",
+        "OccTracePure",
+        "OccTraceQ"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceClockBounds.lean"
+      ]
+    },
+    "OccTraceGeomStep": {
+      "origin": "staged",
+      "sha256": "72cf14045807c615f6cae1c8226ecf9dec612c43f4cf93f7aaca9f576bbe6158",
+      "imports": [
+        "OccKernelDef"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceGeomStep.lean"
+      ]
+    },
+    "OccTraceCenterAvg": {
+      "origin": "staged",
+      "sha256": "714637119be95f6a416707a123da099cf2295b34ad0bb81d552f293a6fba474e",
+      "imports": [
+        "OccTraceBackward",
+        "OccKernelPhysical"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceCenterAvg.lean"
+      ]
+    },
+    "OccTraceTracking": {
+      "origin": "staged",
+      "sha256": "c619c51ab1fe594ddcfa6bd837466505001c69f18cd2c1cfb8a8fe1a96b8f1fc",
+      "imports": [
+        "OccTraceGeomStep",
+        "OccTraceCenterAvg"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccTraceTracking.lean"
+      ]
+    },
+    "OccDiscrete35": {
+      "origin": "staged",
+      "sha256": "7db6c0dcad2085ea3767b16143f3f99c3109b8d2a17777697bf01c3172bbf58b",
+      "imports": [
+        "OccDiscreteModel",
+        "OccRunRec",
+        "OccTraceClockBounds",
+        "OccTraceTracking"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccDiscrete35.lean"
+      ]
+    },
+    "OccFilterMass": {
+      "origin": "staged",
+      "sha256": "98b6e8e61950e315c0952b255e51a2e1824436020e56b39989fbd2ead43502ed",
+      "imports": [
+        "Feedback.PotentialBuffer",
+        "Feedback.RawSignal",
+        "Mathlib.Algebra.BigOperators.Intervals"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterMass.lean"
+      ]
+    },
+    "OccFilterExpect": {
+      "origin": "staged",
+      "sha256": "a2bf41407fec5b34e039f2049991b31aac2a22a22aa7a19a50e4969a2af6f9ca",
+      "imports": [
+        "OccFilterMass",
+        "OccDensityWeights"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterExpect.lean"
+      ]
+    },
+    "OccFilterTrackingBase": {
+      "origin": "staged",
+      "sha256": "638e1bce976c854a35aaf695a84e25f3df3fb3ecbdc4a1c80d573a721e080dd8",
+      "imports": [
+        "Feedback.Interpolation"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterTrackingBase.lean"
+      ]
+    },
+    "OccFilterTrackingNodes": {
+      "origin": "staged",
+      "sha256": "05e0f5f73f5fcb1a4cc42dca0c7fffb2d32a4d06cecbb7067f845a43d0037017",
+      "imports": [
+        "OccFilterTrackingBase"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterTrackingNodes.lean"
+      ]
+    },
+    "OccFilterTrackingSum": {
+      "origin": "staged",
+      "sha256": "b0291b6c07d24e49dda1f6f5c0c66ba0c364ece8506e742330f099ff4f84af0f",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterTrackingSum.lean"
+      ]
+    },
+    "OccFilterTracking": {
+      "origin": "staged",
+      "sha256": "b61864159c21911ab1b561fe4c40f8c2c421dfe3aa9419f39c85fa023d534439",
+      "imports": [
+        "OccFilterTrackingNodes",
+        "OccFilterTrackingSum"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterTracking.lean"
+      ]
+    },
+    "OccFilterTail": {
+      "origin": "staged",
+      "sha256": "018ec64312bfc493ae803c46917becbc2692b54dd473f7c7426150e66f9d6074",
+      "imports": [
+        "OccFilterExpect",
+        "OccFilterTracking"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterTail.lean"
+      ]
+    },
+    "OccFilterKernel": {
+      "origin": "staged",
+      "sha256": "2898591c6bf4ad8f436e15389153e3e37608b1b6a7d2adc68ec8abb0185d8ad3",
+      "imports": [
+        "OccFilterTail",
+        "OccKernelPhysical"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccFilterKernel.lean"
+      ]
+    },
+    "OccContinuousFloor": {
+      "origin": "staged",
+      "sha256": "7124a789719dc6289db038b034deb4a6c802137def580b6abef65b47fb066478",
+      "imports": [
+        "OccFilterKernel",
+        "OccDiscreteModel"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccContinuousFloor.lean"
+      ]
+    },
+    "OccPhysicalFinish": {
+      "origin": "staged",
+      "sha256": "6a7d579db9e336f4d6ccd6663bad43e8e6d8391ffa30d2d1665320492d800d95",
+      "imports": [
+        "Feedback35.PhysicalRun",
+        "OccContinuousFloor"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccPhysicalFinish.lean"
+      ]
+    },
+    "OccActual35": {
+      "origin": "staged",
+      "sha256": "838acc9aec2735b9822444f24413410929a816648bde2f7db050a21d8027839b",
+      "imports": [
+        "OccDiscrete35",
+        "OccPhysicalFinish"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "occupancy/OccActual35.lean"
+      ]
+    },
+    "Feedback35.FiniteRestricted": {
+      "origin": "staged",
+      "sha256": "b7340f315aefc5a7d1835cce6579316130420c4fcc0b50dba0d045b8c51116c0",
+      "imports": [
+        "Feedback35.PhysicalRun",
+        "Feedback35.ObjectiveAgreement",
+        "Feedback35.EarlyCap",
+        "OccActual35"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback35/FiniteRestricted.lean"
+      ]
+    },
+    "NativeForest.Shape": {
+      "origin": "optional-native/NativeForest/Shape.lean",
+      "sha256": "19b6ffe6232d2c1f5313591b97ff29fab02e64e91dc40c7d473c2387733e7fc9",
+      "imports": [
+        "Feedback.Cube.Cover"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback35.Cube.Geometry": {
+      "origin": "staged",
+      "sha256": "35ae17a84dc060ce26035f762d450810c44a0d0c2c24e597fa3d29f5343c08d8",
+      "imports": [
+        "Feedback.Cube.Cover"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/Feedback35/Cube/Geometry.lean"
+      ]
+    },
+    "Feedback35.Cube.RefineCheck": {
+      "origin": "staged",
+      "sha256": "33ec16313c464e918b8dea11195b60c19b6475acf172f11448876c3f8e9ec792",
+      "imports": [
+        "Feedback.Cube.Cover"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/Feedback35/Cube/RefineCheck.lean"
+      ]
+    },
+    "Feedback.Cube.Radical": {
+      "origin": "formalization/Feedback/Cube/Radical.lean",
+      "sha256": "89ad6a1f51ba6e48908153f4bacf2ecbbbc6958a29d7c982f5db6fc37e49e557",
+      "imports": [
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Data.Nat.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.Interval": {
+      "origin": "formalization/Feedback/Cube/Interval.lean",
+      "sha256": "f5e1d3ee6e45bb12f608a4c501bad4be176ff8d85cc4cee7ec0b7e22a515af42",
+      "imports": [
+        "Feedback.Cube.Radical",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.Secant": {
+      "origin": "formalization/Feedback/Cube/Secant.lean",
+      "sha256": "cec06eedc31bece810b2fa4ad88b4fd07b3f3f19d5627e14b42a7f1786447a10",
+      "imports": [
+        "Feedback.Cube.Cover",
+        "Feedback.Cube.Interval",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.Expr": {
+      "origin": "formalization/Feedback/Cube/Expr.lean",
+      "sha256": "18d8ba0255b32ff21ed5e695757202f72a984c38c9d9a841e8f2bd4160678198",
+      "imports": [
+        "Feedback.Cube.Interval"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.JetExpr": {
+      "origin": "formalization/Feedback/Cube/JetExpr.lean",
+      "sha256": "9845c9a7a1eca6bb353a62daf55d8e85beacfadc4ba17e192079d852f4a3d061",
+      "imports": [
+        "Feedback.Cube.Secant",
+        "Feedback.Cube.Expr"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.CenterCheck": {
+      "origin": "formalization/Feedback/Cube/CenterCheck.lean",
+      "sha256": "dd4bd68bbf4fcde3e5aaf153911f5f0ddc17e13c12801f921053b62a1a36f9aa",
+      "imports": [
+        "Feedback.Cube.JetExpr"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback35.Cube.FiniteGains": {
+      "origin": "staged",
+      "sha256": "2470ac1eddc6150c925432001f7f1a8ed2b8344777a278ed47160ba3405babcb",
+      "imports": [
+        "Feedback35.Cube.Objective",
+        "Feedback.Cube.Interval"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/Feedback35/Cube/FiniteGains.lean"
+      ]
+    },
+    "Feedback35.Cube.ElementaryExpr": {
+      "origin": "staged",
+      "sha256": "61b2b9289419433b30ef51dde30f3635152561b65cbc70a879724332fb4a2ead",
+      "imports": [
+        "Feedback.Cube.Expr",
+        "Feedback35.Cube.Objective"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/ElementaryExpr.lean"
+      ]
+    },
+    "Feedback35.Cube.GainExpr": {
+      "origin": "staged",
+      "sha256": "99a441b3802a9ee41cbc746e568e09482f42310e9f5296686d82a8c48845ae67",
+      "imports": [
+        "Feedback35.Cube.ElementaryExpr"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/Feedback35/Cube/GainExpr.lean"
+      ]
+    },
+    "Feedback35.Cube.GainCheck": {
+      "origin": "staged",
+      "sha256": "4d804be0ccaa7d985e4b9461790d3dfbe8675f1e6fddd11ce817f0444f68b473",
+      "imports": [
+        "Feedback35.Cube.FiniteGains",
+        "Feedback35.Cube.GainExpr"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/Feedback35/Cube/GainCheck.lean"
+      ]
+    },
+    "Feedback35.Cube.HeadAndTailExpr": {
+      "origin": "staged",
+      "sha256": "218566bbfd49f3bf59fe454490e39a949d1dc2017399525128f1d365b23105f1",
+      "imports": [
+        "Feedback.Cube.Expr",
+        "Feedback35.Cube.Objective",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/HeadAndTailExpr.lean"
+      ]
+    },
+    "Feedback35.Cube.BranchExpr": {
+      "origin": "staged",
+      "sha256": "4dd03dfc7645186e1c2edeecd55477149f69d80eb1d58b3aac6b55ca2fbce4e3",
+      "imports": [
+        "Feedback.Cube.Cover",
+        "Feedback35.Cube.ElementaryExpr",
+        "Feedback35.Cube.HeadAndTailExpr"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/BranchExpr.lean"
+      ]
+    },
+    "Feedback35.Cube.LeafCheck": {
+      "origin": "staged",
+      "sha256": "203f1c34e311c48f9bfdc8acb3bf43c6393a1dafd2187be003fac473e886a63a",
+      "imports": [
+        "Feedback.Cube.CenterCheck",
+        "Feedback35.Cube.GainCheck",
+        "Feedback35.Cube.BranchExpr"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/LeafCheck.lean"
+      ]
+    },
+    "Feedback35.Cube.SoundAssembly": {
+      "origin": "staged",
+      "sha256": "2ec95334d679a9971543311c46199e568a7ef207f0dae00247510d16adf3c60e",
+      "imports": [
+        "Feedback35.Cube.Geometry",
+        "Feedback35.Cube.RefineCheck",
+        "Feedback35.Cube.LeafCheck"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/Feedback35/Cube/SoundAssembly.lean"
+      ]
+    },
+    "Feedback.Cube.DAG": {
+      "origin": "formalization/Feedback/Cube/DAG.lean",
+      "sha256": "bd1ff518a968aed256527084f57e727a37fcde9c094b715b37538b65aeb458dd",
+      "imports": [
+        "Feedback.Cube.JetExpr"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback.Cube.DAGProgramSpecs": {
+      "origin": "staged",
+      "sha256": "0a027bdf69fceca9236382a3c05cfa123985c0c58f56537399c0eb8b059d3be7",
+      "imports": [
+        "Feedback.Cube.DAG",
+        "Lean.Elab.Term"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/compat/Feedback/Cube/DAGProgramSpecs.lean"
+      ],
+      "replaces": {
+        "path": "formalization/Feedback/Cube/DAGProgramSpecs.lean",
+        "sha256": "7b2ff3b09c27350831f843b90310a00ed946507ffa50f389454df1a4c5caeaf1"
+      }
+    },
+    "Feedback35.Cube.DAGProgramSpecs": {
+      "origin": "staged",
+      "sha256": "82d57e0377fa1bb0fe95332cec522e70e968d9ba21cc47ae86f3f71d4d96d134",
+      "imports": [
+        "Feedback.Cube.DAGProgramSpecs",
+        "Feedback35.Cube.BranchExpr",
+        "Feedback35.Cube.GainExpr"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGProgramSpecs.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGLeafCore": {
+      "origin": "staged",
+      "sha256": "d92bc618da35421c53c8efc9e89dbbef74eb0daa47030f4b02bcc6d81c9a5245",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback35.Cube.LeafCheck"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGLeafCore.lean"
+      ]
+    },
+    "Feedback.Cube.DAGStatic": {
+      "origin": "formalization/Feedback/Cube/DAGStatic.lean",
+      "sha256": "70c8ea5397da8dc4682361487dbf67fa4fc2c2c4aa1868756931d5f3eb2d1296",
+      "imports": [
+        "Feedback.Cube.DAGProgramSpecs"
+      ],
+      "native_decide_sites": 0
+    },
+    "Feedback35.Cube.DAGBin0": {
+      "origin": "staged",
+      "sha256": "7e91247b1b37d39a3dc29e9d9b7369a07f8aa4053d250f154443cf582fcb79f3",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback.Cube.DAGStatic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGBin0.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBin1": {
+      "origin": "staged",
+      "sha256": "fa8828bcea27efe1ecb41408920fe855dcfdb35aeaf13cb0b44eccd24b3cfde4",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback.Cube.DAGStatic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGBin1.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBin2": {
+      "origin": "staged",
+      "sha256": "7a33751609af9a4dcaf04d50e2cd807f3728c9eeabf90d75e3edcd6021e1ef57",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback.Cube.DAGStatic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGBin2.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBin3": {
+      "origin": "staged",
+      "sha256": "34f1010365902b4e93c3cbf42065f8db90a5edbd4cd88210d329e301b075213d",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback.Cube.DAGStatic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGBin3.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBin4": {
+      "origin": "staged",
+      "sha256": "1c072fc2f350c8711cacc0fcdaf2979a6b79ba0ea1ac0f70077c3f81746ca9da",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback.Cube.DAGStatic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGBin4.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBin5": {
+      "origin": "staged",
+      "sha256": "b91be746a78db21fc27077eafdf9971d25c9f264fb767ad38fb5dc8eb6056008",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback.Cube.DAGStatic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGBin5.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGEndpoints": {
+      "origin": "staged",
+      "sha256": "e9f5db8f1b1860251d6802524ba36518ac59650203eaf903bd6f4c5d276b2ce7",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGEndpoints.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGStaticFallback": {
+      "origin": "staged",
+      "sha256": "9ab67d7171503c14f9fae24467169dfd586d3db93df9bb151c6af2a565430cf0",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs",
+        "Feedback.Cube.DAGStatic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGStaticFallback.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGFallback": {
+      "origin": "staged",
+      "sha256": "19e1c876863bc3e22f69babf734256cce931f29029af3639660fb960fd60f925",
+      "imports": [
+        "Feedback35.Cube.DAGStaticFallback"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/static/Feedback35/Cube/DAGFallback.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBase0": {
+      "origin": "staged",
+      "sha256": "902e2bdc05125509c532bdea812c010cffa6ffdeb98d4314c2b7cd4b00bfb691",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGBase0.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBase1": {
+      "origin": "staged",
+      "sha256": "e7c345c65811920d13d689877c8d37506dca516bc808e3d4527f5b3a179f84ed",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGBase1.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBase2": {
+      "origin": "staged",
+      "sha256": "83c1270485a0168d4a81c00446bd47cd716c9672168d388e62b9114ebb76d9ce",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGBase2.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGBase3": {
+      "origin": "staged",
+      "sha256": "932fb4363ae4054bdf4c01839a5c82a31db9fa2fe60a633758908c6c00b337ce",
+      "imports": [
+        "Feedback35.Cube.DAGProgramSpecs"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGBase3.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGPrograms": {
+      "origin": "staged",
+      "sha256": "9eba7774c8655a373e6b3926a68276c3674ae7bb51d64d3735dc6cdf15721044",
+      "imports": [
+        "Feedback35.Cube.DAGBin0",
+        "Feedback35.Cube.DAGBin1",
+        "Feedback35.Cube.DAGBin2",
+        "Feedback35.Cube.DAGBin3",
+        "Feedback35.Cube.DAGBin4",
+        "Feedback35.Cube.DAGBin5",
+        "Feedback35.Cube.DAGEndpoints",
+        "Feedback35.Cube.DAGFallback",
+        "Feedback35.Cube.DAGBase0",
+        "Feedback35.Cube.DAGBase1",
+        "Feedback35.Cube.DAGBase2",
+        "Feedback35.Cube.DAGBase3"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGPrograms.lean"
+      ]
+    },
+    "Feedback35.Cube.DAGLeaf": {
+      "origin": "staged",
+      "sha256": "5ae3e062031fa9ae633480cdd274d570f0ac6563959df02abc0a76360ea40f39",
+      "imports": [
+        "Feedback35.Cube.DAGLeafCore",
+        "Feedback35.Cube.DAGPrograms"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/dag/Feedback35/Cube/DAGLeaf.lean"
+      ]
+    },
+    "Feedback35.Cube.ForestInterface": {
+      "origin": "staged",
+      "sha256": "65851b6e2331260441e412e79e93f0dabe1a041069baa6de4c6bd6912148ae54",
+      "imports": [
+        "Feedback35.Cube.SoundAssembly",
+        "Feedback35.Cube.DAGLeaf"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/Feedback35/Cube/ForestInterface.lean"
+      ]
+    },
+    "FastCubeMachine": {
+      "origin": "staged",
+      "sha256": "023ae790118ca27e303211b2ef2aa2d2bce4e809512e1e7c172e50e5582be6f7",
+      "imports": [
+        "Init.Data.Nat.Sqrt.Basic",
+        "Init.Data.Int.Bitwise.Lemmas",
+        "Init.Data.Int.DivMod.Lemmas"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/perf/machine/opt/FastCubeMachine.lean"
+      ]
+    },
+    "FastCubeTrace": {
+      "origin": "staged",
+      "sha256": "b59b0d680172a8a5d022721e1349fe998c7f03cbf8a6797a515657df1bd0bb81",
+      "imports": [
+        "Feedback.Cube.DAG",
+        "FastCubeMachine"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/perf/bridge/FastCubeTrace.lean"
+      ]
+    },
+    "FastCubeValues": {
+      "origin": "staged",
+      "sha256": "8aa663193790cb1c8f3ed9c411382692c3564739399fd667c1b6248288f77323",
+      "imports": [
+        "Feedback.Cube.JetExpr",
+        "FastCubeMachine"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/perf/bridge/FastCubeValues.lean"
+      ]
+    },
+    "FastCubeBridge": {
+      "origin": "staged",
+      "sha256": "fe0b3ce2b8a8710651ba765aefee66d0afcde12727e073180ecebf02c4ff41dc",
+      "imports": [
+        "FastCubeTrace",
+        "FastCubeValues"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/perf/bridge/FastCubeBridge.lean"
+      ]
+    },
+    "Leaf35FastCore": {
+      "origin": "staged",
+      "sha256": "865a180a7b7be35b528c14e52ad57150451beb3b5f3a2317d0b32cf6fca2a4d7",
+      "imports": [
+        "Feedback35.Cube.DAGLeafCore",
+        "FastCubeBridge",
+        "Init.Data.Vector.OfFn"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/perf/Leaf35FastCore.lean"
+      ]
+    },
+    "Leaf35FastLeaf": {
+      "origin": "staged",
+      "sha256": "eeee33cb21974c152061e4dc0dbf93f64abc65ed52c3ec8824d447b9d458c4ba",
+      "imports": [
+        "Leaf35FastCore",
+        "Feedback35.Cube.DAGLeaf"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/perf/Leaf35FastLeaf.lean"
+      ]
+    },
+    "Leaf35FastPass": {
+      "origin": "staged",
+      "sha256": "adac0d6c02df82090c21c2a904bc577ac4a26aade37860ec32deceda6a079bc7",
+      "imports": [
+        "Leaf35FastLeaf",
+        "Feedback35.Cube.ForestInterface"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/gain/perf/Leaf35FastPass.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group00_000": {
+      "origin": "staged",
+      "sha256": "c55a75453f2411babfba1f56ffae5c1827c28a93a19af50fa77d6a7a4935e5ca",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 9,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group00_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group01_000": {
+      "origin": "staged",
+      "sha256": "7b6af8eb644e6094901f11084fe1a5998d2f4cf478e918d5b5ce206b0f891747",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group01_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group02_000": {
+      "origin": "staged",
+      "sha256": "0d4c5a041a7e6c2b98ae198dfe385d1a0c3ab4a6e7bce34a2484b79ed321bd58",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group02_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group03_000": {
+      "origin": "staged",
+      "sha256": "3acabe464bdd32b209458aeb07378708a2986c66cac4fe596bff617d60059870",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group03_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group04_000": {
+      "origin": "staged",
+      "sha256": "d9f6f701ac0897afbedaebecb32f69ddae1410e4b52e557e777b94c8abdc4cea",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 12,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group04_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group04_001": {
+      "origin": "staged",
+      "sha256": "6ec86e2268dac5f31c7676bdb4ddb395224f3519fb1411154283b2e95cfd3b75",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 3,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group04_001.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group05_000": {
+      "origin": "staged",
+      "sha256": "99c500168b14bb74bf8ed67a2813e816a2aa6505de7e89434917ff6724dcfd55",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group05_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group06_000": {
+      "origin": "staged",
+      "sha256": "11639546e845fb6b35c0051ea4a6c98f1c8184c87e6f7dcd7673e1b77d284d13",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group06_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group07_000": {
+      "origin": "staged",
+      "sha256": "aaddeb20b2adf01acbdb48f7d2ec4076e4588345d89dfee3822f298809dce66f",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group07_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Root0": {
+      "origin": "staged",
+      "sha256": "03546b41a089be57438797fef919884553018d9c7800040f55d16cdbd6cab14d",
+      "imports": [
+        "Feedback35.Cube.Forest.Group00_000",
+        "Feedback35.Cube.Forest.Group01_000",
+        "Feedback35.Cube.Forest.Group02_000",
+        "Feedback35.Cube.Forest.Group03_000",
+        "Feedback35.Cube.Forest.Group04_000",
+        "Feedback35.Cube.Forest.Group04_001",
+        "Feedback35.Cube.Forest.Group05_000",
+        "Feedback35.Cube.Forest.Group06_000",
+        "Feedback35.Cube.Forest.Group07_000"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Root0.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group08_000": {
+      "origin": "staged",
+      "sha256": "4fdc08c4e07b46e9133af9bc5ed7dc277dc0e05c0011ba67eb7f1e0c1b9e451a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group08_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group09_000": {
+      "origin": "staged",
+      "sha256": "f4a06072e328c895002422181309444837e7072b39c0b2442492ec781296905d",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group09_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group10_000": {
+      "origin": "staged",
+      "sha256": "d17ec79cdb66d5f78497c25adc3e530d4f8c069ff267be65a7437c78560a1aaf",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group10_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group11_000": {
+      "origin": "staged",
+      "sha256": "2e5b1dbeb9da6e219f916baec8d4551dd5fef6cd96bde8e6b5c0e97402a0e612",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group11_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group12_000": {
+      "origin": "staged",
+      "sha256": "072faba230fe87b1b782ba2d5a542f16abfd02ce242a516869b6ac6608a947bd",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group12_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group13_000": {
+      "origin": "staged",
+      "sha256": "4680fc5f625b6b785c613a971dcf58333de7920e9c45e8636a0322f56264d78b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group13_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group14_000": {
+      "origin": "staged",
+      "sha256": "e282c2b4a468e158e33cd0f9f5d8660e2191c18ee6a8baa0b6db7add19e08595",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group14_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group15_000": {
+      "origin": "staged",
+      "sha256": "52321d26cecf6e7bac6323471364109994d66efb33413bf1c877a9a29c158cda",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group15_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Root1": {
+      "origin": "staged",
+      "sha256": "4062d2ec32493edfee1a5dc61021e98330b6776bfb0183cbbc1a83628e0e4996",
+      "imports": [
+        "Feedback35.Cube.Forest.Group08_000",
+        "Feedback35.Cube.Forest.Group09_000",
+        "Feedback35.Cube.Forest.Group10_000",
+        "Feedback35.Cube.Forest.Group11_000",
+        "Feedback35.Cube.Forest.Group12_000",
+        "Feedback35.Cube.Forest.Group13_000",
+        "Feedback35.Cube.Forest.Group14_000",
+        "Feedback35.Cube.Forest.Group15_000"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Root1.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group16_000": {
+      "origin": "staged",
+      "sha256": "4cebca1ef93c30ff2ea426ef449bacc31c2eed8b8c744616959a8e40309facfb",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group16_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group17_000": {
+      "origin": "staged",
+      "sha256": "0496001d5db8eff39fc0870fb3b472bba4dd13688f07da2bb3750074c204cb39",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group17_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group18_000": {
+      "origin": "staged",
+      "sha256": "2eda36c91e22b3cd6293b768fe536fc4b4ba663779be9f3337223fb85d819492",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group18_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group19_000": {
+      "origin": "staged",
+      "sha256": "5d1d38d090f468c9f0ded3fdae684f975851bd80b8f1c5f1a8bfa30c3cd21a5c",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group19_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group20_000": {
+      "origin": "staged",
+      "sha256": "f2a75ffdf66699967e3d0e6a946041855eb4c19008193944b5618345b7b232b0",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group20_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group21_000": {
+      "origin": "staged",
+      "sha256": "2d82350abe636b36f77a3547079fbfaf8111253b28ce20380a135989a5881156",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group21_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group22_000": {
+      "origin": "staged",
+      "sha256": "580270b80f709a3c5a6c1126f1184b16c6f381f6a8229259fe775f88cebff050",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group22_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group23_000": {
+      "origin": "staged",
+      "sha256": "6d296d8ab39a26974bad76809a8b2a682653912cc4d14d27874033a536ba5eae",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group23_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Root2": {
+      "origin": "staged",
+      "sha256": "2fa25361014c92b28915f133cad6472a7189b9393d5716a95cce0a83bce8bb9c",
+      "imports": [
+        "Feedback35.Cube.Forest.Group16_000",
+        "Feedback35.Cube.Forest.Group17_000",
+        "Feedback35.Cube.Forest.Group18_000",
+        "Feedback35.Cube.Forest.Group19_000",
+        "Feedback35.Cube.Forest.Group20_000",
+        "Feedback35.Cube.Forest.Group21_000",
+        "Feedback35.Cube.Forest.Group22_000",
+        "Feedback35.Cube.Forest.Group23_000"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Root2.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_000": {
+      "origin": "staged",
+      "sha256": "a9e20901431da76d969fdf7cdd5b3346def3caf7a16df7f2d9a2ffd10793b8cc",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 10,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_001": {
+      "origin": "staged",
+      "sha256": "3ea23a57cc61caa399796695b890883593ff22452e8e2a390183ded2cfe156b8",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_001.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_002": {
+      "origin": "staged",
+      "sha256": "0987e4bcdbbc7b4873d63b6f9832be5391bb264e1bcef85b20c9726361cf7398",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_002.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_003": {
+      "origin": "staged",
+      "sha256": "b20c4b8103a09d50166bd48539177456a655d82a16a019b80d2ef6337b29b5b4",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_003.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_004": {
+      "origin": "staged",
+      "sha256": "2d39506d9cf381c515c030db490b7ab3bb661104fb341154c570c89cb26e7c2c",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 11,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_004.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_005": {
+      "origin": "staged",
+      "sha256": "3858f6672665b62e921fa42e9a30dfb357b295bcd43a9021b0eee03ec014172b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 11,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_005.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_006": {
+      "origin": "staged",
+      "sha256": "3e2d424bda470579df77b429be52550622b20c377cbc03e25e28cb42ce1afae9",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 9,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_006.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_007": {
+      "origin": "staged",
+      "sha256": "18aaf03d8ff226fc27f85634d5cf53be88ae3402aa26a5f53f99266c2de06584",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 9,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_007.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_008": {
+      "origin": "staged",
+      "sha256": "098e0091c9600535d78e039d0494b6ed2277db4f40b33ecadad4259c83987ed5",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 13,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_008.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_009": {
+      "origin": "staged",
+      "sha256": "db2057e6fcb34d69b10e0f20520468c898aeadffecf233f5ccd179accfe52213",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_009.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_010": {
+      "origin": "staged",
+      "sha256": "d0e179abe00a298d7086df8ecde928cad141831a94ac5c9fbb4b155d7611e9e8",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 13,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_010.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_011": {
+      "origin": "staged",
+      "sha256": "4b08d5749e408f9ce4b9a4640df63d92ef89cd22f832abdc61ef0777cf890b1b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_011.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_012": {
+      "origin": "staged",
+      "sha256": "c6842ff55d39530787424b41efc1392cedca782878aeeb037ee46098739d6431",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_012.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_013": {
+      "origin": "staged",
+      "sha256": "8c06024d562640005c357cd0662edb89c0b59cc34541c9a29e1a7f999231d7c9",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_013.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_014": {
+      "origin": "staged",
+      "sha256": "e5ef790dc757d2578b1dea8965f2a7bea488d340c9bd42d99c0f8f6f43f19e8a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_014.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_015": {
+      "origin": "staged",
+      "sha256": "a7a83b1f58ca44bc2ab0f3b4200cb8281c2e01f51ff21a02a77eed5fa6a39aa7",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_015.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_016": {
+      "origin": "staged",
+      "sha256": "9e433250472958eef32d86e4c2b73ea2b417c40e5943adda062c81c4f41715d1",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 10,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_016.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_017": {
+      "origin": "staged",
+      "sha256": "80e8010ac93719ee31c3800908cf93f73adf13eb34e848087c4fd1099cbb89b3",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_017.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_018": {
+      "origin": "staged",
+      "sha256": "88dfd927558f487e307c4a41f951fce3a9f01653f195d4abea6e7059b5d4cf2d",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 11,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_018.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_019": {
+      "origin": "staged",
+      "sha256": "a2118d67f7d1a87a56fab8f80ee775e5280d8ddf6a43ea06d632d20cd10f5fcf",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_019.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_020": {
+      "origin": "staged",
+      "sha256": "59d903cfa7f8d1e825040f053e9708cdbe97f9c782814a497ed7c6ce0f26a96f",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 14,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_020.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_021": {
+      "origin": "staged",
+      "sha256": "ca3f3fd785da2c0baa3c43aaee7c45ee4ade081c39c0267195d1a05d0ef45797",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 12,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_021.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_022": {
+      "origin": "staged",
+      "sha256": "8c04b4ea4fe5b292747245dab064e7279ec11815a35de87ef18acf930e261fc4",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_022.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group24_023": {
+      "origin": "staged",
+      "sha256": "608fc7d2ce906d0810d7a0fed8e23103b437f59190eb2757a9b2004de4a35e2c",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 2,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group24_023.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group25_000": {
+      "origin": "staged",
+      "sha256": "eee98f7f01cad28c77bb814cf9cf631633b5361bd7f57861010c8e59ca7eac8b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group25_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group26_000": {
+      "origin": "staged",
+      "sha256": "39d3e02b5cd8915573bd0adb94cbca408fe20d9ef855d0efe4e62f2b969515f3",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group26_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group27_000": {
+      "origin": "staged",
+      "sha256": "4b17121dc3f1c60070639e649871b6af2bba22253b4f9ef2bdcc32ebef8c76e6",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group27_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_000": {
+      "origin": "staged",
+      "sha256": "61cdeed18ced2d1ffffd402ac171fdaf1e42d70c99fe44f5bc382d745fd432f9",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_001": {
+      "origin": "staged",
+      "sha256": "c9e47433ce4e6e93def5a761971c3194b8069bad4bd99333333dc57ae01b82f1",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_001.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_002": {
+      "origin": "staged",
+      "sha256": "a05bc4cdaf8eda3a72a13eb3ae5efc6f348d824416ddc63cd75a72ca8aaf5926",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_002.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_003": {
+      "origin": "staged",
+      "sha256": "9d07beba6f580624bd5ce1dedd3ac588cb125831c9e479a6d2d0a8833fb20d77",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_003.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_004": {
+      "origin": "staged",
+      "sha256": "d48e63c4b93bbf7e970286725fdfa6e973deae62be34570a5a2f185bf746b0d3",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_004.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_005": {
+      "origin": "staged",
+      "sha256": "f6eda4bd5285d6d50da10095f60b3f7560c03f1934e8cd8f9ba37f45fa6d4cb3",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_005.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_006": {
+      "origin": "staged",
+      "sha256": "5efb8070b77b5264550b2fddfe1a283bfb5582049ac7fa0f2a5e8f2ea043dc1e",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_006.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_007": {
+      "origin": "staged",
+      "sha256": "427f92f740b7ba34ee72ae460ec95a0be6065753035d03e77ccf897d1d4591dd",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_007.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_008": {
+      "origin": "staged",
+      "sha256": "19445421aec7f662ce72744c75c82b3438701c8d2274754327d60b1fd6b32879",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_008.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_009": {
+      "origin": "staged",
+      "sha256": "396e2ff88e77dd68c97f7b7b863e9456879048362adbe517ae0bd16b56abc32d",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_009.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_010": {
+      "origin": "staged",
+      "sha256": "bd25cf9bb9ec030fd6369e4b8effd679da48df58964224f6992054f26a995814",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_010.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_011": {
+      "origin": "staged",
+      "sha256": "4bdf6ca5f227f1b7e6fa06aa63cb6dab52ddb7cc76e975aafb02e4afecefef29",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_011.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_012": {
+      "origin": "staged",
+      "sha256": "70230cde88e26dd12a4df8397cccd2d7b3b57376be13e478d87944d5df10fecc",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_012.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_013": {
+      "origin": "staged",
+      "sha256": "b628447e51fd7b86fe7e32588a314a8d6f3d53c694f2408cb487223d6b82c6e6",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_013.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_014": {
+      "origin": "staged",
+      "sha256": "faee8decbb4d7ff141c933863eab73d7bd9ac1792d8bbed0d012772a8bc32d6d",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_014.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_015": {
+      "origin": "staged",
+      "sha256": "677312e5f5e0055d0ee4696ce68557d435832efef294ad0cd4d9b2b0bc7f916a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_015.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_016": {
+      "origin": "staged",
+      "sha256": "064c4b1cdd8df32abb76cc638eb755d2c6b22f84ec2b9c462a85f751d90f2f77",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_016.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_017": {
+      "origin": "staged",
+      "sha256": "95c5b0d1b558dbd06a2909c5bd7b67b3b06c267ddb63b2f78f08c2c7fca4e7a8",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_017.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_018": {
+      "origin": "staged",
+      "sha256": "b11e141a68bd0c6c941946bf8268e11bf9ad547ea27bfb669efd98ba915f6819",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_018.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_019": {
+      "origin": "staged",
+      "sha256": "a8aeec11895c9c8de0985896b7e9c1efb65f52d58d53163897c51abf1c18d5e8",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_019.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_020": {
+      "origin": "staged",
+      "sha256": "1fa89ea80ae93012a5b066b0e3c770edc34a7ef3c1d07e56052b342a74b4ea02",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_020.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_021": {
+      "origin": "staged",
+      "sha256": "988c2fe4d5c859b774dc904a4ce6845bb46cbf6ac2e1387fc27dd27e1e7b8b2a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_021.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_022": {
+      "origin": "staged",
+      "sha256": "faf604cd4229f38ddceb0f064c2f137c6b2df9d71dfd65e1f20f75d77b40b25a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_022.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_023": {
+      "origin": "staged",
+      "sha256": "5c488378a5905f1290f7b637aabb06cdce2167dd98a1c53925aec7f1e9ef0809",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_023.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_024": {
+      "origin": "staged",
+      "sha256": "0ca010347ba8993ac6590179af8c3dd94fa58d429b19fa79332ecc0f6173dfb1",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_024.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_025": {
+      "origin": "staged",
+      "sha256": "c3b8eb9f5cebea692d4d05392a784dae3c3333ca21d541115b960a16872c153c",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_025.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_026": {
+      "origin": "staged",
+      "sha256": "2b07a943a9ea86fe26d04101ebbd0f49692c85bc06a2cd73c992995a7f323abd",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_026.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_027": {
+      "origin": "staged",
+      "sha256": "72202a3f3a2d937e38a54e4ec77ed08169676afe17f1aa8466af7ed6634f26cc",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_027.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_028": {
+      "origin": "staged",
+      "sha256": "4c7b2b5a5e6306a8d0722b71515e1130d884c0dd535fc0ed2bb3e43d89312e9a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_028.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_029": {
+      "origin": "staged",
+      "sha256": "c1ed5880e305ccee9bd221c3ac228ac85e68f8692c8a0fec7b53af5050989a99",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_029.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_030": {
+      "origin": "staged",
+      "sha256": "2b5d210e7e31ab8a22bf5278c5d3b54d2bed9ff77383de478890931a2e7a908d",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_030.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_031": {
+      "origin": "staged",
+      "sha256": "7b61cca42b36a066eddc369b161ef7e4fa95b4af4c4cb7d680d965dd76eb8dc2",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_031.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_032": {
+      "origin": "staged",
+      "sha256": "6784fa6e161f1b2af7a87b764e928a004856b1f6e1bf005d0bacb23832eca13a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_032.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_033": {
+      "origin": "staged",
+      "sha256": "bf8633f2ae99f602f9c12c7b285168291d0dbe7aea0787b077a6f3cfc89ee005",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_033.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_034": {
+      "origin": "staged",
+      "sha256": "28e7e4c25c20f4899b8a220404aac3af83efe76b9b0bd744a22cbb278d8bda1b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_034.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_035": {
+      "origin": "staged",
+      "sha256": "98fc50d54f2158175fabddc5ca904e4dbe2018ee6376b3539f1793c7eeeb7115",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_035.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_036": {
+      "origin": "staged",
+      "sha256": "7386f55f375eae112a7bc8814d4907424aab4ed21150eca93b577c597a7cec44",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_036.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_037": {
+      "origin": "staged",
+      "sha256": "661e738ce6367d34fc61e6bb5c93c6cc198ddddde9c0e8d63b43152841e7a99c",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_037.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_038": {
+      "origin": "staged",
+      "sha256": "d2279d90e90a51a2d685bdb2552b0db61829b4852c31cd0914cd4f985de23039",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_038.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_039": {
+      "origin": "staged",
+      "sha256": "3006c4b5ccba058f75570334e29b354e97175ac9587cc617a980627addfa602f",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_039.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_040": {
+      "origin": "staged",
+      "sha256": "6e6031ac361984c50566d6c4fd584587484a7790b5499523ce895a865023fe8f",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_040.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_041": {
+      "origin": "staged",
+      "sha256": "bf33d586f787da4dbcd64ba12e478097a7f35e489f6a64b1666eab72966978cd",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_041.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_042": {
+      "origin": "staged",
+      "sha256": "85009f7cd9130fc3dbfe80fce1132061f32f3564405559e894ccd38736a5b8fd",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_042.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_043": {
+      "origin": "staged",
+      "sha256": "7271f7b648874877cdfeab725caf82d1552ef120a4c952ccb8c77f00ed7ecf0a",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_043.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_044": {
+      "origin": "staged",
+      "sha256": "56207bd92072ccc4d3d5e59b8799ff6d34a0ecefa0b93f2f0cf78cf0132e8c34",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_044.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_045": {
+      "origin": "staged",
+      "sha256": "9ea06bec8e6653ce7dffb2fa963a6556cf497525caedc2f02a0e2f0158cd4dd2",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_045.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_046": {
+      "origin": "staged",
+      "sha256": "c1016ea67e474913767b25d5690ff644bdc27a12c703cb5fad921849de99e0d2",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_046.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_047": {
+      "origin": "staged",
+      "sha256": "54e6ae8cba268e0181ae18dcfd153f32fe70efd08b513363e22ebf835b5d234e",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_047.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_048": {
+      "origin": "staged",
+      "sha256": "0efacad4993bce84d6e244cde5f79c529941724296b4e8ce3077f8cc8a2b1fa3",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_048.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_049": {
+      "origin": "staged",
+      "sha256": "c620f815c2058663b217c392ae55f65ffd4eb195e0c33159fdb0576aec640699",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_049.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_050": {
+      "origin": "staged",
+      "sha256": "57a00ef378fecd82cc280942933710d145bf16d6dd0c65a8913219358c8625cf",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_050.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_051": {
+      "origin": "staged",
+      "sha256": "a224c4dc8b58c671e3838ff7cdf6d265e95123b28de69e4843d113ae3539b49f",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 5,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_051.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_052": {
+      "origin": "staged",
+      "sha256": "30f4a889c611828ce039ddf0e8dfff15145b367d1fbf05e40359c71534886b75",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_052.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_053": {
+      "origin": "staged",
+      "sha256": "0f4259511f1004c277b9a891ce7304c13fe126c694844b8d8ad40a0c58fc34ef",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_053.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_054": {
+      "origin": "staged",
+      "sha256": "ced20a510708fb1df5e264538da90e1eb7b7f3048b98618d989462db95191607",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_054.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_055": {
+      "origin": "staged",
+      "sha256": "13e44f359db8b324932ff8d9e301ab7577dd8ac84f35d8b0cf19f8964bcdc420",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_055.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_056": {
+      "origin": "staged",
+      "sha256": "fd11f170f757023907ec2d75c19a7d96dd9aad4ea827e4293f0b282b3ecd9807",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_056.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_057": {
+      "origin": "staged",
+      "sha256": "ac54fb1a2aa2782a99e1130f92ca649cb74bf2d8544022fccda9129a63421909",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_057.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_058": {
+      "origin": "staged",
+      "sha256": "dc7dbf10407b6d42a2c3dc3b1544461f2606618d669bbebd01b67eaab69c3eb7",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_058.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_059": {
+      "origin": "staged",
+      "sha256": "ebc8745ec42b047c29982ff17649bd68eacdf8b773785ab8956d41556ec83529",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_059.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_060": {
+      "origin": "staged",
+      "sha256": "6d22975f7e3ff18d6a66b8cca087290876fb14227fb9d7760206f733e66678e8",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_060.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_061": {
+      "origin": "staged",
+      "sha256": "0086a6050c79f9e95957ae4211641fb8f36530a42698bb55c0854956820519ca",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 7,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_061.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_062": {
+      "origin": "staged",
+      "sha256": "d0a52e1884712d54748e15e8f7877f11b46c2160d98440ad178d4ab36b47fd70",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 6,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_062.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_063": {
+      "origin": "staged",
+      "sha256": "a39872b8a20a4dd75f3375d251aaf75b3f4388b70f73fdd1daa6f59d1f6569e1",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 9,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_063.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_064": {
+      "origin": "staged",
+      "sha256": "33f21e12568021f4de6613e4aef881f675b05feb90aaf449cf8188992c1dc80b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_064.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_065": {
+      "origin": "staged",
+      "sha256": "51f88ace6a96aa6c0a58e4f58747d7e2cd06b1b92740e90e1760045fa806248c",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 10,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_065.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group28_066": {
+      "origin": "staged",
+      "sha256": "553a4047341d405fa125204213103c88200e55a01487d5814a4a25aab9841a82",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 3,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group28_066.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group29_000": {
+      "origin": "staged",
+      "sha256": "f4608a5fcaac5337d084f06bfc7b04677033e01ec52a2614aeb3771160b04b9d",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group29_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group30_000": {
+      "origin": "staged",
+      "sha256": "4c64a66fceb5a832e4ac2a5594a76b4b91857dbfb7e875032e1463833b77677d",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group30_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group31_000": {
+      "origin": "staged",
+      "sha256": "20ba1e50089d739ca7a5cc727ef454259c79802854218d275ebbeec56f8c933b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group31_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Root3": {
+      "origin": "staged",
+      "sha256": "9a69b324b65a4e3520aa4d74ae6144b99b0a91e3484c5e64ba357712af8ae60f",
+      "imports": [
+        "Feedback35.Cube.Forest.Group24_000",
+        "Feedback35.Cube.Forest.Group24_001",
+        "Feedback35.Cube.Forest.Group24_002",
+        "Feedback35.Cube.Forest.Group24_003",
+        "Feedback35.Cube.Forest.Group24_004",
+        "Feedback35.Cube.Forest.Group24_005",
+        "Feedback35.Cube.Forest.Group24_006",
+        "Feedback35.Cube.Forest.Group24_007",
+        "Feedback35.Cube.Forest.Group24_008",
+        "Feedback35.Cube.Forest.Group24_009",
+        "Feedback35.Cube.Forest.Group24_010",
+        "Feedback35.Cube.Forest.Group24_011",
+        "Feedback35.Cube.Forest.Group24_012",
+        "Feedback35.Cube.Forest.Group24_013",
+        "Feedback35.Cube.Forest.Group24_014",
+        "Feedback35.Cube.Forest.Group24_015",
+        "Feedback35.Cube.Forest.Group24_016",
+        "Feedback35.Cube.Forest.Group24_017",
+        "Feedback35.Cube.Forest.Group24_018",
+        "Feedback35.Cube.Forest.Group24_019",
+        "Feedback35.Cube.Forest.Group24_020",
+        "Feedback35.Cube.Forest.Group24_021",
+        "Feedback35.Cube.Forest.Group24_022",
+        "Feedback35.Cube.Forest.Group24_023",
+        "Feedback35.Cube.Forest.Group25_000",
+        "Feedback35.Cube.Forest.Group26_000",
+        "Feedback35.Cube.Forest.Group27_000",
+        "Feedback35.Cube.Forest.Group28_000",
+        "Feedback35.Cube.Forest.Group28_001",
+        "Feedback35.Cube.Forest.Group28_002",
+        "Feedback35.Cube.Forest.Group28_003",
+        "Feedback35.Cube.Forest.Group28_004",
+        "Feedback35.Cube.Forest.Group28_005",
+        "Feedback35.Cube.Forest.Group28_006",
+        "Feedback35.Cube.Forest.Group28_007",
+        "Feedback35.Cube.Forest.Group28_008",
+        "Feedback35.Cube.Forest.Group28_009",
+        "Feedback35.Cube.Forest.Group28_010",
+        "Feedback35.Cube.Forest.Group28_011",
+        "Feedback35.Cube.Forest.Group28_012",
+        "Feedback35.Cube.Forest.Group28_013",
+        "Feedback35.Cube.Forest.Group28_014",
+        "Feedback35.Cube.Forest.Group28_015",
+        "Feedback35.Cube.Forest.Group28_016",
+        "Feedback35.Cube.Forest.Group28_017",
+        "Feedback35.Cube.Forest.Group28_018",
+        "Feedback35.Cube.Forest.Group28_019",
+        "Feedback35.Cube.Forest.Group28_020",
+        "Feedback35.Cube.Forest.Group28_021",
+        "Feedback35.Cube.Forest.Group28_022",
+        "Feedback35.Cube.Forest.Group28_023",
+        "Feedback35.Cube.Forest.Group28_024",
+        "Feedback35.Cube.Forest.Group28_025",
+        "Feedback35.Cube.Forest.Group28_026",
+        "Feedback35.Cube.Forest.Group28_027",
+        "Feedback35.Cube.Forest.Group28_028",
+        "Feedback35.Cube.Forest.Group28_029",
+        "Feedback35.Cube.Forest.Group28_030",
+        "Feedback35.Cube.Forest.Group28_031",
+        "Feedback35.Cube.Forest.Group28_032",
+        "Feedback35.Cube.Forest.Group28_033",
+        "Feedback35.Cube.Forest.Group28_034",
+        "Feedback35.Cube.Forest.Group28_035",
+        "Feedback35.Cube.Forest.Group28_036",
+        "Feedback35.Cube.Forest.Group28_037",
+        "Feedback35.Cube.Forest.Group28_038",
+        "Feedback35.Cube.Forest.Group28_039",
+        "Feedback35.Cube.Forest.Group28_040",
+        "Feedback35.Cube.Forest.Group28_041",
+        "Feedback35.Cube.Forest.Group28_042",
+        "Feedback35.Cube.Forest.Group28_043",
+        "Feedback35.Cube.Forest.Group28_044",
+        "Feedback35.Cube.Forest.Group28_045",
+        "Feedback35.Cube.Forest.Group28_046",
+        "Feedback35.Cube.Forest.Group28_047",
+        "Feedback35.Cube.Forest.Group28_048",
+        "Feedback35.Cube.Forest.Group28_049",
+        "Feedback35.Cube.Forest.Group28_050",
+        "Feedback35.Cube.Forest.Group28_051",
+        "Feedback35.Cube.Forest.Group28_052",
+        "Feedback35.Cube.Forest.Group28_053",
+        "Feedback35.Cube.Forest.Group28_054",
+        "Feedback35.Cube.Forest.Group28_055",
+        "Feedback35.Cube.Forest.Group28_056",
+        "Feedback35.Cube.Forest.Group28_057",
+        "Feedback35.Cube.Forest.Group28_058",
+        "Feedback35.Cube.Forest.Group28_059",
+        "Feedback35.Cube.Forest.Group28_060",
+        "Feedback35.Cube.Forest.Group28_061",
+        "Feedback35.Cube.Forest.Group28_062",
+        "Feedback35.Cube.Forest.Group28_063",
+        "Feedback35.Cube.Forest.Group28_064",
+        "Feedback35.Cube.Forest.Group28_065",
+        "Feedback35.Cube.Forest.Group28_066",
+        "Feedback35.Cube.Forest.Group29_000",
+        "Feedback35.Cube.Forest.Group30_000",
+        "Feedback35.Cube.Forest.Group31_000"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Root3.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group32_000": {
+      "origin": "staged",
+      "sha256": "8895b22f26c60a48947b32fb619132eab75b4e9cbbaf9aca70231ff55568da15",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group32_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group33_000": {
+      "origin": "staged",
+      "sha256": "906f99b65af4b39fa79c5385b7db497338bf71d85e6cf34446d2ec2931b27a0f",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group33_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group34_000": {
+      "origin": "staged",
+      "sha256": "4d5b10e510be317091126a5a1737aaa0ed30866e2fabab3352936f5a2351fb5b",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group34_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group35_000": {
+      "origin": "staged",
+      "sha256": "6ce20a1707f0ed5e99a06572a3f63d58d8925fff3d06664705c259641816ffc8",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group35_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group36_000": {
+      "origin": "staged",
+      "sha256": "c0b542fc242f03e1d705c381067ec740e57630875b1c62d80ffd6fed6312da84",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group36_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group37_000": {
+      "origin": "staged",
+      "sha256": "d7ca07b8d05660c829c04768fd3bfbacf33de41976152c7c3cc437d585701230",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group37_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group38_000": {
+      "origin": "staged",
+      "sha256": "37e7f48ea05eb795cd4bd4b770396ab6d3d9c37738e634776dd72e2e44d0aeac",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 8,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group38_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group39_000": {
+      "origin": "staged",
+      "sha256": "85dd55d588222c9b7ea61e376b5d38c55fbfbf4e6a3f032ed9417765ee4bca01",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 25,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group39_000.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Group39_001": {
+      "origin": "staged",
+      "sha256": "cbefaf2b0ee28e1395765d1a4b1523cc533d6c2c0f11909e578b7c7cae81bb8f",
+      "imports": [
+        "NativeForest.Shape",
+        "Feedback35.Cube.ForestInterface",
+        "Leaf35FastPass"
+      ],
+      "native_decide_sites": 4,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Group39_001.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Root4": {
+      "origin": "staged",
+      "sha256": "84ca0ea1699682d6b284737640667df6799855eacc6e8a73792a9b216c247202",
+      "imports": [
+        "Feedback35.Cube.Forest.Group32_000",
+        "Feedback35.Cube.Forest.Group33_000",
+        "Feedback35.Cube.Forest.Group34_000",
+        "Feedback35.Cube.Forest.Group35_000",
+        "Feedback35.Cube.Forest.Group36_000",
+        "Feedback35.Cube.Forest.Group37_000",
+        "Feedback35.Cube.Forest.Group38_000",
+        "Feedback35.Cube.Forest.Group39_000",
+        "Feedback35.Cube.Forest.Group39_001"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Root4.lean"
+      ]
+    },
+    "Feedback35.Cube.Forest.Full": {
+      "origin": "staged",
+      "sha256": "9cd94406dc168e694d517b25f16eaaacc07e6964b1dcd501f9da6d2b83173d17",
+      "imports": [
+        "Feedback35.Cube.Forest.Root0",
+        "Feedback35.Cube.Forest.Root1",
+        "Feedback35.Cube.Forest.Root2",
+        "Feedback35.Cube.Forest.Root3",
+        "Feedback35.Cube.Forest.Root4"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/forest/Feedback35/Cube/Forest/Full.lean"
+      ]
+    },
+    "Feedback35.Cube.Certified": {
+      "origin": "staged",
+      "sha256": "8743230b31e810795360a550a31cbc138f4ea84c017e6143c31409ec27b98622",
+      "imports": [
+        "Feedback35.Cube.Forest.Full"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "numeric/Feedback35/Cube/Certified.lean"
+      ]
+    },
+    "Feedback35.FullInput": {
+      "origin": "staged",
+      "sha256": "f5a1c8fc30362c7f52c0f534e031f9070148c4ccd173318ed50c3ba70ebeaff8",
+      "imports": [
+        "Feedback35.FiniteRestricted",
+        "Feedback35.Cube.Certified"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback35/FullInput.lean"
+      ]
+    },
+    "New35.MixedOutput": {
+      "origin": "staged",
+      "sha256": "b7f1ed6c8cfd081a7f06bb9bd0a4a9c85eee02885c62d89acdcb92dab809de3d",
+      "imports": [
+        "Feedback.PaperAlgorithm"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "endpoint/New35/MixedOutput.lean"
+      ]
+    },
+    "New35.PaperStatement": {
+      "origin": "staged",
+      "sha256": "f0ce7e313823990d6a7a8695b148e2bb8bcfa5849c8026c3113c5ca40fd0a48b",
+      "imports": [
+        "Feedback35.GameBridge",
+        "New35.MixedOutput"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "endpoint/New35/PaperStatement.lean"
+      ]
+    },
+    "New35.AllGames": {
+      "origin": "staged",
+      "sha256": "bf6c2fac6c518c4dfc10901b3f8d10d0f192e4311c91e02c351c17c801cf2d15",
+      "imports": [
+        "Feedback35.FullInput",
+        "New35.PaperStatement"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "endpoint/New35/AllGames.lean"
+      ]
+    },
+    "Feedback35.CornerScalar": {
+      "origin": "staged",
+      "sha256": "c5ea5088cd45cef6bd8cb835f493e5ef03dc9ef3a726a7d4a9587a916130eca5",
+      "imports": [
+        "Feedback.Clip",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback35/CornerScalar.lean"
+      ]
+    },
+    "Feedback35.CornerCheck": {
+      "origin": "staged",
+      "sha256": "84eed93f7c91c5cc4ce8fb80b37b79e78663ce424cbee0b3c353c6a4278f5053",
+      "imports": [
+        "Feedback35.Cube.Objective",
+        "Mathlib.Tactic"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback35/CornerCheck.lean"
+      ]
+    },
+    "Feedback35.CornerObstruction": {
+      "origin": "staged",
+      "sha256": "43cbe49fa0e7a7e649f91486538daedecb1eaa48856c2493a4da67a0025bc106",
+      "imports": [
+        "Feedback35.CornerScalar",
+        "Feedback35.CornerCheck",
+        "Feedback.Cube.Cover"
+      ],
+      "native_decide_sites": 0,
+      "staged_paths": [
+        "reduction/main/Feedback35/CornerObstruction.lean"
+      ]
+    }
+  },
+  "bootstrap_sha256": {
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "dd1288e1d9a139a299c3564863051bd1e73180eba807c5bc77e5dadec0032ec6",
+    "lakefile.toml": "66d4db1cc7631a74af56a7238727f4f20cea4cb4e2b43ba9cfeb03374875d203",
+    "replay.py": "8e92352cce42fc48801b0fdd6914b1b61b1629ffd9aa76fa1d1c6e2307e6b5af"
+  }
+}
