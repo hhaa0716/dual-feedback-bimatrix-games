@@ -53,6 +53,8 @@ python -B verification/target-19836/replay_frozen.py binary --jobs 4
 
 **English.** The first four commands for $0.19835$ check archived outputs, rational constants, and the finite-horizon error budget. The next two recompile and run the independent binary64 and integer verifiers on the restricted domain. The three commands for $0.19836$ reproduce a different argument on the full cube. The earlier $0.198515$ Lean endpoint appears below.
 
+同一精度另有一次较早的独立试验，取 $v\ge17/64$、截断量 $3/20$ 和 $\gamma=0.114999$。该次 binary64 检查验收了 384,295 个叶盒，整数进程在主核验完成后中止。上面所列 629,560 个整数叶盒属于 $v\ge53/200$ 的正式纸面证书。后文的 Lean 证明使用 $v\ge17/64$，另有自己的整数树及编译记录。[早期运行和正式证书的记录](verification/target-19835/gate-audit.md)
+
 ## 复现前版 $0.198515$ 及反例
 
 | 论文中的问题 | 程序 | 可核对的内容 |
@@ -88,9 +90,9 @@ python experiments/ts-postprocessing/audit_paired.py
 
 `Feedback.New35.all_games` 证明，对任意正维数以及收益在 $[0,1]$ 内的两张有理收益矩阵，长时域精确 LP 算法 `Feedback.PaperAlgorithm.paperOutput` 返回两组有理概率。任一方改用任意实概率混合策略的收益增量至多为 $3967/20000$。[主定理](formalization-19835/src/New35/AllGames.lean) · [收益界和实际输出的定义](formalization-19835/src/New35/PaperStatement.lean)
 
-核验分两阶段完成。逐模块收据共记录 409 个项目模块的源码、传递依赖和编译对象。第一阶段沿用以前公开的对象 83 个，在本轮集成编译中按源指纹核对的解析对象 142 个，先前独立重建的解析入口 2 个，从冻结源编译的基础模块 41 个。数值证明的 131 组分片分别保留其编译收据，另有 5 个分支根和 1 个总拼接模块。第二阶段在单独的依赖目录中固定了 405 个依赖对象，再从源码重编 4 个模块，其中包括承载全输入定理的根。LeanChecker 对最终重放清单中的 4 个模块作了内核复核。此次证据由多次编译及最后的隔离检查组成。[逐模块来源与哈希](formalization-19835/audit/input-receipts.json) · [隔离后的实际重编记录](formalization-19835/audit/entry-report.json) · [逐项公理对账](formalization-19835/audit/axiom-reconciliation.json)
+两个项目根合计覆盖 409 个模块。最初的两阶段核验先固定依赖对象，再在隔离目录中从源码重编最后四个模块，包含全输入定理的入口。LeanChecker 复核了这四个模块。最终逐模块清单给出了所有 409 个对象的来源与哈希，便于把后续核验和这里的证明对应起来。[最终逐模块清单](formalization-19835/audit/receipts.json) · [隔离后的实际重编记录](formalization-19835/audit/entry-report.json) · [逐项公理对账](formalization-19835/audit/axiom-reconciliation.json)
 
-锁定的编译器为 Lean 4.33.1。总定理使用逻辑公理 `propext`、`Classical.choice`、`Quot.sound` 和 902 条原生数值断言；这些数值断言信任 Lean 编译器及其运行时。[定理签名及公理原文](formalization-19835/audit/theorems.txt)
+锁定的编译器为 Lean 4.33.1。总定理使用逻辑公理 `propext`、`Classical.choice`、`Quot.sound` 和 902 条原生数值断言。这些断言依赖 Lean 编译器及其运行时，使用原生加速库的构建还依赖相应的 C 工具链。[定理签名及公理原文](formalization-19835/audit/theorems.txt) · [构建与信任范围](formalization-19835/audit/review.json)
 
 在新的源码目录中可重建全部冻结项目模块。Lake 提供锁定的 mathlib 依赖。
 
@@ -99,11 +101,12 @@ cd formalization-19835
 lake exe cache get
 python -B replay.py --run replay-output
 cd ..
+python -B scripts/check_replay_axioms.py formalization-19835/replay-output/theorems.txt
 ```
 
 本次 Lean 证明采用 $v\ge17/64$ 的受限区域、$0.15$ 的截断量及 $\gamma=0.114999$。前述两套 C++ 证书采用 $v\ge53/200$、$0.1591$ 及 $\gamma=0.115$；它们证明相同精度，使用各自的叶盒划分和误差账本。精确 LP 的确定性多项式位时间见正文的有理线性规划分析。
 
-**English.** This endpoint covers the long-horizon exact-LP solver at $0.19835$. The archived audit has two stages. It identifies the sources and build objects by digest, including 83 dependencies from previous public builds and 131 separately compiled numerical groups, then recompiles 4 modules against 405 identified dependencies in an isolated directory and runs LeanChecker on the recorded modules. Run the commands above to rebuild its source closure. The declaration log gives the exact theorem statement and its transitive axioms. The separate approximate-LP and costed results below retain the $0.198515$ precision of their original proofs. [Replay instructions](formalization-19835/REPLAY.md)
+**English.** The Lean endpoint proves the output guarantee of the long-horizon exact-LP solver at $0.19835$. The paper gives the bit-complexity argument and the separate failure construction of Theorem 2. Both replay modes need the pinned dependencies. Run the final command above on the resulting theorem log to compare the exact axiom names for each declaration. The earlier approximate-LP implementation and its cost model retain their $0.198515$ guarantee. [Ordinary and accelerated replay instructions](formalization-19835/REPLAY.md)
 
 ## 从游戏输入到输出的 Lean 证明（$0.198515$）
 
@@ -127,9 +130,9 @@ lake env leanchecker -v NativeForest
 
 核心工程的冻结报告列出复核的模块与公理，原始日志保留内核实际重放的模块名。[核心核验报告](formalization/verification.json) · [核心内核重放日志](formalization/audit/final-kernel.log)
 
-## 独立的纯内核逐叶重放
+## 前版 $0.198515$ 的纯内核逐叶重放
 
-在已构建核心工程的基础上，从仓库根目录执行以下命令。打包时可核验的已完成分片见冻结进度。完整重放由 2,903 个分片组成，可能长时间运行。[打包时的进度](kernel-replay/progress-at-packaging.json) · [纯内核工程说明](kernel-replay/README.md)
+这条路线针对前版的全立方体证书。封存时已验收 2,903 个分片中的 585 个，覆盖 96,236 个叶盒中的 19,227 个。在已构建前版核心工程的基础上，从仓库根目录执行以下命令。[打包时的进度](kernel-replay/progress-at-packaging.json) · [纯内核工程说明](kernel-replay/README.md)
 
 ```sh
 cd kernel-replay
@@ -157,4 +160,8 @@ lake env lean KernelForest.lean
 
 ## Reproducing the native arithmetic audit
 
-The audit matches the Boolean expression attached to each of the 902 native decisions with its frozen inputs. It also compares the compiled operations and initialized tables in the two build environments. The archive includes the comparison programs, their input hashes, and the results. [Native verification audit](verification/native-runtime-audit/README.md)
+The original build checked all 902 numerical obligations. The audit matched each compiled Boolean expression to its frozen inputs and compared the operations and initialized tables across the two build environments. A later direct evaluation stopped after five of its 48 scheduled batches had complete exit receipts. Those receipts cover 94 distinct pieces and 64,527 of the 619,425 initial leaf boxes. [Comparison of the build environments](verification/native-runtime-audit/README.md) · [Second evaluation and receipts](verification/second-native-evaluation/README.md)
+
+The project-wide kernel audit covered both roots and their combined closure of 409 modules. After identifying 26 repeated declaration records, it counted 18,326 distinct declarations. Lean's replay checked 18,310 of these and skipped 16 partial declarations. This pass reused the previously compiled native decisions. [Kernel replay scope and records](verification/project-kernel-audit/README.md)
+
+原始构建完成了 902 项原生数值检查。另行安排的第二遍直接求值已经停止，具有完整退出收据的五批共覆盖 94 项、64,527 个初始叶盒。两个项目根的内核复核也已完成，409 个模块含 18,326 个不同声明，其中 18,310 个经 `Lean.replay` 检查，16 个 `partial` 声明按工具规则跳过。内核复核沿用了既有原生数值断言。仓库根目录的 `python verify.py` 会核对这两份归档记录。重建模块后，可按内核说明重新执行整个项目的内核复核。[第二遍直接复算](verification/second-native-evaluation/README.md) · [项目内核复核](verification/project-kernel-audit/README.md)

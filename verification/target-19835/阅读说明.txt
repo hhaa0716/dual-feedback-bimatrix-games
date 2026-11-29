@@ -1,18 +1,26 @@
 03A 的慢滤波分支证明，普通加性遗憾 0.19835
 
-证明使用既有 03A 的解析归约。occupancy/README.md 推出持续失败在预热后
-必有 v > 0.26639。早期区间的占比小于 2×10^-52，取全域上界 100，
-换用分段上界的代价小于 2.1×10^-50。局部覆盖仅要求 v 至少达到 53/200。
-参数以 candidate.json 为准。两种算术共用这一数学推导。
+书面证明以全程失败为前提。occupancy/README.md 证明预热后慢坐标始终满足 v > 0.26639。
+预热期占比小于 2×10^-52。利用绝对上界 100，分段平均新增加的代价小于 2.1×10^-50。
+两种 C++ 区间算术都用 candidate.json 的系数，在 v ≥ 53/200 上验证同一判据。
+此处使用的斜率截断量为 0.1591，曲率参数为 0.115。
 
-需要标准 Python 3 和支持 GNU __int128 的 C++17 g++。在解压后的根目录运行
+在 verification/target-19835 目录中执行以下命令。标量核算使用 Python 3.10 或更高版本，
+完整覆盖还需要支持 GNU __int128 和 SSE2 的 C++17 编译器 g++。
+
   python -B occupancy/ledger.py
   python -B occupancy/check_faces.py
-  python -B cross29_tune/cover.py candidate.json --vmin 53/200 --cut .1591
-所有标量计算和两套覆盖都会重新运行。仅为便于在独立目录重放，最后一个脚本
-读取随包附带的底稿。原稿出处在 base-03A/README.txt，原文件哈希由程序核实。
-completed.log 记录本机完整运行。本次尚未作端到端 Lean 形式化。
-
-本次整数证书同时分片核对。复现相同的分片划分请运行
+  python -B official35.py
+  python -B cross29_tune/cover.py candidate.json --vmin 53/200 --cut .1591 --mode binary
   python -B cross29_tune/cover.py candidate.json --vmin 53/200 --cut .1591 --mode cube --shards 12
-结果见 completed-shards.log。上面的默认命令采用串行划分，叶区间数可有差异。
+
+completed.log 记录浮点覆盖的 367,062 个叶盒；completed-shards.log 记录 12 个整数分片合计
+629,560 个叶盒。两个检查器的划分各自独立。base-03A 放有重放时按哈希核对的基础源码。
+
+当前仓库已给出同一目标的端到端 Lean 定理 Feedback.New35.all_games，入口为
+../../formalization-19835/src/New35/AllGames.lean。该证明采用另一组辅助参数：
+v ≥ 17/64、斜率截断量 0.15、曲率参数 0.114999。上面的 64 步推导所得 v > 0.26639
+由书面证明给出。完整重放说明在 ../../REPRODUCING.md。
+
+2026 年 11 月 29 日校订了复现指引。修订前的说明、校验清单和原始区间记录可在
+Git 提交 ba05a145d9687ea17cb8003a52f15bfe9277184f 下按同一路径查阅。

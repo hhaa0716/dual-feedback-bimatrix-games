@@ -1,6 +1,6 @@
 # 前版 $0.198515$ 的输入、返回值与证明入口
 
-这里的“定理 1”指 $0.198515$ 版的全输入定理。下面列出的精确 LP、近似 LP 和带费用计数器的整数算法均保留该精度。新版 $0.19835$ 的证明范围与入口见[仓库首页](../README.md)。
+这里的“定理 1”指 $0.198515$ 版的全输入定理。下面列出的精确 LP、近似 LP 和带费用计数器的整数算法均保留该精度。现稿定理 1 在精确有理 LP 模型下给出 $0.19835$ 的全输入保证。[现稿 Lean 定理](../formalization-19835/src/New35/AllGames.lean)
 
 **先读一个定理即可核对输出保证。** `Feedback.MainTheorem.solve_mixed_deviations` 的结论直接写出了求解器返回值、两组概率的非负性与归一化，以及在原始收益矩阵上的两个期望收益差。它允许对手一方保持原策略时，另一方改用任意实概率混合策略。所有收益差都用有限求和表示。要检查证明，请在构建过的 `optional-native` 目录执行 `lake env lean -DwarningAsError=true MainTheorem.lean`。[完整定理](../optional-native/MainTheorem.lean)
 
@@ -36,4 +36,4 @@ $$
 
 长时域取 $K=3\cdot2^{72}$ 条滤波支路，$S=2^{36}64^{K-1}$，$\mu=2^{-30}$，$T=\lceil40S/\mu\rceil+1$。这些常数独立于输入位长。近似 LP 子程序对 $d$ 行、容差 $1/N$ 执行 $d(6N)^2$ 步，论文精度取 $N=2^{49}$。机器证明对任意输入和时刻推理。数值证书只须对固定的三变量区域作一次全域计算。附录 J 的毫秒数测量的是给定 TS 策略后的一轮后处理。[时域定义](Feedback/Clocks.lean) · [整数近似规划](Feedback/ApproximateLP.lean) · [实验说明](../experiments/ts-postprocessing/README.md)
 
-论文定理 2 研究指定更新规则在反例族上的整段失败，其一般构造与归纳证明见第 5 节和附录 D。可在缩小的实例上独立重算逐轮的严格不等式。[复现指南](../REPRODUCING.md)
+现稿定理 2 研究指定更新规则在反例族上的整段失败，第 6 节给出一般构造，附录 D 给出归纳证明。可在缩小的实例上独立重算逐轮的严格不等式。[第 6 节](../paper/cross-round/barrier-main.tex) · [附录 D](../paper/cross-round/barrier.tex) · [复现指南](../REPRODUCING.md)

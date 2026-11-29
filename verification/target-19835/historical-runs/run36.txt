@@ -1,0 +1,35 @@
+s 4959/25000 cut 3/20 M 90287/24795 A 558676732447/189019622704000 B 262867574947/147671580237500
+curvature -27171515863121943/118137264190000000 = -0.2299995352814505 time error 6432987021720321142830201170795981468538354667/117773519180090109670621137852844741979359150080000000 = 5.4621676133184893e-08 extra allowance 1/10000000000 sum 5.4721676133184894e-08
+gate ['9/10', '269/250', '7/10'] max 43/25 global H < 36.08940830470228
+target 4959/25000 post-burn cube v >= 17/64; preliminary + finite cost <= 5.4721676133184894e-08
+binary  Uncertified precision-limited box centered at (1.2451492009867011, 0.80664062499999922, 1.2451492009867007), upper -7.9999999999140965e-08, slab 3, refined 0
+cube  100000 q=21 d=34 time=200.563
+Traceback (most recent call last):
+  File "<development>/cross29_gateverify/check.py", line 103, in <module>
+    list(pool.map(lambda name: cross['cover'](out,name,threshold),jobs))
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<development>/cross29_gateverify/check.py", line 91, in audit
+    cube.write_text(code,encoding='utf-8')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-stdlib>/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-stdlib>/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<python-stdlib>/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "<python-stdlib>/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<python-stdlib>/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<development>/cross29_gateverify/check.py", line 91, in <lambda>
+    cube.write_text(code,encoding='utf-8')
+                                   ^^^^^^^^
+  File "<repository>/verification/trajectory/proof_cross/replay_cross.py", line 119, in cover
+    run.check_returncode()
+  File "<python-stdlib>/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['<temporary>/cube.exe']' returned non-zero exit status 4294967295.

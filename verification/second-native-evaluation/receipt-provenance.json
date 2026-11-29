@@ -1,0 +1,41 @@
+[
+  {
+    "chunk": "chunk-01",
+    "original_sha256": "ab93f2b66ee8c5ab8a7a81565a7c6870be70397608a3aa9047d274ef20f00142",
+    "published_sha256": "c8445366679c15c600db2f2a2afb275331dabd29032ec1320921c7e27fea48a6",
+    "removed_fields": [
+      "parent",
+      "process"
+    ]
+  },
+  {
+    "chunk": "chunk-02",
+    "original_sha256": "4ad772e433b655e39e668d40b3f502824196b2d3e463ada1abaab3cc7eb3f7e6",
+    "published_sha256": "193598a5c6f6c9a597dad83ff057af2745bd062a643fb820ae9e47af408544bd",
+    "removed_fields": [
+      "parent",
+      "process"
+    ]
+  },
+  {
+    "chunk": "chunk-03",
+    "original_sha256": "76b40d9363906e7a3640764eecb0e9568d2a090c022ee79f81d67767e55fcfc7",
+    "published_sha256": "a4a32ccc37d0c81b280ad0b7e9dd1e7e19e60e85498916ac764fad54a946cc71",
+    "removed_fields": [
+      "parent",
+      "process"
+    ]
+  },
+  {
+    "chunk": "chunk-04",
+    "original_sha256": "617a7b48c8be9718f5c3dca80d9e8dab99aad35f80ceb699e978ea0c99da27e5",
+    "published_sha256": "617a7b48c8be9718f5c3dca80d9e8dab99aad35f80ceb699e978ea0c99da27e5",
+    "removed_fields": []
+  },
+  {
+    "chunk": "chunk-47",
+    "original_sha256": "7488fdd6ac95899f0459f497f35d08e91c38ca5f7aa7953cc277e01e87f478ac",
+    "published_sha256": "7488fdd6ac95899f0459f497f35d08e91c38ca5f7aa7953cc277e01e87f478ac",
+    "removed_fields": []
+  }
+]

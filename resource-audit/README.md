@@ -1,4 +1,6 @@
-# 精确有理线性规划归约
+# 前版 0.198515 的精确有理线性规划归约
+
+本工程核对精度 $0.198515$ 下的精确 LP 调用、编码长度与输出。现稿 $0.19835$ 的精确 LP 输出正确性见单独的 Lean 定理。[现稿全输入定理](../formalization-19835/src/New35/AllGames.lean)
 
 对任意非空的有理矩形双矩阵博弈，若每项收益都在 $[0,1]$ 内，且论文给出的长时钟立方体不等式成立，精确 LP 算法返回一对有理混合策略，双方各自的最大单方遗憾都至多为 $39703/200000=0.198515$。总定理使用两个显式前提。数学前提 `PhysicalConclusion.UniversalBound` 要求整个立方体上的目标函数至多为 $-10^{-6}$。计算前提 `ScalarBinaryClient.Exact` 要求普通有理 LP 的求解器对已取得的最小值返回其规范二进制有理数编码。这两个前提分别出现在 Lean 定理的参数中。[总定理](ResourceAudit/ExactWireTheorem.lean)
 
@@ -27,4 +29,4 @@ lake env leanchecker -v ResourceAudit
 
 `Smoke.lean` 对单矩阵 $[1/3]$ 验证三次实际二进制请求和规范回复，结果是 `(3, [1, 1, 1 / 3])`。该例中的回调只处理指定实例。总定理对每个满足精确值规范的求解器成立。[测试源码](Smoke.lean) · [来源与 SHA-256](verification/source-sha256.tsv)
 
-本次发布在 Lean 4.33.1 上逐模块以警告即错误重新编译了全部 52 个库模块及 2 个审计文件。两个总定理均只依赖 `propext`、`Classical.choice`、`Quot.sound`，15 项公理查询的并集也只有这三项。另外单独完成了 `ResourceAudit.LPHeader` 的内核重放。全库 leanchecker 重放尚待完成。[严格编译清单](verification/strict-build.tsv) · [公理输出](verification/axioms.txt) · [实际样例](verification/smoke.txt) · [核验状态](verification/verification.json)
+最初的资源审计在 Lean 4.33.1 上逐模块以警告即错误重新编译了全部 52 个库模块及 2 个审计文件。两个总定理均只依赖 `propext`、`Classical.choice`、`Quot.sound`，15 项公理查询的并集也只有这三项。当时的内核重放只覆盖 `ResourceAudit.LPHeader`。随后，补充工程用 `leanchecker -v ResourceAudit` 重放全部 52 个本地库模块，每个模块恰好一次，退出码为 0。[初次编译](verification/strict-build.tsv) · [公理输出](verification/axioms.txt) · [实际样例](verification/smoke.txt) · [初次核验状态](verification/verification.json) · [后续重放清单](../host-native-joint/verification/supplementary-kernel.json) · [全库重放日志](../host-native-joint/verification/supplementary-kernel-ResourceAudit.txt)

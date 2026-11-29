@@ -1,0 +1,10 @@
+{
+  "file": "chunk-04.tsv",
+  "sha256": "0a73f098b079f77312b02f9c87765ae7722d884df6b17627662d135ba6f8448c",
+  "pieces": 19,
+  "leaves": 12906,
+  "exit": 0,
+  "elapsed_s": 90.60899999999674,
+  "predicate_time_ms": 84691,
+  "log_sha256": "9d139bf8e39232dd69f24bc03f57c82d55c41c0137011eab2d1cb91ee3395c39"
+}

@@ -10,6 +10,8 @@ import time
 
 
 QUICK = (
+    ("verification/project-kernel-audit/check.py",),
+    ("verification/second-native-evaluation/verify.py",),
     ('verification/target-19835/check_frozen.py',),
     ('verification/target-19835/occupancy/ledger.py',),
     ('verification/target-19835/occupancy/check_faces.py',),
@@ -30,6 +32,8 @@ QUICK = (
 )
 
 FULL = (
+    ("verification/project-kernel-audit/check.py",),
+    ("verification/second-native-evaluation/verify.py",),
     ('verification/target-19835/check_frozen.py',),
     ('verification/target-19835/occupancy/ledger.py',),
     ('verification/target-19835/occupancy/check_faces.py',),

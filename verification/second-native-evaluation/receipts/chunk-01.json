@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "chunk": "chunk-01.tsv",
+  "exit": 0,
+  "log_sha256": "82afd751d0f1758cb926a86170464ca7f0d14cac603c6604a06978585c6fb6b9",
+  "observation": "Windows process handle exit status of the exact Lean launcher started by this coordinator"
+}

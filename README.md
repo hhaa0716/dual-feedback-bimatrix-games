@@ -12,13 +12,13 @@
 
 Cogentic 的算法把一次线性规划给出的对偶行策略与各个纯列配对。我们再解一个线性规划，寻找能与同一行策略配对的混合列。如果仍然失败，就有一个共同的对偶权重约束所有列。这一步与历史规划对当前最佳列的约束合用，此前已给出 $0.198515$ 的全输入保证。
 
-此前的数值证书还需控制一个三个坐标都等于 $1/4$ 的点。若要求在整个立方体逐点证明特定判据为负，该点给出约 $0.198361096$ 的障碍。新版利用所有轮次来自同一对收益矩阵这一事实。假设全程失败，固定行玩家的一个安全对手，并把当前最佳列代回较早的失败规划。这样可以证明预热后慢支路的平均斜率始终大于 $0.26639$。将预热期单独计费后，只须在慢支路坐标至少为 $0.265$ 的区域上作区间核验。[轨迹不等式及误差账本](verification/target-19835/occupancy/README.md) · [有限区间证书](REPRODUCING.md#interval-certificates)
+此前的数值证书还需控制一个三个坐标都等于 $1/4$ 的点。若要求在整个立方体逐点证明特定判据为负，该点给出约 $0.198361096$ 的障碍。新版利用所有轮次来自同一对收益矩阵这一事实。假设三项检验在长时域的每一轮均失败，固定行玩家的一个安全对手，并把当前最佳列代回较早的失败规划。这样可以证明预热后慢支路的平均斜率始终大于 $0.26639$。将预热期单独计费后，只须在慢支路坐标至少为 $0.265$ 的区域上作区间核验。[轨迹不等式及误差账本](verification/target-19835/occupancy/README.md) · [有限区间证书](REPRODUCING.md#interval-certificates)
 
-本文还给出该算法自身的限制。对每个有理数 $4/21\le s<(2-\sqrt{2})/3$，在本文两组时间参数中的任一组下，都有有限有理博弈使三项退出检验在给定时域的每一轮都失败。每轮选中的最佳列和反馈行均唯一。这个下界针对本文的更新与退出规则。
+第 6 节还给出该算法自身的限制。对每个有理数 $4/21\le s<(2-\sqrt{2})/3$，在本文两组时间参数中的任一组下，都有有限有理博弈使三项退出检验在给定时域的每一轮都失败。每轮选中的最佳列和反馈行均唯一。定理 2 及其附录给出了这个失败博弈族的构造证明。
 
 ## Abstract
 
-For every pair of explicitly given rational payoff matrices with nonempty finite action sets and entries in $[0,1]$, our deterministic polynomial-time algorithm returns a rational strategy profile in which neither player can gain more than $3967/20000=0.19835$ by deviating. The algorithm pairs the row strategy returned by a first linear program with a mixed column strategy. If the second program also fails, one dual weight constrains all columns. Testing earlier programs against a later best-response column gives a further restriction on the average slope of the slow filters. This excludes a corner of the three-variable relaxation after a short initial interval and yields the claimed improvement over $1/5$. Conversely, for each rational $4/21\le s<(2-\sqrt{2})/3$, a finite rational game makes all three exit tests of this algorithm fail throughout its prescribed horizon.
+For every pair of explicitly given rational payoff matrices with nonempty finite action sets and entries in $[0,1]$, our deterministic polynomial-time algorithm returns a rational strategy profile in which neither player can gain more than $3967/20000=0.19835$ by deviating. A second linear program searches for a mixed column strategy to pair with the row strategy returned by the first dual program. If this search also fails, one dual weight constrains all columns. Suppose that at $s=0.19835$ all three tests fail in every round of the long schedule. Testing earlier failed programs against a later best-response column then forces the mean slope of the slow filters above $0.26639$ after warm-up. A certificate on the remaining region rules out such a run at $0.19835$. Conversely, for each rational $4/21\le s<(2-\sqrt{2})/3$, we construct a finite rational game on which all three exit tests of this algorithm fail throughout its prescribed horizon.
 
 ## 复现与形式化范围 · Reproduction and formalization
 
@@ -31,9 +31,9 @@ python scripts/build.py --lang en
 
 **$0.19835$**。解析证明使用显式有理输入、精确线性规划和长时域。慢支路界接到三变量判据后，分别用向外舍入的 binary64 区间和定点整数区间覆盖连续区域。冻结运行分别有 367,062 和 629,560 个叶盒。快速命令核对有理数账本和存档，全覆盖可重新编译运行。[复现指南](REPRODUCING.md#interval-certificates)
 
-**端到端 Lean 验证 / End-to-end Lean verification.** 对上述任意两张收益矩阵，`Feedback.New35.all_games` 证明长时域精确 LP 算法的实际输出满足 $3967/20000=0.19835$ 的遗憾界，允许两位玩家分别使用任意实概率混合偏离。这一定理的传递公理含 902 条由 Lean 编译器执行的原生数值断言。前版对有理近似 LP 实现及其计费模型给出的验证精度为 $0.198515$。[新版 Lean 定理](formalization-19835/src/New35/AllGames.lean) · [签名及传递公理](formalization-19835/audit/theorems.txt) · [前版算法与定理](formalization/THEOREMS.zh-CN.md)
+**端到端 Lean 验证。** `Feedback.New35.all_games` 证明定理 1 的输出保证。对上述每个输入，使用经典选择固定精确 LP 最优解的 `paperOutput` 返回一对有理策略。任一方改用任意实混合策略的收益增量至多为 $0.19835$。该证明依赖三项标准逻辑公理及 902 项原生数值断言。正文另行通过选取最优基本解和经典有理 LP 算法证明多项式位时间。前版对有理近似 LP 实现的形式化保证为 $0.198515$。附录 J 的四个算例采用实验阈值 $0.198530$。[新版 Lean 定理](formalization-19835/src/New35/AllGames.lean) · [签名及传递公理](formalization-19835/audit/theorems.txt) · [前版算法与定理](formalization/THEOREMS.zh-CN.md)
 
-The Lean theorem `Feedback.New35.all_games` covers the actual output of the exact-LP algorithm on every admissible input, with regret at most $0.19835$ against any real mixed deviation. Its proof uses 902 native numerical assertions. The formal result for the earlier approximate-LP implementation is $0.198515$. [Proof sources and replay instructions](formalization-19835/REPLAY.md)
+**End-to-end Lean verification.** The theorem `Feedback.New35.all_games` proves the output guarantee of Theorem 1 for the fixed exact-LP selector. Its proof uses three standard logical axioms and 902 native numerical assertions. The paper proves the polynomial bit-time bound by selecting basic optima and applying standard rational LP algorithms. Theorem 2, the finite-horizon failure construction, has a separate proof in the paper. The earlier approximate-LP implementation has a formal guarantee of $0.198515$. [Proof sources and replay instructions](formalization-19835/REPLAY.md)
 
 **AI 贡献声明**　项目发起人仅提出研究问题。此后，本项目新增的方法设计、证明推导、代码编写、实验与计算复核、Lean 形式化以及论文撰写，几乎全部由 ChatGPT-6.2 Astra 完成。
 

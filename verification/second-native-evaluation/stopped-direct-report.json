@@ -1,0 +1,121 @@
+{
+  "optional_second_evaluation_complete": false,
+  "scheduled_chunks": 48,
+  "published_public_ir_manifest_sha256": "e1f22b68d52af1598cb78f0ea3e23f438dcce154b5cc55f292204864c5c87a3c",
+  "actual_frozen_native_goal_fields_previously_matched": 902,
+  "receipted_chunks": 5,
+  "receipted_distinct": {
+    "pieces": 94,
+    "leaves": 64527,
+    "by_predicate": {
+      "fast": 93,
+      "pass": 1
+    }
+  },
+  "receipted_details": [
+    {
+      "log": "complete-run/chunk-01.txt",
+      "receipt": "complete-run/exits/chunk-01.json",
+      "sha256": "82afd751d0f1758cb926a86170464ca7f0d14cac603c6604a06978585c6fb6b9",
+      "pieces": 18,
+      "leaves": 12904,
+      "by_predicate": {
+        "fast": 18
+      }
+    },
+    {
+      "log": "complete-run/chunk-02.txt",
+      "receipt": "complete-run/exits/chunk-02.json",
+      "sha256": "7c6767a6274e6f4bc7b2e1dbae841232b1f2496efc2c8d138c3e73e280b5cd1b",
+      "pieces": 19,
+      "leaves": 12906,
+      "by_predicate": {
+        "fast": 19
+      }
+    },
+    {
+      "log": "complete-run/chunk-03.txt",
+      "receipt": "complete-run/exits/chunk-03.json",
+      "sha256": "9d2c3c9a4cd03ae987a1a315a329a281f7112f4959912f19f670852dbe1f41c1",
+      "pieces": 19,
+      "leaves": 12906,
+      "by_predicate": {
+        "fast": 18,
+        "pass": 1
+      }
+    },
+    {
+      "log": "two-workers/chunk-04.txt",
+      "receipt": "two-workers/chunk-04.receipt.json",
+      "sha256": "9d139bf8e39232dd69f24bc03f57c82d55c41c0137011eab2d1cb91ee3395c39",
+      "pieces": 19,
+      "leaves": 12906,
+      "by_predicate": {
+        "fast": 19
+      }
+    },
+    {
+      "log": "third-worker/chunk-47.txt",
+      "receipt": "third-worker/chunk-47.receipt.json",
+      "sha256": "8367a6b418acdf634595ca14f12f96d0d2f7175ae20b1327d1ff3eb55464605d",
+      "pieces": 19,
+      "leaves": 12905,
+      "by_predicate": {
+        "fast": 19
+      }
+    }
+  ],
+  "uncredited_rows_in_formal_run": [
+    {
+      "log": "complete-run/chunk-00.txt",
+      "sha256": "b32200735912474a15443d86fae600c7742d21ff6ba313308e56d7157a45b1b9",
+      "pieces": 19,
+      "leaves": 12906,
+      "by_predicate": {
+        "fast": 19
+      }
+    },
+    {
+      "log": "two-workers/chunk-05.txt",
+      "sha256": "ed1a103c1fd0785eb7d9c6a30990e71d94082485af9efc3b7d81cbf67fef792c",
+      "pieces": 2,
+      "leaves": 3771,
+      "by_predicate": {
+        "fast": 2
+      }
+    },
+    {
+      "log": "two-workers/chunk-06.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pieces": 0,
+      "leaves": 0,
+      "by_predicate": {}
+    },
+    {
+      "log": "third-worker/chunk-46.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pieces": 0,
+      "leaves": 0,
+      "by_predicate": {}
+    }
+  ],
+  "additional_formal_ids_with_true_line_only": {
+    "pieces": 21,
+    "leaves": 16677,
+    "by_predicate": {
+      "fast": 21
+    }
+  },
+  "earlier_four_long_chunks_true_lines_only": {
+    "pieces": 10,
+    "leaves": 20224,
+    "by_predicate": {
+      "fast": 10
+    }
+  },
+  "earlier_separate_sealed_pilot": {
+    "pieces": 8,
+    "leaves": 35,
+    "complete": true
+  }
+}

@@ -33,7 +33,7 @@ whenever this upper bound for e is at most 1/4. The right-hand side increases wi
 
 Take P=ceil(10^16/p_{K−32}) and t≥2P. Across any combination of at most 66 inner lags and the outer lag, the probability of a negative time or of reaching before the published start of the slope cap is at most 134/10^16+32(66+6)/K. This follows by excluding the top 32 branch labels, then using Markov's inequality on the remaining expected lag. Each relevant maximum-index coupling costs at most binom(66,2)65/(63K). Each ancestry step incurs at most 3ν in rounding the inner updated center and smoothing, 5τ from smoothing the bounded excess (b<4 and k≤64), 4 times the invalid-time probability, plus one additional inner-kernel error; the weights sum to at most four. The lost end of the geometric recursion costs at most g^64(1+4ℓ). The initial pure-test comparison and anchor costs are less than 8τ. Their sum is below 1e−5. The minimax correction has already been charged inside e. The loss from the clipped-raw conversion on exceptional times is less than five times their probability. Filtering at cell boundaries and moving to a point inside a cell costs less than 1.4e−10 in the long schedule. These give the three stated rounded-down bounds, and the excluded fraction 2P/T<2e−52. A cube certificate using the faces still needs to pay its own upper bound on the functional over the excluded times.
 
-Both rational checks run from the workspace root with the Python standard library.
+Run both rational checks from the repository root with the Python standard library.
 
-    python -B cross29_occup/ledger.py
-    python -B cross29_occup/check_faces.py
+    python -B verification/target-19835/occupancy/ledger.py
+    python -B verification/target-19835/occupancy/check_faces.py
