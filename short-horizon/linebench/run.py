@@ -1,7 +1,7 @@
 """Compare the fixed-y line certificate with the native short solver and inexpensive controls."""
 import json
 import sys
-from collections import Counter
+from collections import Counter, deque
 from fractions import Fraction as Q
 from pathlib import Path
 
@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT / "obstruction"))
 import panels
 import solver as lp
 import slow_anchor
+from history_gate import find_midpoint_certificate
+from pure_segments import pure_partners
 from segment import interval_on_segment
 
 S = lp.TARGET
@@ -45,7 +47,8 @@ def probes(R,C,rv,rs,rc,cv,cs,cc):
     return {"security_minimizers":profile,"fixed_first_row_lp":cert(R,C,lp.pure(m,0),lp.from_lp(res.x[:-1]))}
 
 
-def gated(R,C,K,h,max_rounds,security,lp_cap=None):
+def gated(R,C,K,h,max_rounds,security,lp_cap=None,history_window=0,fresh_columns=False,
+          reference_history=False,reference_pair=False):
     originalR,originalC=R,C
     rv,rs,rc,cv,cs,cc=security
     swap=False
@@ -64,6 +67,9 @@ def gated(R,C,K,h,max_rounds,security,lp_cap=None):
     m,n=A.shape
     states=[lp.pure(m,0)]*K
     steps=[h/64**i for i in range(K)]
+    history=deque(maxlen=history_window)
+    previous_feedback = None
+    previous_reference = None
     calls=2
     for t in range(1,max_rounds+1):
         if lp_cap is not None and calls >= lp_cap:
@@ -85,12 +91,63 @@ def gated(R,C,K,h,max_rounds,security,lp_cap=None):
         for j in np.flatnonzero(score<=float(S)+lp.LP_TOL):
             pair=lp.exact_candidate(R,C,q,lp.pure(n,int(j)),S,S)
             if pair:return accept("pure",t,calls,*pair)
+        if history_window:
+            history.append((t,q,y))
+            if t >= 2:
+                hit = find_midpoint_certificate(R,C,history,S)
+                if hit is not None:
+                    hist_row, hist_col, row_rounds, col_rounds = hit
+                    result = accept("history",t,calls,hist_row,hist_col)
+                    if swap:
+                        row_rounds, col_rounds = col_rounds, row_rounds
+                    result["midpoint_rounds"] = {"x": list(row_rounds), "y": list(col_rounds)}
+                    return result
+        if fresh_columns:
+            if previous_feedback is not None:
+                witness = next(pure_partners(R, C, previous_feedback, q, S), None)
+                if witness is not None:
+                    column, weight, _, _ = witness
+                    mixed = tuple((1-weight)*old + weight*new
+                                  for old, new in zip(previous_feedback, q))
+                    result = accept("fresh_column",t,calls,mixed,lp.pure(n,column))
+                    result["fresh_action"] = {
+                        "player": "row" if swap else "column", "index": column,
+                        "feedback_rounds": [t-1,t], "weight_on_latest": str(weight),
+                    }
+                    return result
+            previous_feedback = q
         if lp_cap is not None and calls >= lp_cap:
             return dict(stage="cap",round=t,lp_calls=calls,certificate=None,interval=None)
         sec=lp.solve_kite(A,B,q_arr,float(lp.REF));calls+=1
         if sec.value<=float(lp.REF_CUTOFF)+lp.LP_TOL:
             pair=lp.exact_candidate(R,C,q,lp.from_lp(sec.y),lp.REF,lp.REF_CUTOFF)
             if pair:return accept("secondary",t,calls,*pair)
+        if reference_history or reference_pair:
+            reference_col = lp.from_lp(sec.y)
+        if reference_pair:
+            reference_feedback = lp.from_lp(sec.q)
+            midpoint = tuple((a+b)/2 for a,b in zip(q,reference_feedback))
+            if cert(R,C,midpoint,reference_col):
+                return accept("reference_pair",t,calls,midpoint,reference_col)
+        if reference_history:
+            if previous_reference is not None:
+                old_q, old_col = previous_reference
+                midpoint = tuple((a+b)/2 for a,b in zip(old_q,q))
+                # Exchange the players to apply the existing affine interval
+                # test to a column segment with a fixed row strategy.
+                interval = interval_on_segment(tuple(zip(*C)),tuple(zip(*R)),
+                                               old_col,reference_col,midpoint,S)
+                if interval is not None:
+                    lo, hi = interval
+                    weight = (lo+hi)/2
+                    mixed = tuple((1-weight)*a+weight*b for a,b in zip(old_col,reference_col))
+                    result = accept("reference_history",t,calls,midpoint,mixed,[str(lo),str(hi)])
+                    result["reference_mix"] = {
+                        "player": "row" if swap else "column", "rounds": [t-1,t],
+                        "weight_on_latest": str(weight),
+                    }
+                    return result
+            previous_reference = q,reference_col
         if t<max_rounds:
             states=[lp.on_grid(tuple((1-step)*a+step*b for a,b in zip(z,q)),GRID)
                     for z,step in zip(states,steps)]

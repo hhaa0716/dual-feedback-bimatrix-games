@@ -98,6 +98,21 @@ def main():
     robust = subprocess.check_output([sys.executable, "-B", str(ROOT / "obstruction/robust_slow.py")], cwd=ROOT)
     assert json.loads(robust)["5_by_4"]["line_gate_interval"] == ["4023/7990", "15977/22010"]
     print("The 5-by-4 example passes the interval and failed-precheck calculations.")
+    window = subprocess.check_output([sys.executable, "-B", str(ROOT / "history/verify_windows.py"),
+                                      "--game", str(ROOT / "linebench/linecounter/game.json")])
+    assert json.loads(window) == read("history/windows.json")
+    print("The nine-row history witnesses and three-round separation agree with the exact game.")
+    guard = ROOT / "history/guard"
+    for name in ("check.py", "audit_phases.py", "check_pure_segments.py", "secondary_feedback.py"):
+        subprocess.run([sys.executable, "-B", str(guard / name)], cwd=guard, check=True)
+    fixture = runpy.run_path(str(guard / "check.py"))["serialized_game"]()
+    assert fixture == read("history/guard/game.json")
+    small = runpy.run_path(str(ROOT / "history/row-pool/check.py"))
+    small["check"]()
+    stored = read("history/row-pool/game.json")
+    assert stored == {k: [list(map(str,row)) for row in small[k]] for k in ("R","C")}
+    profile = read("history/row-pool/cli-result.json")["certificate"]
+    check_pair((small["R"],small["C"]), profile, profile["regret"])
     replay()
 
 

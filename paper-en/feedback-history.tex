@@ -1,0 +1,23 @@
+\subsection{How many rounds of feedback repair the eight-cycle?}\label{sec:feedback-history}
+Save the row feedback $q_t$ and the primal column strategy $y_t$ returned by the primary LP in round $t$, starting at $t=0$. A pair of independently mixed strategies from the last $k$ rounds lies in
+\[
+  \operatorname{conv}\{q_t,\ldots,q_{t+k-1}\}
+  \ \times\ \operatorname{conv}\{y_t,\ldots,y_{t+k-1}\}.
+\]
+The two players draw independently from their resulting strategies. A useful inexpensive test checks all pairs of midpoints in this product, allowing either endpoint to be repeated. Four rounds give at most ten midpoint candidates per side. Evaluating both regrets on the original game adds no LP call.
+
+\auxresult{thm:four-history}{Four rounds are necessary and sufficient on the eight-cycle}
+For the unrounded $9\times8$ run in Theorem~\ref{thm:half-cycle}, the least $k$ for which the displayed product contains an $s$-approximate equilibrium is four, from any starting phase. Two midpoints suffice in the fourth round.
+
+\paragraph{Proof.}
+Cyclic symmetry reduces the calculation to $t=0$. We have $q_t=e_{t+1}$ and $y_t=w e_t+(1-w)e_{t+4}$ with indices modulo eight and $w=65171/120200$. For $y_0,y_1,y_2$ take the column deviations $(e_2+e_3)/2,e_2,e_2$, respectively. Minimizing the gain of each deviation over the three vertices $q_0,q_1,q_2$ gives, in order,
+\[
+     8029/30050,\qquad 1045551/3005000,\qquad 495261/2404000.
+\]
+Each exceeds $s$, so the same bounds hold at every mixed row in their convex hull. At any such row the best column payoff exceeds the payoff of \emph{each} $y_j$ by more than $s$. Averaging the latter payoffs with arbitrary weights proves the lower bound for the entire product. For the upper bound take
+\[
+    x=(q_0+q_3)/2,\qquad y=(y_0+y_1)/2 .
+\]
+Direct evaluation gives row and column regrets $(1020763,1293841)/9616000$, both below $s$. Counting both security LPs, two LPs in each of the three failed rounds and one primary LP in round four gives nine calls. \hfill$\square$
+
+Which strategies are retained matters. Averaging the first two \emph{centers} and the corresponding primal columns gives regrets $1242873/9616000$ and $310641351/1634720000$ after five LPs. In fact, the security LP for $R$ alone produces an exact equilibrium on this example. Its row strategy projects to the uniform distribution. Against its minimizing column strategy, the eight ordinary row payoffs are each at most $421/800$ and have exactly that mean. Invertibility of the ordinary $R$ forces that column strategy to be uniform too. The four-round threshold concerns the feedback histories specified above.

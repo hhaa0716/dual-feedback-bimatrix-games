@@ -1,0 +1,138 @@
+{
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "panel": {
+    "games": 597,
+    "physical_lp_counts": {
+      "2": 14,
+      "3": 583
+    },
+    "exits": {
+      "line": 124,
+      "primary": 445,
+      "pure": 14,
+      "security": 14
+    }
+  },
+  "rotating_example": {
+    "runs": [
+      {
+        "orientation": "original",
+        "window": 0,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "original",
+        "window": 0,
+        "lp_calls": 9,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "original",
+        "window": 3,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "original",
+        "window": 3,
+        "lp_calls": 9,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "original",
+        "window": 4,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "original",
+        "window": 4,
+        "lp_calls": 9,
+        "stage": "history",
+        "certified": true
+      },
+      {
+        "orientation": "original",
+        "window": 8,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "original",
+        "window": 8,
+        "lp_calls": 9,
+        "stage": "history",
+        "certified": true
+      },
+      {
+        "orientation": "swapped",
+        "window": 0,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "swapped",
+        "window": 0,
+        "lp_calls": 9,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "swapped",
+        "window": 3,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "swapped",
+        "window": 3,
+        "lp_calls": 9,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "swapped",
+        "window": 4,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "swapped",
+        "window": 4,
+        "lp_calls": 9,
+        "stage": "history",
+        "certified": true
+      },
+      {
+        "orientation": "swapped",
+        "window": 8,
+        "lp_calls": 8,
+        "stage": "cap",
+        "certified": false
+      },
+      {
+        "orientation": "swapped",
+        "window": 8,
+        "lp_calls": 9,
+        "stage": "history",
+        "certified": true
+      }
+    ],
+    "nine_call_regrets": [
+      "8492204658911/80000000000000",
+      "10764068219637/80000000000000"
+    ]
+  },
+  "total_physical_lp_calls": 1913
+}

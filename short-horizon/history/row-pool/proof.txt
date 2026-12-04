@@ -1,0 +1,101 @@
+Why a primary-feedback row hull need not contain any approximate equilibrium
+
+Let s=3967/20000. Use rows A,B,G,D,Z and columns H,L1,L2,E. All decimals
+are exact rationals. The two payoff matrices are
+
+                  R                                  C
+   .201    .201    .201    .201           1      0       0      0
+   1       .2009   .2009   .60            .35    0       0      1
+   .999    .2008   .2008   1              0      .205    0      0
+   0       .42     0       .10            1      0       0      0
+   0       0       0       0              0      0       0      0
+
+Proposition. On this game a geometric schedule can produce an exponentially
+long primary feedback history such that no row strategy in the convex hull
+of the security anchor, the centers, all branch states and all primary dual
+feedbacks can achieve s with ANY column strategy, even one chosen from the
+entire column simplex. With exact updates, h in (0,1] and step sizes h*64^-i,
+the first Omega(64^(K/2)/h) rounds have this property for sufficiently large
+branch counts K, for every choice of LP optima. A single new row direction
+from the first failed reference LP already supplies a solution at four LP
+calls including initialization. The obstruction concerns candidates using
+only the indicated row strategies. The pure Z is a dominated row; its
+purpose is to make the minimizing security-defense precheck fail as well.
+The row-hull obstruction survives deletion of Z: the row security below is
+unaltered and mixing .9 G+.1 A keeps all column payoffs at most .1845.
+
+Security and presolve. A guarantees .201; L2 yields strictly less on every
+other row. Hence A is the unique row security strategy. Z gives column
+security value zero. Every other row pays something positive in a column,
+so Z is also the unique minimizing row defense in C. With this defense,
+any column partner allows a row deviation of at least .201. All 20 pure
+pairs and the uniform pair fail the target, by direct evaluation.
+
+Global row exclusion. Set x(z)=(1-z)A+zB. For any z in [0,1], even if it
+was not a filter center, one of H,E is a best column. H is best for z<=20/33,
+E for z>=20/33. For a column j form
+
+  F_j(z)=(33/50)[R_Gj-x(z)R_j]
+          +(17/50)[max_l x(z)C_l-x(z)C_j].
+
+These functions are affine on each side of 20/33. Across the twelve values
+given by z in {0,20/33,1} and the four columns, the least is
+1699241/8250000 > s. Thus for every mixed y the weighted sum of the gain
+from the row deviation to G and the best column deviation is at least that
+amount. At least one player has actual regret strictly above the target.
+This lower bound holds for all y regardless of how they are generated.
+
+True primary feedback. At any center x(z) with 0<=z<=3/8, H is the best
+column. Put a=.7991(1-z), g=.799(1-z), d=1-.65z and T=a+d. The gains from
+row B against individual columns are (1-z)(.799,-.0001,-.0001,.399).
+The losses with respect to H are (0,d,d,1-1.65z). A dual supported on row B
+with mean weight lambda=a/T has positive mass on both legal endpoint
+weights; s<lambda<1-s (the ratio of affine functions stays between its
+endpoint values). A primal allocating mass 1-ell to H and total mass
+ell=g/T to L1,L2 attains equal regrets V=ell*d. Indeed ell<1/2, B strictly
+beats each row against this primal, and splitting the L mass has no effect
+on the two regrets. The dual scores coincide with V on H,L1,L2; its E
+score minus V, multiplied by T, equals
+
+  (1-z)[.7991(1-1.65z)-.40 d]>0.
+
+The bracket is affine and positive throughout [0,3/8] by its endpoints.
+These matching scores certify optimality. As B is uniquely best against
+the primal, every optimal dual projects to B. Complementary slackness
+against the displayed dual gives the above form of every primal. The
+primary test fails by the global row exclusion and the equality of the
+two regrets at the optimum. At B the reference value computed below
+exceeds s, and its dual mean weight belongs to both [1/5,4/5] and
+[s,1-s]. This lower witness excludes native pure-column exits as well.
+
+If every preceding feedback was B, the branch average gives the center
+
+  z_t=(3/(4K)) sum_i [1-(1-h*64^-i)^t]
+
+at test t+1. For J=floor(K/2)-1>=0, bounding the first J terms by one
+and each remaining term by th*64^-i gives 4K z_t/3 <=
+J+th*64^-J/(1-1/64). Thus z_t<=3/8 whenever th<=(63/64)64^J.
+Induction proves the claimed waiting sequence. Under support-preserving
+simplex rounding with coordinate error <=1/D_grid, a branch's coordinate
+differs from its exact value by at most t/D_grid while B remains the
+feedback. For a horizon U and D_grid>=K U, choose J=floor(K/2)-2>=0
+and t<=U; the reserved one in the sum pays for the cumulative rounding.
+In particular this yields the same exponential rate under that rounding
+condition. For exact updates with h=1/2, directed rational bounds on the
+powers give the first t for which z_t>3/8 as 5, 390 and 1,599,617 for K=2, 4 and 8, respectively.
+At least that many rounds fail. Success at the following round is not
+asserted. These counts are obtained from the recurrence.
+
+Reference repair. At q=B the reference LP has primal
+y_ref=(400/1051,0,0,651/1051). The guard G is the unique best response;
+row and column regrets are both 260/1051. The dual on row G with mean
+weight 401/1051 equalizes the H and E scores at this value and gives
+strictly larger scores to L1,L2. Both endpoint weights 1/5 and 4/5 are
+used, so complementary slackness fixes y_ref uniquely and forces every
+reference dual to project to G. At x=(B+G)/2, G still best responds to
+the fixed y_ref, and E is the best column. Direct substitution gives
+both regrets exactly 130/1051 < s. This reference-segment test needs only
+the primal and feedback already returned by the failed reference LP;
+trying the midpoint itself requires no new LP.
+
+Run python -I -B check.py for exact endpoint, payoff and timing checks.

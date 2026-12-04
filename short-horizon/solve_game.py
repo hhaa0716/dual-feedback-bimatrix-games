@@ -43,6 +43,14 @@ def main():
     parser.add_argument("game", type=Path, help="JSON object with payoff matrices R and C")
     parser.add_argument("--max-lps", type=int, default=8, help="Hard LP-call cap including initialization (at least 2)")
     parser.add_argument("--branches", type=int, default=1)
+    parser.add_argument("--history-window", type=int, default=4,
+                        help="Rounds of primal and dual strategies for the midpoint check (default 4, 0 disables it)")
+    parser.add_argument("--fresh-columns", action="store_true",
+                        help="Test every pure column against the segment joining the latest two dual row strategies")
+    parser.add_argument("--reference-history", action="store_true",
+                        help="Search the segment between the latest two reference LP column strategies, using the mean of their primary row feedbacks")
+    parser.add_argument("--reference-pair", action="store_true",
+                        help="Test the mean of this round's primary and reference dual row feedbacks against the reference primal column strategy")
     parser.add_argument("--step", type=Fraction, default=Fraction(1,2))
     parser.add_argument("--verify", type=Path, help="Check an earlier output JSON using only the Python standard library")
     parser.add_argument("--output", type=Path, help="Optional result JSON path")
@@ -54,17 +62,25 @@ def main():
             raise ValueError("This run did not return a certificate")
         result = {"status":"verified", "regret":verify(r,c,saved["certificate"])}
     else:
-        if args.max_lps < 2 or args.branches < 1 or not 0 < args.step <= 1:
-            parser.error("Use --max-lps >= 2, --branches >= 1 and 0 < --step <= 1")
+        if args.max_lps < 2 or args.branches < 1 or not 0 < args.step <= 1 or args.history_window < 0:
+            parser.error("Use --max-lps >= 2, --branches >= 1, 0 < --step <= 1 and --history-window >= 0")
         from linebench.run import gated
         from solver import security
         import numpy as np
         security_solutions = (*security(np.asarray(r,dtype=float)), *security(np.asarray(c,dtype=float).T))
-        result = gated(r,c,args.branches,args.step,(args.max_lps-1)//2,security_solutions,lp_cap=args.max_lps)
+        result = gated(r,c,args.branches,args.step,(args.max_lps-1)//2,security_solutions,
+                       lp_cap=args.max_lps,history_window=args.history_window,fresh_columns=args.fresh_columns,
+                       reference_history=args.reference_history,reference_pair=args.reference_pair)
         if result["certificate"]:
             verify(r,c,result["certificate"])
         result.update(status="certified" if result["certificate"] else "no_certificate_within_budget",
-                      target=str(TARGET),max_lps=args.max_lps)
+                      target=str(TARGET),max_lps=args.max_lps,history_window=args.history_window)
+        if args.fresh_columns:
+            result["fresh_columns"] = True
+        if args.reference_history:
+            result["reference_history"] = True
+        if args.reference_pair:
+            result["reference_pair"] = True
     output = json.dumps(result,ensure_ascii=False,indent=2)+"\n"
     if args.output:
         args.output.write_text(output,encoding="utf8")

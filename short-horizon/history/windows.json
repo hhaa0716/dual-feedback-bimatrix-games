@@ -1,0 +1,51 @@
+{
+  "arbitrary_separate_weights_three_round_lower": [
+    "8029/30050",
+    "1045551/3005000",
+    "495261/2404000"
+  ],
+  "separate_four": {
+    "row_regret": "1020763/9616000",
+    "column_regret": "1293841/9616000"
+  },
+  "shared_four": {
+    "row_regret": "1398649/60100000",
+    "column_regret": "4601367/24040000"
+  },
+  "latest_four_lower": "1264727/6010000",
+  "latest_five": {
+    "row_regret": "8950987/60100000",
+    "column_regret": "5337813/30050000"
+  },
+  "uniform_q_y_max_by_length": [
+    "1817461/2404000",
+    "8346573/12020000",
+    "16624093/36060000",
+    "6994323/24040000",
+    "50593479/300500000",
+    "4525091/36060000",
+    "6312941/117796000",
+    "0"
+  ],
+  "latest_with_current_center_lower_by_length": [
+    "9701289/48080000",
+    "9701289/48080000",
+    "9701289/48080000"
+  ],
+  "latest_with_current_center_four": {
+    "row_regret": "38078339/240400000",
+    "column_regret": "1718847/9616000"
+  },
+  "latest_with_previous_center_two": {
+    "row_regret": "10117489/72120000",
+    "column_regret": "61503/375625"
+  },
+  "equal_centers_and_primals_two": {
+    "row_regret": "1242873/9616000",
+    "column_regret": "310641351/1634720000"
+  },
+  "security_anchor_and_first_primal": {
+    "row_regret": "1942361/12020000",
+    "column_regret": "0"
+  }
+}

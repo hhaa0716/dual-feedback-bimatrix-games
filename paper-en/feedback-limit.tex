@@ -1,0 +1,37 @@
+\subsection{A missing column in the entire primary history}\label{sec:feedback-limit}
+The four-round test recombines existing strategies. What if the column strategy it needs never appears? The next game separates the column returned by the primary LP from the one returned by the reference LP at the same feedback.
+
+\auxresult{thm:primary-history}{All primary outputs can miss a profitable column}
+There is a rational $11\times10$ game on which the unrounded one-branch, half-step run repeats eight projected phases for every choice of LP optima. Its smallest maximum regret over all pure profiles is $1/5$. For any mixture of the row feedbacks $q_t$ and any independent mixture of the primary columns $y_t$, one fixed pure column improves the column payoff by at least $11437/54100>s$. In contrast, two successive row feedbacks can be paired with a mixture of the corresponding two \emph{reference} columns to pass the test after six LP calls.
+
+\paragraph{Construction.}
+Start with eight ordinary rows and columns labeled modulo eight. On this block the two matrices are circulant as in Theorem~\ref{thm:half-cycle}, with generating rows
+\[
+ 100r=(58,0,12,30,47,72,100,95),\qquad
+ 100c=(86,100,7,0,11,0,0,43).
+\]
+Append columns $F,H$. Against each ordinary row their payoff pairs are $(1,.72)$ and $(0,0)$. Make the first physical row the mixture with weights $d=(128,1,2,4,8,16,32,64)/255$ of these ordinary rows, then lower only its row payoff against $F$ from one to $4/5$. Add a security row $A$ giving $(.21,1)$ on ordinary columns and $(.21,0)$ on $F,H$. A final row gives $(0,0)$ everywhere. Column $H$ forces $A$ as the unique row security strategy, and the last row makes the column security value zero. For ordinary columns the initial center is equivalent to $X=e_A/4+3d/4$. Direct evaluation of all $110$ pure profiles gives minimum maximum regret $1/5$. The physical uniform pair also fails, with column regret $2809/11000$.
+
+\paragraph{The two programs on one phase.}
+First evaluate the certificates with the unmodified mixture $d$ in the first row. Column 0 uniquely maximizes $X^\top C$. Write $a_j=(e_1-X)^\top R e_j$ and $b_j=X^\top C(e_0-e_j)$, using ordinary row labels. Put
+\[
+   w=\frac{5503}{10820},\qquad \lambda=\frac{5743}{8656},\qquad
+   y=w e_0+(1-w)e_4,\qquad V=\frac{15488421}{73576000}.
+\]
+The dual on row 1 with mean weight $\lambda$ scores exactly $V$ at columns 0 and 4 and at least $V+1563/173120$ elsewhere. Against $y$, ordinary row 1 is the unique best response and $a^\top y=b^\top y=V>s$. These identities, obtained by substituting the two generating rows, force $q=e_1$ and the stated $y$ by complementary slackness. Both endpoint weights occur in the dual, and the equality $a^\top y=b^\top y$ uniquely fixes the mixing weight. The deviation to column 0 gains $V$ at $X$ and $228631/1082000>s$ at $q$ against $y$, excluding the entire segment.
+
+At $q$, dual row 3 with mean weight $3/4$ scores $.21$ at columns $1,F$ and at least $19/80$ elsewhere. This proves failure of the pure tests at $s$ and of the reference test at its cutoff. The reference column strategy $\eta e_1+(1-\eta)e_F$ has row and column regrets $.42\eta$ and $.28-.14\eta$, respectively. At $\eta=1/2$ both equal $.21$. Strict dual slack off $\{1,F\}$ and positive weights at both endpoints force this unique reference optimum. Updating $d$ with $q$ rotates the branch as seen on ordinary columns. In the actual matrix, lowering the first row's payoff against $F$ only increases the primary dual score at $F$: it decreases the center's payoff there and leaves the deviating row unchanged. It also weakens the first row against the displayed reference column. All active constraints and their equalities persist. The first physical row's mass halves each round, while the eight phases recur in the recorded outputs. Thus $q_t=e_{t+1}$, the primary column is $y_t=w e_t+(1-w)e_{t+4}$, and the reference column is $z_t=(e_{t+1}+e_F)/2$ for every $t$.
+
+\paragraph{Separation and recovery.}
+Every ordinary row gives column $F$ payoff $.72$. At any $q_i$ the payoff of any $y_j$ is at most $5503/10820$, by maximizing $w c_\ell+(1-w)c_{\ell+4}$ over the eight offsets $\ell$. Subtracting gives $11437/54100$. Bilinearity extends this lower bound to the product of the two entire historical convex hulls. Now keep the reference outputs from their failed tests. With row $(q_0+q_1)/2$ and column $(5z_0+3z_1)/8$, the two regrets are $631/3200$ and $621/3200$. This uses two security LPs and two LPs in each of two rounds. The sixth call is necessary within these records. After five calls the available sets are $\{q_0,q_1\}$ and $\{y_0,y_1,z_0\}$; the gain of ordinary column 2 is at least $.21$ at each of the six cross pairs, hence throughout their convex hulls. If all pure columns are tested directly, $(q_0+3q_1)/4$ paired with $e_F$ already has regrets $(0,7/40)$ after the second primary LP, for a total of five. Even with the first physical row fixed, mixing columns $6,F$ with probabilities $1/3,2/3$ passes. The reference LP also returns a dual row feedback: ordinary row 3 uniquely maximizes payoff against $z_0$, so this feedback is $q'=e_3$. Using both outputs of that call, $((q_0+q')/2,z_0)$ gives regrets $(21/200,29/200)$ at the fourth LP. \hfill$\square$
+
+\paragraph{Why the reference LP can reveal a missing column.}
+In any game, fix a row feedback $q$ and a pure column $F$. Let $a,D$ be the row and column regrets of $(q,e_F)$, and let $z$ be any optimal reference column at $q$. For $r=1/5$,
+\[
+ q^\top C(e_F-z)=f_2(q,z)-D
+ \ \le\ \frac{V_r(q)}{1-r}-D
+ \ \le\ \frac{\Psi_r(a,D)}{1-r}-D .
+\]
+The first inequality uses $\Psi_r(f_1,f_2)\ge(1-r)f_2$; the second tests $e_F$ in the reference LP. In particular, if $a=0$, column $F$ has no positive gain at $(q,z)$. This applies to every feedback in the example: the profitable column separating the entire primary history cannot separate the reference history as well. The reference dual feedback $q'$ is a best response to $z$: every supported dual row is tight against $z$ and its row-deviation coefficient is positive. Hence moving a fraction $t$ from $q$ to $q'$ reduces row regret to $(1-t)f_1(q,z)$. All column deviations are affine in $t$, so the segment check in Appendix~\ref{sec:short-segment} applies here too.
+
+The \href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/tree/main/short-horizon/history/row-pool}{supplement} gives a separate $5\times4$ example where enlarging only the column pool cannot help. With $K=8$, $h=1/2$, rate ratio 64 and unrounded updates, for at least the first $1{,}599{,}617$ rounds no mixture of the anchor, branch states, centers and primary feedbacks can be paired with \emph{any} column strategy at accuracy $s$. The count follows from the exact recurrence for the center. In the first round, mixing the primary and reference row feedbacks equally and taking the reference column gives both regrets $130/1051$ after four LPs. These examples leave open a practical uniform bound for general inputs.

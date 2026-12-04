@@ -26,6 +26,10 @@ For every pair of explicitly given rational payoff matrices with nonempty finite
 
 At the target $0.19835$, a three-action game makes the original tests wait exponentially many rounds in the number of geometric filter branches. A line-segment certificate assembled from one primal–dual pair solves this game in three LP calls including initialization. With this check, the 597-game panel terminated within three LP calls on every input. An explicit $9\times8$ game makes one half-step filter cycle even with the extra check. A practical all-input LP-call bound remains open. See the [short-horizon proofs and experiments](short-horizon/README.md).
 
+**跨轮反馈。** 对上述九行八列博弈，前三轮主 LP 的行反馈与列策略任意独立混合仍未达标，四轮即可得到精确证书，计入初始化共需九次 LP。另一个十一行十列博弈使同样的历史组合在整个八相位轨道上失效。求解器有三条可分别运行的修复路径：同轮使用参考对偶反馈需四次 LP，允许引入新的纯列需五次，只混合相邻两轮的参考列策略与主行反馈需六次。[求解命令与分数证书](short-horizon/README.md#two-uses-of-the-reference-lp)
+
+**Cross-round feedback.** On the nine-row example a four-round mixture succeeds after nine LP calls. On an eleven-row example mixtures of primary outputs fail over the entire orbit. Three independent options certify this example in four, five or six calls by using the reference dual, allowing a new pure column, or combining consecutive reference columns with primary feedbacks, respectively. A practical LP limit valid on every input remains open. [Methods and scope](short-horizon/README.md#two-uses-of-the-reference-lp)
+
 ## 复现与形式化范围 · Reproduction and formalization
 
 ```sh

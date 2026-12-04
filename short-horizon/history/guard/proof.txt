@@ -1,0 +1,60 @@
+# A history of primary LP outputs can miss a useful column forever
+
+Fix the normalized regret target s=3967/20000. In the one-branch half-step schedule there is an 11-by-10 rational bimatrix game with the following properties.
+
+* Every optimal LP choice forces the same period of eight primary row feedbacks and eight primary column strategies in the unrounded projected game. The original three tests and the current-center-to-feedback segment test all fail.
+* Allow the row player to use any convex combination of primary dual row feedbacks, and independently allow the column player any convex combination of all primary column strategies from all rounds. Every such pair has column regret at least 11437/54100, greater than s. This lower bound also applies to an arbitrary pair of independently chosen recent windows.
+* The reference LP from each failed round has a unique primal column strategy. After the first two rounds, the average of the two row feedbacks can be paired with a mixture of the two reference columns giving both players regret exactly 5547/28400. It takes six LP calls from initialization if both reference programs are solved. Finding a weight costs no further LP: with the average row fixed, intersect the scalar row and column inequalities on the segment joining the two reference strategies.
+
+## Game
+
+Label the eight ordinary rows and columns 0,...,7. Set R_ij=r_(j-i mod 8) and C_ij=c_(j-i mod 8), with
+
+    100r = (58,0,12,30,47,72,100,95)
+    100c = (86,100,7,0,11,0,0,43).
+
+Append columns F and H. Each ordinary row gets (R,C)=(1,.72) at F and (0,0) at H. The first physical row B starts with the payoffs of d=(128,1,2,4,8,16,32,64)/255, a mixture of the eight ordinary rows. Set its row payoff at F to 4/5, reducing this one entry from 1 by 1/5. The anchor A receives row payoff .21 against every column, while its column payoff is 1 against each ordinary column and 0 against F,H. The last physical row Z has (0,0) everywhere. Thus A is the unique optimal maximizing security strategy of R by column H. Row Z makes the security value for the column player zero.
+
+Let P replace mass on B by d. For every physical strategy x, the projection Px preserves all C payoffs and all R payoffs except the one against F; there we have (Px)'R e_F=x'R e_F+x_B/5. Thus B cannot simply be treated as payoff-equivalent to d. In the primary dual witness below q is an ordinary row, so calculating at the physical center increases the F score of the projected witness by exactly (1-lambda)x_B/5. This inequality holds for every physical x, including after rounding. On ordinary supporting columns the primal, the two tight equalities and the feedback remain unchanged. At the reference center q the change affects only the competing auxiliary row B, which now earns less against any distribution assigning positive probability to F.
+
+The smallest maximum regret among all 110 physical pure pairs is exactly 1/5, attained at (B,F), where the regrets are (1/5,0). It exceeds 3967/20000 by 33/20000. The uniform physical pair has regrets 419/5500 and 2809/11000. The minimizer of the column player's security LP is uniquely Z: all entries of C are nonnegative, and each other row has a positive entry. Every minimizing response y in the security LP for R satisfies max_i (Ry)_i=21/100, and row Z pays zero against it. Consequently every pair of minimizing security strategies has regrets (21/100,0). As a boundary on the example, fixed B with y=(e_6+3e_F)/4 already yields (9841/51000,1863/17000), both below the target, using columns outside the primary LP library. This is a simple solvable game. The obstruction concerns the specified pools of LP outputs.
+
+## Primary optimality
+
+The primary center at time zero projects to X=(3/4)d+(1/4)e_A. At X column 0 is uniquely best. For computing the projected witness put a_j=R_1j-X'R e_j and b_j=X'C(e_0-e_j). At the first primary LP choose the row-1 dual with mean weight lambda and the primal column mixture y=w e_0+(1-w)e_4, where
+
+    H0 = a_0-a_4+b_4 = 541/425,
+    w = (b_4-a_4)/H0 = 5503/10820,
+    lambda = (a_0-a_4)/H0 = 5743/8656.
+
+The quantities z_j=(1-lambda)a_j+lambda b_j have their strict minimum only on columns 0,4, where z_0=z_4=15488421/73576000. Against y, row 1 is the unique best row, and the two regrets coincide at that minimum. These are matching primal and dual witnesses. Strict row optimality forces every optimal dual feedback to be q=e_1. Since s<lambda<1-s both endpoint weights on this physical row have positive mass in the exhibited optimal dual. Thus every optimal primal is supported on 0 and 4 and must equalize the two regrets. Their unique intersection is the displayed y.
+
+The deviation to column 0 gains z_0 at (X,y) and 228631/1082000 at (q,y), both greater than s. Its gain at fixed y is affine in the row strategy, so the entire segment fails. The update (d+e_1)/2 rotates d by one position. The projected ordinary payoffs and the two projected special-column scores rotate with the phase. Passing back to physical coordinates only increases the strict F score, and B's payoffs on the ordinary support are the full-support d average of the ordinary payoffs. Thus it cannot tie the strict best ordinary row in any of the eight phases. This proves the forced primary orbit for all LP choices.
+
+## Secondary optimality
+
+At q=e_1, use the dual on ordinary row 3 with mean weight 3/4. Its ten column scores, in the order 0,...,7,F,H, are
+
+    37/100,21/100,19/80,13/16,27/40,29/50,129/200,247/400,21/100,3/4.
+
+The minimum .21 exceeds s and the reference cutoff. The same dual is admissible at both native weights (s and 1/5). It also lower-bounds every pure-column score. The reference optimum is attained at the column distribution y'=(e_1+e_F)/2 where both regrets are .21. The only two columns in the minimizing face are 1 and F. An optimal primal must make the two endpoint rows in the displayed dual tight. The row and column deviation gains are (.42,.14) at 1 and (0,.28) at F, so the unique solution is y'. At phase t this rotates to y'_t=(e_(t+1)+e_F)/2.
+
+## Missing column and two-round repair
+
+Write q_t=e_(t+1) and y_t=w e_t+(1-w)e_(t+4). For every two phases i,j, the gain from deviating to F at (q_i,y_j) is at least
+
+    .72 - max_k [w c_k + (1-w)c_(k+4)] = 11437/54100.
+
+Since this same deviation applies at all 64 corners, bilinearity proves the claim over the entire product of convex hulls. A convex combination can use any nonnegative weights in each pool independently; the same minimum also holds for the linear, fixed-deviation gain evaluated under any distribution over these 64 pairs.
+
+There is also a sharp five-versus-six distinction in this particular response library. After the first two primary LPs and the first reference LP, there are two historical response rows q_0,q_1 and three primal columns y_0,y_1,y'_0. At all six corners, take weight 15/52 on the pure-row deviation to ordinary row 3 and weight 37/52 on the pure-column deviation to ordinary column 2. The least of the six combined gains is 21/100. Bilinearity transfers the lower bound to every pair of independent mixtures of the two sets. The maximum of the two player regrets always bounds their weighted gain. The check repeats the argument at each possible starting phase. With rounded primary columns the lower bound loses at most 12 tau, still above s. Indeed a change of at most 6 tau in the mixing parameter of a two-point distribution changes the row deviation gain by at most 12 tau and the column deviation gain by at most 6 tau. The certified six-LP count assumes the historical library consists of primal columns and the designated primary feedback rows. The seed B, security solutions, reference duals and arbitrary other external strategies are not counted as members of this library.
+
+With both reference primals available, take x=(q_0+q_1)/2 and y=(45y'_0+26y'_1)/71. Evaluating both matrices gives maximum unilateral gain 5547/28400 for each player. A simpler weight of 5/8 on y'_0 gives row and column regrets 631/3200 and 621/3200. All rotations of these pairs also work. The fixed guard column e_F paired with the uniform distribution on the ordinary rows is already an exact equilibrium. This last fact identifies the limitation of the obstruction when unrestricted columns are available.
+
+## Finite grid
+
+Take tau=1/100000. If a projected center differs from its ideal phase by at most tau in l1 norm then each expected pure payoff differs by at most tau. Column 0's ideal margin exceeds .09, so it remains the unique best ordinary or special column at phase zero. Each a_j moves by at most tau, each b_j by at most 2tau, H0 by at most 4tau. Substitution in the rational formulas bounds the changes of w and lambda by 6tau each. Each z_j therefore moves by at most 14tau, and each row payoff against y by at most 6tau. The strict dual gaps are greater than 28tau and the strict row gap is greater than 12tau; on rotations strictness of the seed follows from its positive ordinary weights. The pure/reference tests have the identical input q as above. The segment remains excluded, and the all-history deviation advantage is at least 11437/54100-6tau>s. The reference repair and its regrets are exact throughout.
+
+These neighborhood estimates for a_j and z_j use the projected payoffs. Recovering the true F score adds a nonnegative term (1-lambda)x_B/5 for the actual lambda in (s,1-s) and physical center x. The gap in that column can only increase; the strict row comparison only uses the ordinary support of y. Thus the estimates hold for the physical LP certification even when the mass still on B is large. Each physical rounding whose per-coordinate perturbation is at most 1/D perturbs the branch by at most 11/D in l1 norm. Projection is stochastic and contracts this norm. Under the half-step the projected error evolves as E_(t+1)<=E_t/2+11/D, with E_0=0. Therefore the projected center error is at most (3/4)(22/D)<tau for D>=10^7. Induction proves the assertions for the rounded schedule, with the stated slightly weaker bound for arbitrary primary convex combinations.
+
+Run 'python -B check.py' in this directory for a standard-library verification of the exact inequalities and all eight phases. The sibling game.json contains the physical matrices as rational strings in the published solver format.

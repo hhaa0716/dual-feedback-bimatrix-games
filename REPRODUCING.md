@@ -20,7 +20,7 @@ Both editions use the same proofs and computational certificates. Run `python ve
 
 ## Short-horizon LP counts
 
-The new appendix studies short schedules at $s=3967/20000$, with the original tests and with an additional line-segment check. Its exact rational certificates and finite-panel replay are documented in [short-horizon/README.md](short-horizon/README.md). The public Lean theorem continues to cover the original long-horizon output guarantee. The added appendix uses written proofs and separate exact-arithmetic checks.
+Appendix N studies short schedules at $s=3967/20000$, including a line test and combinations of LP outputs from different rounds. It proves a sharp four-round threshold on one orbit, and exhibits a second orbit where mixtures of all primary outputs fail but keeping both the primal and the dual of the first reference LP supplies a certificate. The exact rational certificates and finite-panel replay are documented in [short-horizon/README.md](short-horizon/README.md). The public Lean theorem continues to cover the original long-horizon output guarantee. The added appendix uses written proofs and separate exact-arithmetic checks.
 
 ## 中文版排版
 
