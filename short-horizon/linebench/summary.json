@@ -1,0 +1,143 @@
+{
+  "panel": {
+    "n": 597,
+    "security_minimizers": 406,
+    "fixed_first_row_lp": 431,
+    "k1half": {
+      "stages": {
+        "primary": 445,
+        "line": 124,
+        "pure": 14,
+        "security": 14
+      },
+      "lp_calls": {
+        "3": 583,
+        "2": 14
+      },
+      "rounds": {
+        "1": 583,
+        "0": 14
+      },
+      "misses": []
+    },
+    "k1full": {
+      "stages": {
+        "primary": 445,
+        "line": 124,
+        "pure": 14,
+        "security": 14
+      },
+      "lp_calls": {
+        "3": 583,
+        "2": 14
+      },
+      "rounds": {
+        "1": 583,
+        "0": 14
+      },
+      "misses": []
+    },
+    "k4half": {
+      "stages": {
+        "primary": 445,
+        "line": 124,
+        "pure": 14,
+        "security": 14
+      },
+      "lp_calls": {
+        "3": 583,
+        "2": 14
+      },
+      "rounds": {
+        "1": 583,
+        "0": 14
+      },
+      "misses": []
+    }
+  },
+  "constructed": {
+    "n": 2,
+    "security_minimizers": 2,
+    "fixed_first_row_lp": 0,
+    "k1half": {
+      "stages": {
+        "line": 2
+      },
+      "lp_calls": {
+        "3": 2
+      },
+      "rounds": {
+        "1": 2
+      },
+      "misses": []
+    },
+    "k1full": {
+      "stages": {
+        "line": 2
+      },
+      "lp_calls": {
+        "3": 2
+      },
+      "rounds": {
+        "1": 2
+      },
+      "misses": []
+    },
+    "k4half": {
+      "stages": {
+        "line": 2
+      },
+      "lp_calls": {
+        "3": 2
+      },
+      "rounds": {
+        "1": 2
+      },
+      "misses": []
+    }
+  },
+  "heldout": {
+    "n": 64,
+    "security_minimizers": 64,
+    "fixed_first_row_lp": 0,
+    "k1half": {
+      "stages": {
+        "line": 59,
+        "primary": 5
+      },
+      "lp_calls": {
+        "3": 64
+      },
+      "rounds": {
+        "1": 64
+      },
+      "misses": []
+    },
+    "k1full": {
+      "stages": {
+        "line": 59,
+        "primary": 5
+      },
+      "lp_calls": {
+        "3": 64
+      },
+      "rounds": {
+        "1": 64
+      },
+      "misses": []
+    },
+    "k4half": {
+      "stages": {
+        "line": 59,
+        "primary": 5
+      },
+      "lp_calls": {
+        "3": 64
+      },
+      "rounds": {
+        "1": 64
+      },
+      "misses": []
+    }
+  }
+}

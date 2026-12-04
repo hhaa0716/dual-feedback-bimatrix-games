@@ -10,6 +10,7 @@ import time
 
 
 QUICK = (
+    ("short-horizon/verify.py",),
     ("verification/project-kernel-audit/check.py",),
     ("verification/second-native-evaluation/verify.py",),
     ('verification/target-19835/check_frozen.py',),
@@ -32,6 +33,7 @@ QUICK = (
 )
 
 FULL = (
+    ("short-horizon/verify.py",),
     ("verification/project-kernel-audit/check.py",),
     ("verification/second-native-evaluation/verify.py",),
     ('verification/target-19835/check_frozen.py',),

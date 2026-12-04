@@ -29,7 +29,7 @@ paragraph={format=\normalsize\bfseries\color{ink},beforeskip=5pt,afterskip=.6em}
 \begin{center}
 {\LARGE\bfseries 从 0.2 到 0.19835\par}
 \vspace{2pt}{\Large\bfseries 用对偶反馈改进一般双矩阵博弈的近似纳什均衡保证\par}
-\vspace{4pt}{\small 研究预印本\quad 2026 年 11 月 29 日\par}
+\vspace{4pt}{\small 研究预印本\quad 2026 年 12 月 4 日修订\par}
 \end{center}
 \begin{quote}\small
 \textbf{摘要}\quad 对收益在 $[0,1]$ 内的显式有理双矩阵博弈，我们给出一个确定性多项式时间算法，使双方的最大单方遗憾至多为 $0.19835$。算法沿用 Cogentic 的 $1/5$ 近似算法，在首次线性规划返回的对偶行策略上，再搜索一次混合列策略。若搜索失败，同一个对偶权重便约束所有列的收益。证明的关键在于，实际各轮面对同一对收益矩阵。在这一精度下，假设三项检查在长时域的每一轮都失败。把当前的最佳回应列代回较早各轮的规划，就能推出预热后慢尺度的平均对偶斜率始终大于 $0.26639$。据此排除旧分析中阻碍改进的角点，再用有理区间证书排除全程失败。反过来，对每个有理数 $4/21\le s<(2-\sqrt2)/3$，我们构造有限有理博弈，使同一算法三项检查在规定时域内逐轮失败，且每轮的最佳列与行反馈均唯一。
@@ -72,7 +72,7 @@ paragraph={format=\normalsize\bfseries\color{ink},beforeskip=5pt,afterskip=.6em}
 第~\ref{sec:finite-barrier} 节反向设计一张收益表，让第 $t$ 轮选中指定的列 $J_t$，并恰好返回指定的行 $U_t$。由于所有轮次共享同一张表，调整某一格来控制本轮，也会影响算法在过去和未来所见的约束。构造按时间差安排主列的收益，再用一条校准列使首次规划有两个取等约束，从而固定下一份反馈。其余列和一条额外的行保证另外两项退出检查也失败。对反馈序列作归纳，就得到定理~\ref{thm:forced-window} 要求的整段运行。
 
 \paragraph{与已有保证的关系}
-Cogentic 给出了多尺度滤波、离散轨迹的连续近似以及相应的积分估计~\cite{cog}。仅保留其原权重并调整退出阈值，已有严格余量即可给出 $29999/150000=0.199993\ldots$（附录~\ref{sec:slackcontrol}）。本文进一步利用同一反馈的共同分离权重、同一斜率剖面的收益与方差，以及历史规划对当前最佳列的约束。对偶策略在近似均衡算法中已有多种用途。Deligkas、Fasoulakis 与 Markakis 扩充驻点法中的候选策略~\cite{dfm}，Li 与 Li 改进了策略混合~\cite{ll}，Gondauri 的预印本跨轮使用规划的对偶信息~\cite{gond}。Chen 等则给出一个 $3\times3$ 博弈，使指定驻点及对偶策略所张成的两条线段上的最优遗憾仍约为 $0.339321$~\cite[定理 1]{chen}。本文的反例控制从初值直到时域终点的每次规划与择优。两项主结果均为最坏情形结论。保证上界所需的固定时域极大。附录~\ref{sec:postprocess} 另行检验了一轮对偶后处理在公开算例上的效果。
+Cogentic 给出了多尺度滤波、离散轨迹的连续近似以及相应的积分估计~\cite{cog}。仅保留其原权重并调整退出阈值，已有严格余量即可给出 $29999/150000=0.199993\ldots$（附录~\ref{sec:slackcontrol}）。本文进一步利用同一反馈的共同分离权重、同一斜率剖面的收益与方差，以及历史规划对当前最佳列的约束。对偶策略在近似均衡算法中已有多种用途。Deligkas、Fasoulakis 与 Markakis 扩充驻点法中的候选策略~\cite{dfm}，Li 与 Li 改进了策略混合~\cite{ll}，Gondauri 的预印本跨轮使用规划的对偶信息~\cite{gond}。Chen 等则给出一个 $3\times3$ 博弈，使指定驻点及对偶策略所张成的两条线段上的最优遗憾仍约为 $0.339321$~\cite[定理 1]{chen}。本文的反例控制从初值直到时域终点的每次规划与择优。两项主结果均为最坏情形结论。保证上界所需的固定时域极大。附录~\ref{sec:postprocess} 检验单轮后处理的效果。附录~\ref{sec:short-horizon} 考察目标精度处的短时域实现。增加线段检验后，一组固定的 $597$ 个输入至多三次规划即全部达标，但仍有显式构造能让单分支半步调度永久循环。
 
 
 \section{带有两次线性规划的滤波算法}\label{sec:alg}
@@ -263,4 +263,5 @@ $\kappa=(7/4)/(2-s/(1-s))$。对第 $j$ 列，将连续系统的行锚数据取�
 \input{cross-round/elementary}
 \input{cross-round/localized35-proof}
 \input{cross-round/asymmetric36}
+\input{short-horizon}
 \end{document}

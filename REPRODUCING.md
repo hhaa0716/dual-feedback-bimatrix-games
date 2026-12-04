@@ -18,6 +18,10 @@ python scripts/build.py --lang en
 
 Both editions use the same proofs and computational certificates. Run `python verify.py` for the quick checks, or inspect the completed $0.19835$ exact-LP theorem directly. [Lean theorem at 0.19835](formalization-19835/src/New35/AllGames.lean)
 
+## Short-horizon LP counts
+
+The new appendix studies short schedules at $s=3967/20000$, with the original tests and with an additional line-segment check. Its exact rational certificates and finite-panel replay are documented in [short-horizon/README.md](short-horizon/README.md). The public Lean theorem continues to cover the original long-horizon output guarantee. The added appendix uses written proofs and separate exact-arithmetic checks.
+
 ## 中文版排版
 
 ```sh

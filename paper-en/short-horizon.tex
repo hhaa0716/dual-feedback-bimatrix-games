@@ -1,0 +1,60 @@
+\clearpage
+\section{How many LP calls can the filters require?}\label{sec:short-horizon}
+Throughout this appendix $s=3967/20000$. The horizon in Theorem~\ref{thm:upper} gives a polynomial-time algorithm with a very large constant. We analyze the original three stopping tests on a game small enough to follow every LP exactly. The time spent moving the center can already be exponential in the number of filter branches. On this input, a test that combines the primal and dual outputs returns a certified strategy pair after three LPs. We then ask whether this test makes a single fast branch sufficient on every input.
+
+\subsection{Waiting on a three-action game}
+\auxresult{thm:short-wait}{Waiting for the center}
+Consider the following game, with columns $H,L,B$ and exact decimal payoffs:
+\[
+ R=\begin{pmatrix}.201&.201&.201\\1&.18&.50\\.99&.17&1\end{pmatrix},
+ \qquad
+ C=\begin{pmatrix}1&.18&0\\.60&.60&1\\0&.10&0\end{pmatrix}.
+\]
+Let $K\ge2$ and $0<h\le1$. Initialize the branches and the security anchor as in Section~\ref{sec:alg}, using update rates $p_i=h64^{-i}$ for $0\le i<K$. Put $J=\lfloor 2K/3\rfloor-1$. At test $t+1$, after $t$ updates, all three stopping tests fail whenever $th\le(63/64)64^J$. This holds without rounding and, for $t\le T$, with support-preserving simplex rounding of coordinate error at most $1/D$ when $D\ge300T$. The claim holds for every choice of optimal LP solutions.
+
+\paragraph{Proof.}
+Column $L$ makes $e_1$ the unique row security strategy, of value $.201>s$. Row 3 bounds column security by $.10$. The center starts at $e_1$. Consider centers $x=(1-w,w,0)$ with $0\le w\le5/9$. The unique best column is $H$. Let $G_j=(e_2-x)^\top R e_j$ and $J_j=x^\top C(e_H-e_j)$. Then
+\[
+ G=(1-w)(.799,-.021,.299),\qquad
+ J_\bullet=(0,.82(1-w),1-1.4w).
+\]
+The dual that places equal mass on both endpoint weights of row 2 scores $(G_j+J_j)/2$ in column $j$. Its first two scores equal $.799(1-w)/2$ and its third is at least this large. The primal strategy
+\[
+                 y=(841/1640,\;799/1640,\;0)
+\]
+makes $e_2$ the unique best response and equalizes the two regrets at $.799(1-w)/2$. These matching bounds give $V_s(x)=.799(1-w)/2$. Against $y$, every dual row belonging to a different physical action is strictly below this value. Complementary slackness therefore forces the feedback $q=e_2$ for every optimal dual solution. At $w=0$ the displayed dual has strict slack on $B$ and uses both weights on row 2. These restrictions also force the unique optimal primal $y$ stated above.
+
+At $q=e_2$ the smallest pure-column test score is $.4(1-s)>s$. For the reference LP, the dual supported on row 3 with mean endpoint weight $11/20$ scores $(.2155,.2155,.225)$ on the three columns. All exceed $b=15868/80165$. Consequently all tests fail for $w<W=4023/7990$ and the first test succeeds for $W\le w\le5/9$.
+
+While the feedback stays at $e_2$, the unrounded center at test $t+1$ has second coordinate
+\[
+ w_t=\frac{3}{4K}\sum_{i=0}^{K-1}\bigl[1-(1-p_i)^t\bigr].
+\]
+Bound the first $J$ terms by one and sum $tp_i$ over the remaining indices. This yields
+$4Kw_t/3\le J+th64^{-J}/(1-1/64)$. Under the stated time bound, $w_t\le1/2$. As long as the two runs have returned the same feedback, the rounded center also lies on this line and its coordinate differs by at most $3t/(4D)$. Thus $w_t+3t/(4D)\le1/2+1/400<W$ for $t\le T$ and $D\ge300T$. Induction proves the claim. Thus, if the original tests terminate within the horizon, at least $c\,64^{2K/3}/h$ initial updates must have failed, for an absolute $c>0$. \hfill$\square$
+
+For $h=1/2$, evaluating the unrounded formula by repeated squaring with outward rational bounds gives the following first successful test. The counts charge two security LPs, both LPs in every failed round, and the first LP in the successful round. Reusing the reference solution at the repeated feedback can reduce the number of solver calls.
+\[
+ \begin{array}{r|r|r}
+ K & \text{failed rounds before first success} & \text{calls with both LPs re-solved}\\ \hline
+ 2 &54&111\\
+ 4 &9{,}039&18{,}081\\
+ 8 &970{,}397{,}848&1{,}940{,}795{,}699
+ \end{array}
+\]
+In each row the checker brackets the first $t$ with $w_{t-1}<W\le w_t\le5/9$. The table is computed from the closed formula; it counts LPs without executing billions of them.
+
+\subsection{A certificate on a line segment}\label{sec:short-segment}
+After solving the first LP, retain its primal column strategy $y$, the current center $x$, and its dual feedback $q$. At $x_z=(1-z)x+zq$, $0\le z\le1$, the row regret is affine in $z$ since the best row payoff against $y$ is fixed. Each pure column deviation has affine gain $x_z^\top C(e_j-y)$. Intersect the resulting $n+1$ linear inequalities with $[0,1]$. Any point in the interval yields a pair $(x_z,y)$ whose two regrets are at most $s$. For rational data the interval endpoints are rational, and the test adds no LP call. If the interval is empty, continue with the existing tests. This addition preserves the full-horizon guarantee of Theorem~\ref{thm:upper}.
+
+At the first center of the game above the interval is exactly
+$[4023/7990,15977/20010]$. Its left endpoint gives $x_z=(3967/7990,4023/7990,0)$ and the displayed $y$. Both regrets equal $3967/20000$. Since the initial primal strategy and feedback are unique, every valid LP solver obtains this certificate after the two security LPs and one primary LP. A separate scan of all pure pairs would also succeed on this instance: $(e_3,e_H)$ has regrets $.01$ and $.10$. The supplement gives a $5\times4$ variant with the same tabulated waiting times and three-LP exit on which every pure pair, the uniform pair, and every pair of minimizing security strategies fail the regret test.
+
+\input{short-cycle}
+
+\subsection{Short schedules on a finite panel}\label{sec:short-panel}
+We ran the original stopping tests on 597 rational games: the four published $5\times5$ instances of Appendix~\ref{sec:postprocess}, one permuted $20\times10$ instance, 480 small games from the earlier six sampling groups, 80 perturbations of a constructed $3\times2$ game, and 32 rectangular games of sizes $20\times30$ and $50\times80$. The cap was 64 rounds. HiGHS computed primal and dual solutions in floating point. The experiment mapped the resulting strategies to a rational simplex, rounded branch updates to a denominator-$10^{12}$ grid, and checked every returned pair on the exact input using rational arithmetic. This last check certifies the output on that input.
+
+For $h=1/2$ and scale ratio 64, 594 games stopped by the end of the first round for each $K$. At $K=1,2,4$ all 597 stopped within $2,2,3$ rounds, respectively; the maximum observed LP counts, including initialization, were $5,5,7$. With one branch and $h=1$, two games still failed all tests after 64 rounds. The line-segment test was disabled in these comparisons.
+
+We repeated the first round with the segment test inserted between the primary and pure-column tests. All 597 games now produced an exactly checked pair using at most three LPs. Of these, 14 stopped at initialization, 445 at the primary test, 124 on the segment and 14 at the pure-column test. Among the 124 segment exits, the original pure-column test would have accepted 36, the reference LP would have accepted another 85, and all the original tests would have failed on the remaining three. All 597 runs ended before a branch update. As controls, testing the two minimizing security strategies as a pair succeeded on 406 games; fixing the original first pure row and minimizing the maximum regret over column strategies succeeded on 431. The two controls both failed on 66 games. These counts concern the specified panel and the implemented LP choices. A practical uniform bound for all inputs remains open. The \href{https://github.com/hhaa0716/dual-feedback-bimatrix-games/tree/main/short-horizon}{supplementary materials} contain the exact certificates, the finite panel and its replay instructions. The proofs in this appendix use rational arithmetic and are separate from the Lean formalization of Theorem~\ref{thm:upper}.

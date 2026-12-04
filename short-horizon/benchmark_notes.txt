@@ -1,0 +1,50 @@
+Short-schedule bench
+
+Use Python 3.12, NumPy 2.5.5, SciPy 1.18.1. All files can be placed in a
+short-horizon/ subdirectory of the 03A repository. If running elsewhere, set
+SHORT03_PAPER to the root of the public dual-feedback-bimatrix-games repository.
+The solver imports its existing experiments/ts-postprocessing/lp/paper_lp.py
+to solve the two weighted LPs and check optimality residuals in binary64.
+
+  python bench.py
+  python audit_bench.py
+
+All matrices use entries in [0,1]. The first four games are integer-payoff
+Fearnley-Igwe-Savani Appendix A.2, exactly min-max normalized per player.
+The archived 20x10 game is generated with the original permutation. The 80
+control perturbations and 480 small random games exactly replay PCG64 stream
+198530 from the earlier first-round protocol. The 32 rectangular games use
+fresh, fixed PCG64 seed 1983504. See panels.py. These cases describe the named
+panels only; the 80 perturbations in particular belong to one constructed family.
+
+Initialization solves two zero-sum LPs, extracting both strategies of each
+from one call via primal and dual solutions. The two minimum strategies are
+paired when both values pass. The maximizer of the larger security value
+otherwise supplies the anchor, with numerical ties broken in favor of the
+row player. Each active round adds one primary LP and, only if the primary
+and all pure-column tests fail, a reference LP. The solver uses HiGHS dual
+simplex with primal and dual feasibility tolerances 1e-9. Returned LP
+strategies and feedback are reconstructed on a simplex of denominator 10^12
+by largest remainder (index order breaks ties). Branch updates to that grid
+and other center arithmetic use exact rationals. Numeric candidate screens
+allow tolerance 2e-8, followed by exact checks of the paper's weighted gates
+and exact best-response mixing. A reported success is accepted only after
+checking exact simplex membership and both original unilateral regrets against
+3967/20000. A cap means the chosen finite run produced no certificate. The
+experiment neither certifies LP active-set selection nor provides a worst-
+case termination bound. The original long-horizon theorem uses different
+parameters. The LP counts are actual solver calls; no LP is used to verify
+the returned regret certificate.
+
+Schedules, interval caps, and panel definitions were fixed before execution.
+The initial two security LPs and first-round exits are common to every
+schedule. Bench runs the first round once for each game, then reruns only
+the three unfinished games from initialization for each of the seven schedules.
+Reported per-game counts include initialization once for the reported
+trajectory. Each larger-horizon run contains all smaller caps as prefixes.
+
+Results are in results/bench-summary.json, with strategies (including both
+regrets as fractions), game IDs, options and software versions in
+results/bench-certs.json. The independent audit recomputes all 610 saved
+output pairs plus checks the bookkeeping for 8 capped records. Numerical
+timings in the record are supplementary and depend on the machine.

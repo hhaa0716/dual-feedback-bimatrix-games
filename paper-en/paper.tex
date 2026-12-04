@@ -43,7 +43,7 @@
 \vspace{4pt}
 {\Large\bfseries A Dual-Feedback Algorithm for Approximate Nash Equilibria\\
 in General Bimatrix Games\par}
-\vspace{7pt}{\small Research preprint \enspace$\cdot$\enspace November 29, 2026\par}
+\vspace{7pt}{\small Research preprint \enspace$\cdot$\enspace revised December 4, 2026\par}
 \end{center}
 \begin{abstract}
 We give a deterministic polynomial-time algorithm that computes a $0.19835$-approximate Nash equilibrium in any explicitly given bimatrix game with rational payoffs in $[0,1]$. We extend Cogentic's $1/5$-approximation algorithm by searching for a mixed column strategy to pair with the row strategy returned by its first dual program. If this search fails, one dual weight constrains the payoff pairs at all columns. The key restriction across rounds comes from playing the same game throughout. At this target, suppose all three tests fail in every round of the long schedule. Testing a later best-response column against earlier programs then forces the mean dual slope of the slow filters to stay above $0.26639$ after a warm-up period. This excludes a corner that obstructed the earlier analysis. A rational interval certificate on the remaining domain rules out failure throughout the run. Conversely, for every rational $4/21\le s<(2-\sqrt2)/3$, we construct a finite rational game on which all three tests fail throughout the prescribed horizon, with a unique best-response column and unique row feedback in each round.
@@ -120,4 +120,5 @@ Here $2^{-25}$ bounds $\sqrt{(1+\log K)/K}$. The strict separation of $1/3000$ i
 \input{cross-round/elementary}
 \input{cross-round/localized35-proof}
 \input{cross-round/asymmetric36}
+\input{short-horizon}
 \end{document}

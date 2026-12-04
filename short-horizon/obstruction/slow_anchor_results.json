@@ -1,0 +1,208 @@
+{
+  "LP": {
+    "threshold_w": "4023/7990",
+    "primal_y_H": "841/1640",
+    "pure_scores": [
+      "16033/50000",
+      "6496507/20000000",
+      "16033/40000"
+    ],
+    "reference_scores": [
+      "431/2000",
+      "431/2000",
+      "9/40"
+    ],
+    "b": "15868/80165"
+  },
+  "runs": [
+    {
+      "K": 1,
+      "h": "1",
+      "ratio": "64",
+      "failed_rounds": 1,
+      "first_successful_round": null,
+      "LP_calls_at_first_success": null,
+      "sufficient_grid_denominator_for_same_count": null
+    },
+    {
+      "K": 2,
+      "h": "1",
+      "ratio": "64",
+      "failed_rounds": 27,
+      "first_successful_round": 28,
+      "LP_calls_at_first_success": 57,
+      "sufficient_grid_denominator_for_same_count": 14650
+    },
+    {
+      "K": 3,
+      "h": "1",
+      "ratio": "64",
+      "failed_rounds": 211,
+      "first_successful_round": 212,
+      "LP_calls_at_first_success": 425,
+      "sufficient_grid_denominator_for_same_count": 4226583
+    },
+    {
+      "K": 4,
+      "h": "1",
+      "ratio": "64",
+      "failed_rounds": 4520,
+      "first_successful_round": 4521,
+      "LP_calls_at_first_success": 9043,
+      "sufficient_grid_denominator_for_same_count": 3634817811
+    },
+    {
+      "K": 5,
+      "h": "1",
+      "ratio": "64",
+      "failed_rounds": 112923,
+      "first_successful_round": 112924,
+      "LP_calls_at_first_success": 225849,
+      "sufficient_grid_denominator_for_same_count": 12084759286154
+    },
+    {
+      "K": 6,
+      "h": "1",
+      "ratio": "64",
+      "failed_rounds": 942377,
+      "first_successful_round": 942378,
+      "LP_calls_at_first_success": 1884757,
+      "sufficient_grid_denominator_for_same_count": 1060103233841799
+    },
+    {
+      "K": 8,
+      "h": "1",
+      "ratio": "64",
+      "failed_rounds": 485198924,
+      "first_successful_round": 485198925,
+      "LP_calls_at_first_success": 970397851,
+      "sufficient_grid_denominator_for_same_count": 30860838100486515653
+    },
+    {
+      "K": 1,
+      "h": "1/2",
+      "ratio": "64",
+      "failed_rounds": 2,
+      "first_successful_round": null,
+      "LP_calls_at_first_success": null,
+      "sufficient_grid_denominator_for_same_count": null
+    },
+    {
+      "K": 2,
+      "h": "1/2",
+      "ratio": "64",
+      "failed_rounds": 54,
+      "first_successful_round": 55,
+      "LP_calls_at_first_success": 111,
+      "sufficient_grid_denominator_for_same_count": 42120
+    },
+    {
+      "K": 3,
+      "h": "1/2",
+      "ratio": "64",
+      "failed_rounds": 423,
+      "first_successful_round": 424,
+      "LP_calls_at_first_success": 849,
+      "sufficient_grid_denominator_for_same_count": 17298270
+    },
+    {
+      "K": 4,
+      "h": "1/2",
+      "ratio": "64",
+      "failed_rounds": 9039,
+      "first_successful_round": 9040,
+      "LP_calls_at_first_success": 18081,
+      "sufficient_grid_denominator_for_same_count": 2404351487
+    },
+    {
+      "K": 5,
+      "h": "1/2",
+      "ratio": "64",
+      "failed_rounds": 225845,
+      "first_successful_round": 225846,
+      "LP_calls_at_first_success": 451693,
+      "sufficient_grid_denominator_for_same_count": 3597952967525
+    },
+    {
+      "K": 6,
+      "h": "1/2",
+      "ratio": "64",
+      "failed_rounds": 1884754,
+      "first_successful_round": 1884755,
+      "LP_calls_at_first_success": 3769511,
+      "sufficient_grid_denominator_for_same_count": 587208069456369
+    },
+    {
+      "K": 8,
+      "h": "1/2",
+      "ratio": "64",
+      "failed_rounds": 970397848,
+      "first_successful_round": 970397849,
+      "LP_calls_at_first_success": 1940795699,
+      "sufficient_grid_denominator_for_same_count": 132044461147475653582
+    },
+    {
+      "K": 1,
+      "h": "1/4",
+      "ratio": "64",
+      "failed_rounds": 4,
+      "first_successful_round": 5,
+      "LP_calls_at_first_success": 11,
+      "sufficient_grid_denominator_for_same_count": 328
+    },
+    {
+      "K": 2,
+      "h": "1/4",
+      "ratio": "64",
+      "failed_rounds": 108,
+      "first_successful_round": 109,
+      "LP_calls_at_first_success": 219,
+      "sufficient_grid_denominator_for_same_count": 413399
+    },
+    {
+      "K": 3,
+      "h": "1/4",
+      "ratio": "64",
+      "failed_rounds": 847,
+      "first_successful_round": 848,
+      "LP_calls_at_first_success": 1697,
+      "sufficient_grid_denominator_for_same_count": 70974602
+    },
+    {
+      "K": 4,
+      "h": "1/4",
+      "ratio": "64",
+      "failed_rounds": 18078,
+      "first_successful_round": 18079,
+      "LP_calls_at_first_success": 36159,
+      "sufficient_grid_denominator_for_same_count": 18742935958
+    },
+    {
+      "K": 5,
+      "h": "1/4",
+      "ratio": "64",
+      "failed_rounds": 451689,
+      "first_successful_round": 451690,
+      "LP_calls_at_first_success": 903381,
+      "sufficient_grid_denominator_for_same_count": 12058912496976
+    },
+    {
+      "K": 6,
+      "h": "1/4",
+      "ratio": "64",
+      "failed_rounds": 3769508,
+      "first_successful_round": 3769509,
+      "LP_calls_at_first_success": 7539019,
+      "sufficient_grid_denominator_for_same_count": 1582591515752744
+    },
+    {
+      "K": 8,
+      "h": "1/4",
+      "ratio": "64",
+      "failed_rounds": 1940795696,
+      "first_successful_round": 1940795697,
+      "LP_calls_at_first_success": 3881591395,
+      "sufficient_grid_denominator_for_same_count": 613698675394709916773
+    }
+  ]
+}

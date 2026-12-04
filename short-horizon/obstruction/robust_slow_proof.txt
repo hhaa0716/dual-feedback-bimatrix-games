@@ -1,0 +1,61 @@
+The slow-trajectory example with pure, uniform and security-pair checks
+
+Use the following 5-by-4 game, with the columns ordered H,L1,L2,B.
+Removing the last row gives the 4-by-4 variant. All decimals are exact.
+
+                   R                                  C
+    .201    .201    .201    .201          1      .2009   .2009   0
+    1       .2009   .2009   .53           .5     .5      .5      1
+    .99     0       0       1             0      .35     0       0
+    .995    0       0       .995          0      0       .35     0
+    0       .22     0       .10           1      .2009   .2009   0
+
+The best pure row against L2,H,B is respectively row 1,2,3; the best
+against 3/4 H+1/4 B is uniquely row 4; the best against L1 is row 5.
+Each column is the unique best reply to one of the first four rows.
+Consequently there are no dominated strategies. The minimum across all
+20 pure pairs of their maximum regret is .201>s; both uniform strategies
+give column regret 9991/50000>s (the 4-by-4 pair of uniforms passes).
+
+Row 1 guarantees .201, and L2 strictly separates it from every other
+row, giving the unique row security strategy. The column security value
+is .175: use uniform L1,L2 or the row defense mixing guards 3,4 equally.
+The two L columns have average strictly above .175 on all non-guard
+rows. To keep both at most .175 the guards must receive all the mass
+and must split it equally. Every column defense y in R satisfies
+.7991 y_H+.3291 y_B<=.0001, since the payoff of row 2 must not exceed
+.201. The guard mixture then earns at most y_H+y_B<=1/3291 in R, while
+row 1 earns .201. Thus all pairs formed by the two minimizing security
+defenses fail the actual row-regret test.
+
+Write x=(1-w,w,0,0,0). On 0<=w<=53/103 the best column is H. The
+gains from switching x to row 2, divided by 1-w, are
+(.799,-.0001,-.0001,.329). The column losses are
+(0,.7991(1-w),.7991(1-w),1-1.5w). A row-2 dual with mean weight 1/2
+therefore scores .799(1-w)/2 on H,L1,L2 and at least this much on B;
+the last inequality is equivalent to w<=53/103. Against every optimal
+primal constructed by giving H mass 3996/7991 and distributing the rest
+on L1,L2, row 2 strictly beats every other row, and the two regrets
+are equal to .799(1-w)/2. These certificates give the exact first-LP
+value and force every optimal feedback to be row 2. At the initial
+center the B dual inequality is strict and both endpoint weights of
+row 2 occur in the optimal dual, so every optimal primal is of the
+specified form. Threshold W=4023/7990 is the same as for the 3-by-3 game.
+
+All pure pairs fail, as checked above. For the reference LP on q=e2 use
+row 3 and mean weight 23/40, giving respectively 1133/4000,
+80847/400000, 80847/400000, 799/4000. Their minimum .19975 exceeds
+both the reference threshold and s. No mixed column can meet ordinary
+regret s with row 2 held fixed. Likewise first-row-only postprocessing
+cannot pass, since the primary value at e1 is .799/2.
+
+The proof of geometric waiting times and support-preserving grid bounds
+in slow_anchor_proof.txt carries over on [0,53/103]. For h=1/2 and
+K=2,3,4,5,6,8 the exact upper endpoint at the crossing lies in this
+interval. The 3-LP line gate works for every first primal optimum:
+at w=W both regrets equal exactly s and the complete intersection for
+the fixed y is [4023/7990,15977/22010]. Other unrelated presolve methods
+or candidate generators can still solve this finite game.
+
+Check from the repository root with Python 3's standard library:
+  python -B short-horizon/obstruction/robust_slow.py

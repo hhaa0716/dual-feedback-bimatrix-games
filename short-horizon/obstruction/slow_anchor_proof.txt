@@ -1,0 +1,101 @@
+An exactly solvable waiting-time instance at s = 3967/20000
+
+Rules. Use Section 2 of 03A, with anchor weight 1/4, reference r=1/5,
+and K branches initialized at e1. A failed round moves branch i toward
+the returned feedback at rate p_i=h A^(-i), 0<=i<K, 0<h<=1. Here A=64
+unless stated otherwise. A round is counted at its test, before the update.
+
+Input. Columns are H,L,B. All terminating decimals below are exact.
+
+               R                          C
+          .201 .201 .201              1   .18  0
+          1    .18  .50               .60 .60  1
+          .99  .17  1                 0   .10  0
+
+Each pure action is the unique best reply to an opponent pure action.
+The six best-reply arrows form a cycle and there is no pure equilibrium.
+Column L pins the unique row security strategy at e1 with value .201>s.
+The third row bounds column security by .10, fixing the orientation.
+
+First program. Write x=(1-w,w,0). On 0<=w<=5/9, H is the best column.
+Let G be the gains from moving x to e2 and let J_j=x^T(C_H-C_j).
+Then G=(1-w)(.799,-.021,.299), J=(0,.82(1-w),1-1.4w).
+The dual row e2 with mean endpoint weight 1/2 scores (G_j+J_j)/2.
+Its first two scores are .799(1-w)/2, and the last is at least this
+precisely when w<=5/9. Put y=(841/1640,799/1640,0). Row 2 is the
+unique best response to y, and G y=J y=.799(1-w)/2. These primal and
+dual witnesses identify the value at every such w. Optimal dual
+solutions give zero weight to rows 1 and 3: each has strictly smaller
+payoff against y, and all dual endpoint weights satisfy 1-lambda>0.
+Thus every permitted optimal dual solution gives the same feedback e2.
+
+At w=0 the strict dual slack on B forces every optimal primal y to give
+B mass zero. Both endpoint weights of e2 occur in the dual witness, so
+complementary slackness forces equality of regrets and hence the stated
+unique y. All statements therefore hold for arbitrary optimal LP choices.
+
+Second program. At q=e2 the three pure tests have weighted scores
+16033/50000, 6496507/20000000, and 16033/40000, each greater than s.
+For the reference program use dual row e3 and mean endpoint weight
+11/20. On H,L,B its scores are .2155,.2155,.225, all strictly greater
+than b=15868/80165. Consequently every round with w<W=4023/7990
+fails all three tests, and the first LP passes on W<=w<=5/9.
+
+Exact waiting times. Every preceding failed update uses q=e2. Without
+rounding the center coordinate at test t+1 is
+
+  w_t = (3/(4K)) sum_{i=0}^{K-1} [1-(1-h A^(-i))^t].
+
+The sequence is monotone. If w_(t-1)<W<=w_t<=5/9 then exactly t rounds
+fail, round t+1 passes the first test, and 2t+3 LPs (two to initialize)
+have been solved by the paper implementation that re-solves both LPs.
+With h=1/2 and A=64, the values of t for K=2,3,4,5,6,8 are respectively
+54, 423, 9039, 225845, 1884754, 970397848. A=4,h=1/2 gives t=25
+for K=4; A=2,h=1/2 gives t=7. At each time the Python verifier obtains
+a strict rational interval using directed integer arithmetic and repeated
+squaring. The count is a mathematical deduction about the specified
+algorithm, not a wall-clock measurement of billions of LP calls.
+
+With support-preserving grid rounding of coordinate error at most 1/D,
+the center deviation at step t is at most 3t/(4D) so long as the two
+trajectories have given the same feedback. Apply that bound inductively
+to relative slacks W-w_(t-1), w_t-W and 5/9-w_t. The sufficient D for
+the same exact count is recorded in slow_anchor_results.json.
+
+Uniform scale lower bound. For all integer 0<=J<K and any t,
+
+  4K w_t/3 <= J + t h A^(-J)/(1-1/A).
+
+For A=64 and K>=2 choose J=floor(2K/3)-1. Whenever
+t h <= (63/64)64^J the unrounded w_t is at most 1/2. If a run has cap
+T, t<=T, and D>=300T, its rounded coordinate is then at most
+1/2+1/400 < W by induction. Hence any terminating run under this grid
+condition must use Omega(64^(2K/3)/h) updates, or hit its cap with all
+tests failed. The constant is absolute. The bound concerns this geometric
+schedule and original three exit tests; cached LP solutions and new exit
+tests can substantially change the number of actual solver calls.
+
+A three-LP rescue. Run the same initialization and first LP, and on its
+failure keep the LP's primal y, its feedback q, and the current x.
+Consider ((1-lambda)x+lambda q,y), 0<=lambda<=1. The row regret is
+affine in lambda; each pure column deviation gives one further affine
+inequality. Intersect them with [0,1] in rational arithmetic. This
+always returns a correct s-NE when the interval is nonempty; arbitrary
+inputs may produce an empty interval. Making this an extra exit test
+retains the current accuracy and the original worst-case LP bound when
+the full schedule is used as a fallback. It does not imply a practical
+worst-case bound on general inputs.
+
+On the game above the interval at the initial center is exactly
+[4023/7990,15977/20010]. Its left endpoint gives the two rational
+strategies (3967/7990,4023/7990,0) and (841/1640,799/1640,0).
+Each player's maximal unilateral gain is exactly 3967/20000.
+Because the primal y and feedback q at the initial center are unique,
+the shortcut works independently of all LP tie choices. These three LPs
+include both initial security solves. No assertion of literature
+priority is needed: the one-dimensional test is elementary geometry.
+
+Reproduction from the repository root, using Python 3 and the standard library:
+
+  python -B short-horizon/obstruction/slow_anchor.py
+  python -B short-horizon/obstruction/segment.py

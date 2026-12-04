@@ -20,6 +20,12 @@ Cogentic 的算法把一次线性规划给出的对偶行策略与各个纯列�
 
 For every pair of explicitly given rational payoff matrices with nonempty finite action sets and entries in $[0,1]$, our deterministic polynomial-time algorithm returns a rational strategy profile in which neither player can gain more than $3967/20000=0.19835$ by deviating. A second linear program searches for a mixed column strategy to pair with the row strategy returned by the first dual program. If this search also fails, one dual weight constrains all columns. Suppose that at $s=0.19835$ all three tests fail in every round of the long schedule. Testing earlier failed programs against a later best-response column then forces the mean slope of the slow filters above $0.26639$ after warm-up. A certificate on the remaining region rules out such a run at $0.19835$. Conversely, for each rational $4/21\le s<(2-\sqrt{2})/3$, we construct a finite rational game on which all three exit tests of this algorithm fail throughout its prescribed horizon.
 
+## 目标精度下的 LP 次数 · LP calls at the target accuracy
+
+在一个三阶有理博弈上，几何分支接收同一反馈直至退出。若每轮重新求解两个规划，取四个分支、步长 $1/2$、公比 $64$ 时，无舍入运行共需 18,081 次 LP。固定首次规划的列策略，在当前行策略到对偶反馈的线段上检验实际遗憾，仅用 3 次 LP 就能解决该例。固定面板的 597 个输入加入该检验后全部在至多 3 次 LP 内达标。另一个 $9\times8$ 有理博弈则使单分支半步调度一直循环，即使每轮都加上线段检验。[复算材料](short-horizon/README.md)
+
+At the target $0.19835$, a three-action game makes the original tests wait exponentially many rounds in the number of geometric filter branches. A line-segment certificate assembled from one primal–dual pair solves this game in three LP calls including initialization. With this check, the 597-game panel terminated within three LP calls on every input. An explicit $9\times8$ game makes one half-step filter cycle even with the extra check. A practical all-input LP-call bound remains open. See the [short-horizon proofs and experiments](short-horizon/README.md).
+
 ## 复现与形式化范围 · Reproduction and formalization
 
 ```sh
